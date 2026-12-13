@@ -142,21 +142,32 @@
         <tr><td>Restart (R)</td><td>Restarts the current layer.</td><td>When a push leaves the layer in a bad state.</td></tr>
       </table>
     </div>
-  </section>
-
-  <section id="level">
-    <h2>Level Design</h2>
-    <figure>
-      <div class="ph" data-todo style="--ratio: 21 / 9"><b>关卡图 21:9</b>选一关，按层画出俯视图，标出起点、箱子、目标和解法路线</div>
-    </figure>
-    <div class="table-scroll">
-      <table>
-        <tr><th>Level</th><th>New idea</th><th>Difficulty</th></tr>
-        <tr><td>Layer&nbsp;1</td><td>Moving, pushing pillars and clearing a row or column to open the exit.</td><td data-todo>难度</td></tr>
-        <tr><td>Layer&nbsp;2</td><td>The step limit and collapse, plus the Create Exit and Restart abilities.</td><td data-todo>难度</td></tr>
-        <tr><td>Layer&nbsp;3</td><td>The protected area, plus the Preview and Skip to Collapse abilities.</td><td data-todo>难度</td></tr>
-        <tr><td>Layer&nbsp;6</td><td>Pillars drop from overhead. Markers show where they will land, and being hit costs energy. Only Restart still works, and players must survive a set number of turns to reveal the exit to the deepest layer.</td><td data-todo>难度</td></tr>
-      </table>
+    <div class="cols cols-2 upgrade-intro">
+      <figure>
+        <video src="/media/lostinthesands/gameplay-upgrade.mp4" poster="/media/lostinthesands/gameplay-upgrade.webp" width="800" height="600" autoplay muted loop playsinline aria-label="With collection level 3, the robot picks up three crystals with each step and its energy rises from 37 to 65"></video>
+        <figcaption>Collection level 3 in play: each step picks up several crystals at once.</figcaption>
+      </figure>
+      <div class="text">
+        <h3>Upgrades that shape each run</h3>
+        <p>The deeper layers add a choice. On arriving at Layers 4, 5 and 6, players pick one of two upgrades: collect crystals from more tiles, or spend less energy on moving.</p>
+        <p>Picking the same upgrade again raises its level. With three choices in a run, players can take one ability to its highest level or mix the two, and build the robot around the way they like to play.</p>
+      </div>
+    </div>
+    <div class="upgrade">
+      <div class="upgrade-name"><img src="/media/lostinthesands/ui-icon-collect.webp" width="157" height="182" loading="lazy" alt=""><h4>Collection level</h4></div>
+      <ol>
+        <li><img src="/media/lostinthesands/ui-collect-1.webp" width="604" height="486" loading="lazy" alt=""><b>Level 1</b>Collects crystals from the tile in front.</li>
+        <li><img src="/media/lostinthesands/ui-collect-2.webp" width="604" height="486" loading="lazy" alt=""><b>Level 2</b>Collects from the three tiles in front.</li>
+        <li><img src="/media/lostinthesands/ui-collect-3.webp" width="604" height="486" loading="lazy" alt=""><b>Level 3</b>Also collects from the tiles on both sides.</li>
+      </ol>
+    </div>
+    <div class="upgrade">
+      <div class="upgrade-name"><img src="/media/lostinthesands/ui-icon-move.webp" width="157" height="182" loading="lazy" alt=""><h4>Movement level</h4></div>
+      <ol>
+        <li><b>Level 1</b>Pushing a pillar costs no energy.</li>
+        <li><b>Level 2</b>Moving in the same direction as the last step is also free.</li>
+        <li><b>Level 3</b>Every step costs double, but crystals give three times the energy.</li>
+      </ol>
     </div>
   </section>
 
@@ -164,69 +175,223 @@
     <h2>Iteration</h2>
     <p>I built and playtested two versions before the final design. One core experience guided what I kept and what I cut: calculating what will change, acting to reach a goal, and being rewarded for it.</p>
     <div class="change">
-      <h3>Version 1 to 2: Giving players a clear goal</h3>
-      <div class="cols cols-2">
+      <h3>Sketch: A stack of layers</h3>
+      <div class="cols cols-media">
         <figure>
-          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动前的关卡或界面</div>
-          <figcaption>Before: Version 1, a grey-box prototype where players moved every character at once</figcaption>
+          <img src="/media/lostinthesands/sketch.webp" width="1350" height="912" loading="lazy" alt="Pen sketch of three stacked boards, numbered 1 to 3 and growing from one tile to three by three to five by five, with handwritten notes about players, tiles, resources and obstacles">
         </figure>
+        <div class="text">
+          <p>The idea started on paper as a tower of boards, each larger than the one above. Players explore one layer, then drop to the next.</p>
+          <p>The notes already hold rules that stayed: each layer gives a set number of action points, running out drops the player to the next layer, and every tile can hold a resource or an obstacle.</p>
+          <p>In this first concept, players moved a single character through fixed layers. When I tested it, there was too little randomness and too little to interact with, so I moved on to a new version.</p>
+        </div>
+      </div>
+    </div>
+    <div class="change">
+      <h3>Version 1: Moving every character at once</h3>
+      <div class="cols cols-2">
+        <div class="text">
+          <p>In the grey-box prototype, WASD moves every character on the board at the same time. A character that meets an edge or an obstacle stays where it is.</p>
+          <p>Players collect score and items on the way and guide each character to a hole before the layer runs out of actions.</p>
+        </div>
         <figure>
-          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>同一角度的改动后截图</div>
-          <figcaption>After: Version 2, with an exit to reach and actions played as cards</figcaption>
+          <svg class="grid-move" viewBox="0 0 620 246" role="img" aria-label="Two four by four boards, before and after pressing W. The character in the top corner is against the edge and stays. The other character moves up one tile onto a hole.">
+            <g><rect class="tile" x="2" y="4" width="52" height="52" rx="6"/><rect class="tile" x="64" y="4" width="52" height="52" rx="6"/><rect class="tile" x="126" y="4" width="52" height="52" rx="6"/><rect class="tile" x="188" y="4" width="52" height="52" rx="6"/><rect class="tile" x="2" y="66" width="52" height="52" rx="6"/><rect class="tile" x="64" y="66" width="52" height="52" rx="6"/><rect class="hole" x="126" y="66" width="52" height="52" rx="6"/><rect class="tile" x="188" y="66" width="52" height="52" rx="6"/><rect class="tile" x="2" y="128" width="52" height="52" rx="6"/><rect class="hole" x="64" y="128" width="52" height="52" rx="6"/><rect class="tile" x="126" y="128" width="52" height="52" rx="6"/><rect class="hole" x="188" y="128" width="52" height="52" rx="6"/><rect class="tile" x="2" y="190" width="52" height="52" rx="6"/><rect class="tile" x="64" y="190" width="52" height="52" rx="6"/><rect class="tile" x="126" y="190" width="52" height="52" rx="6"/><rect class="tile" x="188" y="190" width="52" height="52" rx="6"/><circle cx="28" cy="30" r="14"/><circle cx="90" cy="216" r="14"/></g>
+            <g><rect class="key" x="290" y="66" width="40" height="40" rx="6"/><text x="310" y="93">W</text><path d="M268 126h82m-14-12 14 12-14 12"/></g>
+            <g><rect class="tile" x="376" y="4" width="52" height="52" rx="6"/><rect class="tile" x="438" y="4" width="52" height="52" rx="6"/><rect class="tile" x="500" y="4" width="52" height="52" rx="6"/><rect class="tile" x="562" y="4" width="52" height="52" rx="6"/><rect class="tile" x="376" y="66" width="52" height="52" rx="6"/><rect class="tile" x="438" y="66" width="52" height="52" rx="6"/><rect class="hole" x="500" y="66" width="52" height="52" rx="6"/><rect class="tile" x="562" y="66" width="52" height="52" rx="6"/><rect class="tile" x="376" y="128" width="52" height="52" rx="6"/><rect class="hole" x="438" y="128" width="52" height="52" rx="6"/><rect class="tile" x="500" y="128" width="52" height="52" rx="6"/><rect class="hole" x="562" y="128" width="52" height="52" rx="6"/><rect class="tile" x="376" y="190" width="52" height="52" rx="6"/><rect class="tile" x="438" y="190" width="52" height="52" rx="6"/><rect class="tile" x="500" y="190" width="52" height="52" rx="6"/><rect class="tile" x="562" y="190" width="52" height="52" rx="6"/><circle cx="402" cy="30" r="14"/><circle cx="464" cy="154" r="14"/></g>
+          </svg>
+          <figcaption>One key press moves both characters. The first is stopped by the edge, the second reaches a hole and enters the next layer.</figcaption>
         </figure>
       </div>
+      <div class="cols cols-3">
+        <div class="text">
+          <figure>
+            <video src="/media/lostinthesands/v1-move.mp4" poster="/media/lostinthesands/v1-move.webp" width="800" height="800" autoplay muted loop playsinline aria-label="Grey-box prototype: three characters move together, and two of them drop through holes to the layer below"></video>
+          </figure>
+          <h4>One input, many characters</h4>
+          <p>Each key press moves the whole group, so players plan a route that works for everyone.</p>
+        </div>
+        <div class="text">
+          <figure>
+            <video src="/media/lostinthesands/v1-collapse.mp4" poster="/media/lostinthesands/v1-collapse.webp" width="800" height="800" autoplay muted loop playsinline aria-label="Grey-box prototype: the layer disappears and its obstacles fall onto the board below"></video>
+          </figure>
+          <h4>The layer above reshapes the next</h4>
+          <p>When a layer collapses, its obstacles and resources fall and combine with the terrain below. Players can plan this to their advantage.</p>
+        </div>
+        <div class="text">
+          <figure>
+            <video src="/media/lostinthesands/v1-fall.mp4" poster="/media/lostinthesands/v1-fall.webp" width="800" height="800" autoplay muted loop playsinline aria-label="Grey-box prototype: a character left on the layer falls with the floor and its health drops from 4 to 3"></video>
+          </figure>
+          <h4>Running out of actions hurts</h4>
+          <p>A character that misses the holes falls with the floor and loses health. Here it drops from 4/6 to 3/6.</p>
+        </div>
+      </div>
       <dl class="change-notes">
-        <div><dt>Problem</dt><dd>Players found the game flat after a while. Score had no real use, so they had little reason to collect it, and characters could easily get trapped.</dd></div>
-        <div><dt>Change</dt><dd>I added a clear win condition: reach the exit within a limited number of steps. Falling objects now interacted with the terrain below, and actions became cards that players could collect and upgrade.</dd></div>
-        <div><dt>Result</dt><dd>Players now had a clear objective, but the next playtest exposed new problems with the cards and the number of obstacles.</dd></div>
+        <div><dt>Playtest feedback</dt><dd>Players found the game flat after a while. Score had no real use, so they had little reason to collect it, and characters could easily get trapped.</dd></div>
+        <div><dt>What to change</dt><dd>Give players a clearer goal, rework abilities and items, make score worth collecting, and add stronger visual and sound feedback.</dd></div>
+        <div><dt>Next version</dt><dd>Version 2 added a clear win condition: reach the exit within a limited number of steps. Falling objects interacted with the terrain in more ways, and actions became cards that players could collect and upgrade.</dd></div>
       </dl>
     </div>
     <div class="change">
       <h3>Version 2 to final: Cutting the card system</h3>
-      <div class="cols cols-2">
+      <p>Playtests showed that cards did not suit such short runs, so I cut them. I went back to paper to find one rule that would clear obstacles and open the way down.</p>
+      <div class="cols cols-media">
         <figure>
-          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动前</div>
-          <figcaption>Before: Version 2, with a hand of upgradable action cards</figcaption>
+          <img src="/media/lostinthesands/v2-sketch.webp" width="1600" height="1148" loading="lazy" alt="Two notebook pages of pen sketches and Chinese notes: small grids testing which tiles clear and which survive a collapse, with arrows linking clearing to the exit and its reward">
         </figure>
-        <figure>
-          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动后</div>
-          <figcaption>After: the final design, with direct movement and four abilities</figcaption>
-        </figure>
+        <div class="text">
+          <h4>Working out the rules on paper</h4>
+          <p>These pages from March 2026 test what happens when three obstacles line up, where the exit appears, and which tiles survive a collapse.</p>
+          <p>Two ideas became final rules: clearing obstacles opens an exit, and a small safe area survives the collapse. In the sketch a statue decides that three-by-three area. In the final game, players choose it themselves.</p>
+          <p>Other notes are open questions, such as whether a clear should reward extra steps and how much should be random.</p>
+        </div>
+      </div>
+      <div class="demo-row">
+        <img src="/media/lostinthesands/v2-demo-board.webp" width="800" height="740" loading="lazy" alt="Prototype 2.0: a white cylinder stands among black blocks on a bright three by three area, surrounded by faded tiles, with the next layer visible below">
+        <img src="/media/lostinthesands/v2-demo-tower-a.webp" width="500" height="1440" loading="lazy" alt="Ten layers of the prototype stacked in the Unity editor, seen from a corner">
+        <img src="/media/lostinthesands/v2-demo-tower-b.webp" width="500" height="1440" loading="lazy" alt="The same ten layers seen from the front">
+      </div>
+      <div class="text">
+        <h4>Testing them in a new prototype</h4>
+        <p>Each row and column could hold only so many obstacles. Past that limit they broke, uncovering the exit and giving back energy. Moving inside a statue's area was free, and moving outside it cost energy. The tall images show the full stack of ten layers in Unity.</p>
       </div>
       <dl class="change-notes">
-        <div><dt>Problem</dt><dd>Runs ended before players could start building a deck. Too many obstacles got in the way of exploring, and being forced to fall at the end of a turn felt unintuitive.</dd></div>
-        <div><dt>Change</dt><dd>I removed the cards and gave the robot four fixed abilities. Filling a row or column now clears obstacles and opens the exit, and a protected area lets players decide which part of the floor stays.</dd></div>
-        <div><dt>Result</dt><dd>The final version was shown at an exhibition. The feedback I recorded there was about learning the game: clearer collapse warnings and a more gradual tutorial.</dd></div>
+        <div><dt>Problem</dt><dd>Layers differ in size, so it was hard to match one to the next, even with a camera view of the layer below. Early layers also felt dull, because clearing rows only mattered much later.</dd></div>
+        <div><dt>Change</dt><dd>Obstacles gained levels and could stack. Clearing them opened a random entrance to the next layer and left rewards. Players could also place a statue to stop the floor from collapsing.</dd></div>
+        <div><dt>Result</dt><dd>I solved both problems with new abilities and a new way down. Preview shows the next layer, and Create Exit opens a way out, at a cost in energy, when players cannot complete a line.</dd></div>
       </dl>
     </div>
   </section>
 
   <section id="art">
     <h2>Art &amp; UI</h2>
-    <div class="cols cols-3">
+    <div class="change">
+      <h3>Character</h3>
+      <p>The player character is a small robot with a heavy pack, glowing eyes and patches of green corrosion. Its blocky shapes stay readable from the high game camera, and three animations cover what it does on the grid.</p>
       <figure>
-        <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>建筑与沙漠的参考</div>
-        <figcaption data-todo>参考了什么，为什么适合这个玩法</figcaption>
+        <img src="/media/lostinthesands/art-robot.webp" width="2000" height="683" loading="lazy" alt="The robot model in a T-pose, seen from the front, the side and the back">
+        <figcaption>Robot model: front, side and back.</figcaption>
       </figure>
-      <figure>
-        <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>拱门、柱子等模块化模型</div>
-        <figcaption>All models share one low-poly style. Wind pillars come in three forms, one for each level.</figcaption>
-      </figure>
-      <figure>
-        <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>游戏界面：层数指示、步数、技能按键</div>
-        <figcaption>Minimal geometric icons match the low-poly world. The interface shows the current layer, remaining energy and steps left before the collapse.</figcaption>
-      </figure>
+      <div class="cols cols-3">
+        <figure>
+          <video src="/media/lostinthesands/art-robot-idle.mp4" poster="/media/lostinthesands/art-robot-idle.webp" width="640" height="640" autoplay muted loop playsinline aria-label="The robot stands and looks around"></video>
+          <figcaption>Idle</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-robot-walk.mp4" poster="/media/lostinthesands/art-robot-walk.webp" width="640" height="640" autoplay muted loop playsinline aria-label="The robot walks on the spot"></video>
+          <figcaption>Walk</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-robot-push.mp4" poster="/media/lostinthesands/art-robot-push.webp" width="640" height="640" autoplay muted loop playsinline aria-label="The robot leans forward and pushes with both arms"></video>
+          <figcaption>Push</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="change">
+      <h3>World and sand effects</h3>
+      <p>The ruins use a small set of low-poly models in shared sand and clay colours. Energy crystals are bright blue, so rewards stand out on the board. Each pillar level has its own shape.</p>
+      <div class="model-grid">
+        <figure>
+          <img src="/media/lostinthesands/art-pillar-1.webp" width="640" height="640" loading="lazy" alt="Level 1 pillar: thin pipes in a low clay base">
+          <figcaption>Wind pillar, level 1</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-pillar-2.webp" width="640" height="640" loading="lazy" alt="Level 2 pillar: more pipes in a taller clay shell with rocks at its foot">
+          <figcaption>Wind pillar, level 2</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-pillar-3.webp" width="640" height="640" loading="lazy" alt="Level 3 pillar: a full column with pipes showing through its openings">
+          <figcaption>Wind pillar, level 3</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-crystal.webp" width="640" height="640" loading="lazy" alt="Cluster of blue energy crystals">
+          <figcaption>Energy crystal</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-tile.webp" width="640" height="640" loading="lazy" alt="Square sand tile with low-poly rocks">
+          <figcaption>Sand tile</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-exit.webp" width="640" height="640" loading="lazy" alt="Round stone exit platform">
+          <figcaption>Exit</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-tower.webp" width="640" height="640" loading="lazy" alt="Clay tower with pointed arches on every side and a railed roof">
+          <figcaption>Arch tower</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-colonnade.webp" width="640" height="640" loading="lazy" alt="Row of broken clay columns">
+          <figcaption>Ruined columns</figcaption>
+        </figure>
+      </div>
+      <div class="cols cols-2">
+        <figure>
+          <video src="/media/lostinthesands/art-sand-grains.mp4" poster="/media/lostinthesands/art-sand-grains.webp" width="800" height="600" autoplay muted loop playsinline aria-label="Fine grains of sand fall in front of the ruined columns while the robot waits"></video>
+          <figcaption>Fine sand keeps falling along the walls and columns.</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-sand-clear.mp4" poster="/media/lostinthesands/art-sand-clear.webp" width="800" height="600" autoplay muted loop playsinline aria-label="Two pillars break into fragments and sparks, leaving a blue crystal and an exit"></video>
+          <figcaption>Cleared pillars burst into fragments and sparks, leaving crystals and an exit.</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-sand-dust.mp4" poster="/media/lostinthesands/art-sand-dust.webp" width="800" height="600" autoplay muted loop playsinline aria-label="Dust clouds drift over the collapsed floor around the tiles that are still standing"></video>
+          <figcaption>After a collapse, dust drifts over the fallen floor and glowing grains outline the protected area.</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-sand-vortex.mp4" poster="/media/lostinthesands/art-sand-vortex.webp" width="800" height="600" autoplay muted loop playsinline aria-label="The robot steps onto the exit, a vortex opens, sand fills the view and clears to show the robot landing on the next layer"></video>
+          <figcaption>Stepping on an exit opens a vortex. Sand fills the screen, then clears as the robot lands on the next layer.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="change">
+      <h3>UI</h3>
+      <p>The interface is built from dots, thin lines and hexagons, simple shapes that match the low-poly world. It keeps the current layer, remaining energy and steps left before the collapse on screen.</p>
+      <div class="ui-row">
+        <figure>
+          <img src="/media/lostinthesands/ui-hud.webp" width="1600" height="900" loading="lazy" alt="Gameplay screen on layer 4: energy and steps at the top, the layer map at the top right and four ability buttons at the bottom right">
+          <figcaption>In-game interface on Layer 4.</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/ui-map.mp4" poster="/media/lostinthesands/ui-map.webp" width="644" height="728" autoplay muted loop playsinline aria-label="The layer map: a stack of small grids inside a hexagon, with the fourth grid blinking and an arrow pointing to it"></video>
+          <figcaption>Layer map. The current layer blinks, and an arrow points to it.</figcaption>
+        </figure>
+      </div>
+      <ul class="icon-row">
+        <li><span><img src="/media/lostinthesands/ui-icon-preview.webp" width="131" height="111" loading="lazy" alt=""></span>Preview (Q)</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-collapse.webp" width="131" height="111" loading="lazy" alt=""></span>Skip to Collapse (G)</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-exit.webp" width="131" height="111" loading="lazy" alt=""></span>Create Exit (F)</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-restart.webp" width="131" height="111" loading="lazy" alt=""></span>Restart (R)</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-energy.webp" width="24" height="41" loading="lazy" alt=""></span>Energy</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-steps.webp" width="50" height="38" loading="lazy" alt=""></span>Steps left</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-collect.webp" width="157" height="182" loading="lazy" alt=""></span>Collection level</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-move.webp" width="157" height="182" loading="lazy" alt=""></span>Movement level</li>
+      </ul>
+      <div class="cols cols-2">
+        <figure>
+          <img src="/media/lostinthesands/ui-upgrade.webp" width="1600" height="900" loading="lazy" alt="Upgrade screen with two choices side by side: collection level on the left and movement level on the right">
+          <figcaption>Upgrade screen. Players raise either their collection level or their movement level.</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/ui-tutorial.webp" width="1600" height="900" loading="lazy" alt="Tutorial page with diagrams of the protected area, the collapse and the Preview and Skip to Collapse buttons">
+          <figcaption>Tutorial page. Diagrams explain the protected area and what a collapse does.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <section id="reflection">
     <h2>Reflection</h2>
-    <div class="cols cols-2">
+    <div class="cols cols-media reflection">
+      <figure>
+        <div class="photo-pair">
+          <img src="/media/lostinthesands/exhibition-1.webp" width="800" height="1200" loading="lazy" alt="A player wearing headphones plays the game at the exhibition, seen from behind, under a large Lost in the Sands banner">
+          <img src="/media/lostinthesands/exhibition-2.webp" width="800" height="1200" loading="lazy" alt="Another player with a backpack plays the game at the same exhibition desk, seen from behind">
+        </div>
+        <figcaption>Players trying the game at the exhibition.</figcaption>
+      </figure>
       <div class="text">
-        <h3>What worked</h3>
-        <p data-todo>一条被试玩或反馈证实的设计决定。</p>
-      </div>
-      <div class="text">
+        <h3>What I have learned</h3>
+        <p>Creating a new mechanic that is fun to play is hard. Guiding players to learn it from scratch is a design problem of its own, and it needs just as much careful thought.</p>
         <h3>What I would do differently</h3>
         <p>I would rebuild the tutorial. Exhibition players found the illustrated pages too abstract and the pace of new rules too fast. I would teach through play, let players get used to one mechanic for a few layers before adding the next, and show a short demonstration of the collapse.</p>
       </div>

@@ -16,7 +16,7 @@ To preview locally, serve the repository root with any static HTTP server (for e
 
 `/lostinthesands/` is not part of the old site, so the generator does not rebuild it. The page and `styles/pages/lostinthesands.css` are written by hand from the Figma frame "网页" in the `graduate-design` file: lengths in the stylesheet are Figma pixels multiplied by `--u`, which scales the 2560px design to the viewport. The sand image is a fixed full-viewport background. The YouTube video ID is in the page HTML. Everything after the video uses the shared project template (`styles/project.css`) with this page's colours.
 
-Its images come from the Figma source images saved in `Assets/LostInTheSands/`. Run `python tools/build_lostinthesands_media.py` (requires `Pillow`) to rebuild `media/lostinthesands/`. The gameplay clips (`gameplay-*.mp4`) and the diagrams (`core-loop*.svg`, `cross-layer*.svg`, standalone SVGs with their Raleway letters embedded) are added by hand.
+Its images come from the Figma source images saved in `Assets/LostInTheSands/`. Run `python tools/build_lostinthesands_media.py` (requires `Pillow`) to rebuild `media/lostinthesands/`. The gameplay clips (`gameplay-*.mp4`), the Version 1 prototype clips (`v1-*.mp4`), the design sketches (`sketch.webp`, `v2-sketch.webp`), the Version 2 prototype images (`v2-demo-*.webp`), the Art & UI media (`art-*` and `ui-*`: model renders and animation loops from the Unity project's FBX files, clips from the gameplay recording, and UI sprites), the exhibition photos (`exhibition-*.webp`) and the diagrams (`core-loop*.svg`, `cross-layer*.svg`, standalone SVGs with their Raleway letters embedded) are added by hand.
 
 ## Desktop layout calibration
 

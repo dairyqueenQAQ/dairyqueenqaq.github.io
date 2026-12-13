@@ -58,6 +58,37 @@
 .sands-project h2 { padding-top: 0; border-top: 0; font-size: calc(64 * var(--u)); line-height: 1.174; }
 .sands-project .sands-overview p { max-width: none; }
 .loop-figure figcaption { margin-top: 1.2em; }
+.sands-project h4 { font-size: 1.1em; line-height: 1.3; }
+.sands-project .text > h4 + p { margin-top: .3em; }
+/* Upgrades: one panel per ability, its name on the left and the three levels beside it. */
+.upgrade-intro { align-items: center; }
+.sands-project .upgrade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); gap: var(--gap); align-items: center; padding: var(--gap); background: var(--soft); }
+.sands-project .upgrade + .upgrade { margin-top: calc(var(--gap) / 2); }
+.upgrade-name { display: grid; justify-items: center; gap: .6em; text-align: center; }
+.sands-project .upgrade-name img { width: auto; height: 5.2em; }
+.sands-project .upgrade ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding: 0; list-style: none; }
+.sands-project .upgrade li { margin: 0; line-height: 1.4; }
+.upgrade li img { margin-bottom: .8em; }
+.upgrade b { display: block; color: var(--accent); font-weight: 400; }
+/* Reflection: two exhibition photos side by side. */
+.photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--gap) / 2); }
+.reflection .text p + h3 { margin-top: 1.5em; }
+/* Version 1 movement diagram: tiles, holes and the characters one key moves together. */
+.grid-move { display: block; width: 100%; height: auto; fill: none; stroke: #fff; stroke-width: 2; }
+.grid-move .tile { fill: rgba(255, 255, 255, .16); stroke: rgba(255, 255, 255, .45); }
+.grid-move .hole { fill: rgba(0, 0, 0, .6); stroke: rgba(255, 255, 255, .45); stroke-dasharray: 5 4; }
+.grid-move circle { fill: var(--accent); stroke: none; }
+.grid-move text { fill: #fff; stroke: none; font-size: 22px; text-anchor: middle; }
+/* Version 2 prototype: column widths follow the image ratios, so all three share one height. */
+.demo-row { display: grid; grid-template-columns: 1081fr 347fr 347fr; gap: calc(var(--gap) / 2); }
+
+/* Art & UI: model grid, HUD screenshot beside the map at one height, and the icon strip. */
+.model-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--gap) / 2); }
+.ui-row { display: grid; grid-template-columns: minmax(0, 1778fr) minmax(0, 885fr); gap: var(--gap); align-items: start; }
+.sands-project .icon-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: calc(var(--gap) / 2); padding: 0; list-style: none; color: var(--muted); font-size: .9em; line-height: 1.3; text-align: center; }
+.sands-project .icon-row li { margin: 0; }
+.icon-row span { display: grid; place-items: center; height: 5.2em; margin-bottom: .6em; }
+.sands-project .icon-row img { width: auto; max-width: 100%; max-height: 5.2em; }
 
 @media (max-width: 767px) {
   .page-lostinthesands { --col: 88vw; }
@@ -74,4 +105,13 @@
   .sands-video { margin-top: 12px; }
   .sands-project { --col: 88vw; padding-top: 8px; }
   .sands-project h2 { font-size: clamp(23px, 6vw, 32px); }
+  .sands-project .upgrade, .sands-project .upgrade ol { grid-template-columns: minmax(0, 1fr); }
+  .upgrade-name { grid-template-columns: auto 1fr; align-items: center; justify-items: start; text-align: left; }
+  .sands-project .upgrade-name img { height: 3.6em; }
+  .sands-project .upgrade li img { width: 60%; }
+  .demo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-row img:first-child { grid-column: 1 / -1; }
+  .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui-row { grid-template-columns: minmax(0, 1fr); }
+  .sands-project .icon-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap) 4px; font-size: .8em; }
 }
