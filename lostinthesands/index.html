@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/project.css">
   <link rel="stylesheet" href="/styles/pages/lostinthesands.css">
   <script src="/scripts/site.js" defer></script>
 </head>
@@ -41,8 +42,200 @@
 </div>
 <h2>Video</h2>
 <div class="video-block sands-video"><iframe src="https://www.youtube-nocookie.com/embed/F58Ygdu6UOM" title="Lost in the Sands — Project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<h2>Core Gameplay</h2>
-</div></section></main>
+</div>
+<div class="project sands-project">
+  <section id="overview">
+    <h2>Overview</h2>
+    <dl class="project-facts">
+      <div><dt>Time</dt><dd>2025.9 - 2026.5</dd></div>
+      <div><dt>Team</dt><dd>Individual Work</dd></div>
+      <div><dt>Role</dt><dd>Game Designer<br>2D/3D Artist<br>UI Designer<br>Programmer</dd></div>
+      <div><dt>Software</dt><dd>Unity, Tripo, Figma<br>Blender, Photoshop<br>Cursor, Visual Studio<br>Substance 3D Painter</dd></div>
+    </dl>
+    <div class="text sands-overview">
+      <h3>Summary</h3>
+      <p>Lost in the Sands is a gameplay-driven, cross-layer strategy roguelike. Players take on the role of a small robot that awakens in desert ruins and ventures deeper, layer by layer, in search of the energy core it needs to leave. Inside a tower-like structure, players push obstacles to reshape the terrain and find the exit, while also considering how their actions on one layer will affect the puzzle on the next.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Core Experience</h2>
+    <p class="project-pitch">A strategy experience where players calculate what will change, act to reach their goal, and are rewarded for it.</p>
+  </section>
+
+  <section id="goals">
+    <h2>Design Goals</h2>
+    <div class="cols cols-3">
+      <div class="text">
+        <h3>Turn helplessness into planning</h3>
+        <p>In many roguelikes, heavy randomness can leave players feeling that the game is working against them. I wanted each run to stay unpredictable without making players feel powerless.</p>
+      </div>
+      <div class="text">
+        <h3>Let players shape what comes next</h3>
+        <p>Players can preview the basic structure of the next layer and change part of its terrain before they enter it, so every move matters on two layers at once.</p>
+      </div>
+      <div class="text">
+        <h3>Balance uncertainty and strategy</h3>
+        <p>The aim was not to remove randomness. The system still generates the unexpected, and players get enough information to plan around it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameplay">
+    <h2>Core Gameplay</h2>
+    <figure class="loop-figure">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/media/lostinthesands/core-loop-mobile.svg" width="720" height="1998">
+        <img src="/media/lostinthesands/core-loop.svg" width="1920" height="1024" alt="Core loop: 1 study the next layer; 2 move and push pillars, spending energy; 3 fill a row or column with pillars; 4 the pillars resonate and clear, giving energy and opening an exit; 5 move to the exit, spending energy; 6 enter the next layer, then repeat from step 1. If steps run out during step 2, the floor collapses: the player falls to the next layer and loses stored energy.">
+      </picture>
+      <figcaption>Core loop. Leaving through an exit keeps all stored energy. Falling when the floor collapses costs some of it, but falling pillars can fill gaps on the next layer.</figcaption>
+    </figure>
+    <div class="cols cols-3">
+      <div class="text">
+        <figure>
+          <video src="/media/lostinthesands/gameplay-move.mp4" poster="/media/lostinthesands/gameplay-move.webp" width="800" height="600" autoplay muted loop playsinline aria-label="The robot walks one tile at a time, collects an energy crystal and steps onto the exit"></video>
+        </figure>
+        <h3>Grid-based movement</h3>
+        <p>Moving and using abilities costs energy, and the run ends when it runs out. Each layer also allows a limited number of steps before its floor collapses.</p>
+      </div>
+      <div class="text">
+        <figure>
+          <video src="/media/lostinthesands/gameplay-push.mp4" poster="/media/lostinthesands/gameplay-push.webp" width="800" height="600" autoplay muted loop playsinline aria-label="The robot pushes a wind pillar two tiles down the grid"></video>
+        </figure>
+        <h3>Box-pushing puzzles</h3>
+        <p>The obstacles are wind pillars with three levels. Level 1 and 2 pillars can be pushed if the tile behind them is free. Level 3 pillars cannot be moved.</p>
+      </div>
+      <div class="text">
+        <figure>
+          <video src="/media/lostinthesands/gameplay-match.mp4" poster="/media/lostinthesands/gameplay-match.webp" width="800" height="600" autoplay muted loop playsinline aria-label="The robot pushes a pillar to complete a column; the pillars shatter into energy crystals and an exit opens"></video>
+        </figure>
+        <h3>Tile-matching mechanics</h3>
+        <p>When every tile in a row or column holds a pillar, the pillars resonate and shatter. This restores energy and opens an exit to the next layer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems">
+    <h2>Cross-layer Mechanics</h2>
+    <figure class="loop-figure">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/media/lostinthesands/cross-layer-mobile.svg" width="720" height="2036">
+        <img src="/media/lostinthesands/cross-layer.svg" width="1920" height="540" loading="lazy" alt="How one layer changes the next: 1 the three by three centre is always safe and the player places a second safe area; 2 the rest of the floor collapses and its pillars drop to the tiles below; 3 on the next layer, one fallen pillar completes a line while another merges with the pillar it lands on and levels up.">
+      </picture>
+    </figure>
+    <div class="cols cols-2">
+      <div class="text">
+        <h3>What you leave behind lands on the next layer</h3>
+        <p>When a layer runs out of steps, its floor collapses. Pillars fall to the matching tiles below, and pillars that land on each other merge and level up. A collapse can therefore complete a line on the next layer, or leave a pillar too heavy to push.</p>
+      </div>
+      <div class="text">
+        <h3>What you protect buys time</h3>
+        <p>From Layer 3 on, the centre of the floor stays standing, and players place one more protected area before the rest collapses. A line then only needs the tiles that are left, so a good choice can clear it at once. Falling with the floor costs stored energy, while leaving through an exit does not.</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Ability</th><th>What it does</th><th>When to use it</th></tr>
+        <tr><td>Preview (Q)</td><td>Shows the next layer.</td><td>Before deciding which pillars to push and which to let fall.</td></tr>
+        <tr><td>Skip to Collapse (G)</td><td>Skips the remaining steps and goes straight to choosing the protected area.</td><td>When the current layer is already set up the way you want.</td></tr>
+        <tr><td>Create Exit (F)</td><td>Spends energy to open an exit.</td><td>When you cannot complete a row or column.</td></tr>
+        <tr><td>Restart (R)</td><td>Restarts the current layer.</td><td>When a push leaves the layer in a bad state.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="level">
+    <h2>Level Design</h2>
+    <figure>
+      <div class="ph" data-todo style="--ratio: 21 / 9"><b>关卡图 21:9</b>选一关，按层画出俯视图，标出起点、箱子、目标和解法路线</div>
+    </figure>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Level</th><th>New idea</th><th>Difficulty</th></tr>
+        <tr><td>Layer&nbsp;1</td><td>Moving, pushing pillars and clearing a row or column to open the exit.</td><td data-todo>难度</td></tr>
+        <tr><td>Layer&nbsp;2</td><td>The step limit and collapse, plus the Create Exit and Restart abilities.</td><td data-todo>难度</td></tr>
+        <tr><td>Layer&nbsp;3</td><td>The protected area, plus the Preview and Skip to Collapse abilities.</td><td data-todo>难度</td></tr>
+        <tr><td>Layer&nbsp;6</td><td>Pillars drop from overhead. Markers show where they will land, and being hit costs energy. Only Restart still works, and players must survive a set number of turns to reveal the exit to the deepest layer.</td><td data-todo>难度</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="iteration">
+    <h2>Iteration</h2>
+    <p>I built and playtested two versions before the final design. One core experience guided what I kept and what I cut: calculating what will change, acting to reach a goal, and being rewarded for it.</p>
+    <div class="change">
+      <h3>Version 1 to 2: Giving players a clear goal</h3>
+      <div class="cols cols-2">
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动前的关卡或界面</div>
+          <figcaption>Before: Version 1, a grey-box prototype where players moved every character at once</figcaption>
+        </figure>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>同一角度的改动后截图</div>
+          <figcaption>After: Version 2, with an exit to reach and actions played as cards</figcaption>
+        </figure>
+      </div>
+      <dl class="change-notes">
+        <div><dt>Problem</dt><dd>Players found the game flat after a while. Score had no real use, so they had little reason to collect it, and characters could easily get trapped.</dd></div>
+        <div><dt>Change</dt><dd>I added a clear win condition: reach the exit within a limited number of steps. Falling objects now interacted with the terrain below, and actions became cards that players could collect and upgrade.</dd></div>
+        <div><dt>Result</dt><dd>Players now had a clear objective, but the next playtest exposed new problems with the cards and the number of obstacles.</dd></div>
+      </dl>
+    </div>
+    <div class="change">
+      <h3>Version 2 to final: Cutting the card system</h3>
+      <div class="cols cols-2">
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动前</div>
+          <figcaption>Before: Version 2, with a hand of upgradable action cards</figcaption>
+        </figure>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动后</div>
+          <figcaption>After: the final design, with direct movement and four abilities</figcaption>
+        </figure>
+      </div>
+      <dl class="change-notes">
+        <div><dt>Problem</dt><dd>Runs ended before players could start building a deck. Too many obstacles got in the way of exploring, and being forced to fall at the end of a turn felt unintuitive.</dd></div>
+        <div><dt>Change</dt><dd>I removed the cards and gave the robot four fixed abilities. Filling a row or column now clears obstacles and opens the exit, and a protected area lets players decide which part of the floor stays.</dd></div>
+        <div><dt>Result</dt><dd>The final version was shown at an exhibition. The feedback I recorded there was about learning the game: clearer collapse warnings and a more gradual tutorial.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="art">
+    <h2>Art &amp; UI</h2>
+    <div class="cols cols-3">
+      <figure>
+        <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>建筑与沙漠的参考</div>
+        <figcaption data-todo>参考了什么，为什么适合这个玩法</figcaption>
+      </figure>
+      <figure>
+        <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>拱门、柱子等模块化模型</div>
+        <figcaption>All models share one low-poly style. Wind pillars come in three forms, one for each level.</figcaption>
+      </figure>
+      <figure>
+        <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>游戏界面：层数指示、步数、技能按键</div>
+        <figcaption>Minimal geometric icons match the low-poly world. The interface shows the current layer, remaining energy and steps left before the collapse.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="reflection">
+    <h2>Reflection</h2>
+    <div class="cols cols-2">
+      <div class="text">
+        <h3>What worked</h3>
+        <p data-todo>一条被试玩或反馈证实的设计决定。</p>
+      </div>
+      <div class="text">
+        <h3>What I would do differently</h3>
+        <p>I would rebuild the tutorial. Exhibition players found the illustrated pages too abstract and the pace of new rules too fast. I would teach through play, let players get used to one mechanic for a few layers before adding the next, and show a short demonstration of the collapse.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="project-end"><a href="/">← All projects</a><a href="/theedgeofabyss/">The Edge of Abyss →</a></div>
+</div>
+</section></main>
   <footer class="site-footer">©2026 Dingqian Zhang</footer>
 </body>
 </html>

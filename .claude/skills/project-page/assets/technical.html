@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project Title — a project by DingQian Zhang.">
+  <title>Project Title — DingQian Zhang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/project.css">
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <a class="site-title" href="/">DingQian Zhang — Game Design Portfolio</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/aboutme/">AboutMe!</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Open Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden><a href="/aboutme/">AboutMe!</a></nav>
+  </header>
+
+  <!-- 换氛围：在 main 上加 style="--bg:#14100c; --fg:#fff; --accent:#e9a15f; background-image:url('/media/slug/background.webp')" -->
+  <main id="main" class="project">
+    <div class="project-open">
+      <p class="project-kicker">Technical Project</p>
+      <h1>Project Title</h1>
+      <p class="project-pitch" data-todo>一句话：做了什么 + 用在哪里 + 解决什么问题。</p>
+      <!-- 没有的链接直接删，不留空按钮 -->
+      <div class="project-actions">
+        <a href="https://github.com/" data-todo>Source / Download</a>
+        <a href="#breakdown" data-todo>Breakdown</a>
+      </div>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd data-todo>你的职责 / Individual Work</dd></div>
+        <div><dt>Time</dt><dd data-todo>2026.1 - 2026.2</dd></div>
+        <div><dt>Type</dt><dd data-todo>VFX / Shader / Tool / 3D</dd></div>
+        <div><dt>Engine</dt><dd data-todo>Unity / Unreal</dd></div>
+        <div><dt>Software</dt><dd data-todo>Blender / Houdini</dd></div>
+      </dl>
+      <figure>
+        <div class="ph" data-todo style="--ratio: 16 / 9"><b>循环视频 16:9</b>最终效果，5–10 秒无缝循环：先给结果</div>
+      </figure>
+      <nav class="project-toc" aria-label="On this page">
+        <a href="#video">Final Result</a>
+        <a href="#brief">The Brief</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#breakdown">Breakdown</a>
+        <a href="#controls">Controls</a>
+        <a href="#broke">Where It Broke</a>
+        <a href="#performance">Performance</a>
+        <a href="#in-use">In Use</a>
+        <a href="#credits">Credits</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+    </div>
+
+    <section id="video">
+      <h2>Final Result</h2>
+      <!-- 有视频后，用下面这段替换占位框：
+      <div class="project-video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Project Title — Project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      -->
+      <figure>
+        <div class="ph" data-todo style="--ratio: 16 / 9"><b>视频 16:9</b>完整展示：多角度、在实际场景中</div>
+      </figure>
+    </section>
+
+    <section id="brief">
+      <h2>The Brief</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>What I did</h3>
+          <ul>
+            <li data-todo>做了……（说明到哪一层：模型 / 动画 / Shader / 代码）</li>
+            <li data-todo>搭建了……</li>
+            <li data-todo>优化了……</li>
+            <li data-todo>哪些用了现成素材，写进 Credits</li>
+          </ul>
+        </div>
+        <div class="text">
+          <h3>The problem</h3>
+          <p data-todo>为谁做、要达到什么效果、有哪些限制（时间、性能、可读性）。</p>
+          <h3>Why this way</h3>
+          <p data-todo>考虑过哪些做法，为什么选这一种。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <figure>
+        <div class="ph" data-todo style="--ratio: 21 / 9"><b>流程图 21:9</b>输入 → 每个处理阶段 → 输出，标出所用软件</div>
+        <figcaption data-todo>下面每一步对应图里的一格</figcaption>
+      </figure>
+    </section>
+
+    <section id="breakdown">
+      <h2>Breakdown</h2>
+      <div class="step">
+        <div class="text">
+          <h3 data-todo>1. 第一步</h3>
+          <p data-todo>输入是什么，做了什么处理，输出什么。</p>
+        </div>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 / 动图 16:9</b>只显示这一层</div>
+        </figure>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3 data-todo>2. 第二步</h3>
+          <p data-todo>这一步解决了什么视觉或性能问题。</p>
+        </div>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 / 动图 16:9</b>叠加第二层</div>
+        </figure>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3 data-todo>3. 第三步</h3>
+          <p data-todo>关键节点 / 公式 / 代码，只放最重要的一段。</p>
+        </div>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 / 动图 16:9</b>节点图或线框</div>
+        </figure>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3 data-todo>4. 合成</h3>
+          <p data-todo>各层合在一起后的效果。</p>
+        </div>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 / 动图 16:9</b>全部合成</div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 可选：没有真实内容就整节删除，并删掉目录里的链接 -->
+    <section id="controls">
+      <h2>Controls</h2>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Parameter</th><th>What it changes</th><th>Range used</th></tr>
+          <tr><td data-todo>参数 1</td><td data-todo>肉眼可见的变化</td><td data-todo>实际使用范围</td></tr>
+          <tr><td data-todo>参数 2</td><td data-todo>变化</td><td data-todo>范围</td></tr>
+        </table>
+      </div>
+      <div class="cols cols-3">
+        <figure>
+          <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>同一参数的低值</div>
+        </figure>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>同一参数的中值</div>
+        </figure>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>同一参数的高值</div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="broke">
+      <h2>Where It Broke</h2>
+      <div class="change">
+        <h3 data-todo>最难的问题：用结论当标题</h3>
+        <div class="cols cols-2">
+          <figure>
+            <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>出问题时的画面</div>
+            <figcaption data-todo>Before：改动前</figcaption>
+          </figure>
+          <figure>
+            <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>修好后的画面</div>
+            <figcaption data-todo>After：改动后</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Problem</dt><dd data-todo>哪里出错、在什么条件下出现</dd></div>
+          <div><dt>Change</dt><dd data-todo>试过什么，最后为什么选这个方案</dd></div>
+          <div><dt>Result</dt><dd data-todo>改善了什么，还剩什么没解决</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 可选：没有真实内容就整节删除，并删掉目录里的链接 -->
+    <section id="performance">
+      <h2>Performance</h2>
+      <p data-todo>测试硬件与分辨率。只写实测值。</p>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Scene</th><th>Before</th><th>After</th></tr>
+          <tr><td data-todo>测试场景</td><td data-todo>实测值</td><td data-todo>实测值</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 可选：没有真实内容就整节删除，并删掉目录里的链接 -->
+    <section id="in-use">
+      <h2>In Use</h2>
+      <div class="cols cols-2">
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>动图 16:9</b>在游戏 / 场景里的样子</div>
+        </figure>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>别人如何使用：面板、文档、预设</div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="credits">
+      <h2>Credits</h2>
+      <ul>
+        <li data-todo>第三方模型 / 贴图 / 插件：名称、作者、链接</li>
+        <li data-todo>参考作品：名称、链接、借鉴了什么</li>
+      </ul>
+    </section>
+
+    <section id="reflection">
+      <h2>Reflection</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>What worked</h3>
+          <p data-todo>一条被试玩或反馈证实的设计决定。</p>
+        </div>
+        <div class="text">
+          <h3>What I would do differently</h3>
+          <p data-todo>一条具体的下一步：先改什么，为什么。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="project-end"><a href="/">← All projects</a><a href="/" data-todo>下一个项目 →</a></div>
+  </main>
+  <footer class="site-footer">©2026 Dingqian Zhang</footer>
+</body>
+</html>

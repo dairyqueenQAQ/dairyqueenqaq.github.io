@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project Title — a project by DingQian Zhang.">
+  <title>Project Title — DingQian Zhang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/project.css">
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <a class="site-title" href="/">DingQian Zhang — Game Design Portfolio</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/aboutme/">AboutMe!</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Open Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden><a href="/aboutme/">AboutMe!</a></nav>
+  </header>
+
+  <!-- 换氛围：在 main 上加 style="--bg:#14100c; --fg:#fff; --accent:#e9a15f; background-image:url('/media/slug/background.webp')" -->
+  <main id="main" class="project">
+    <div class="project-open">
+      <p class="project-kicker">Video Game</p>
+      <h1>Project Title</h1>
+      <p class="project-pitch" data-todo>一句话：类型 + 玩家做什么 + 和同类哪里不同。</p>
+      <!-- 没有的链接直接删，不留空按钮 -->
+      <div class="project-actions">
+        <a href="https://itch.io/" data-todo>Play</a>
+        <a href="#video" data-todo>Watch video</a>
+      </div>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd data-todo>你的职责</dd></div>
+        <div><dt>Time</dt><dd data-todo>2026.1 - 2026.4</dd></div>
+        <div><dt>Team</dt><dd data-todo>人数，或 Individual Work</dd></div>
+        <div><dt>Software</dt><dd data-todo>引擎 / 工具</dd></div>
+      </dl>
+      <figure>
+        <div class="ph" data-todo style="--ratio: 16 / 9"><b>主视觉 16:9</b>一眼能看出玩法的实机画面，优先于海报</div>
+      </figure>
+      <nav class="project-toc" aria-label="On this page">
+        <a href="#video">Video</a>
+        <a href="#overview">Overview</a>
+        <a href="#goals">Design Goals</a>
+        <a href="#gameplay">Core Gameplay</a>
+        <a href="#systems">Systems</a>
+        <a href="#level">Level Design</a>
+        <a href="#iteration">Iteration</a>
+        <a href="#art">Art &amp; UI</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+    </div>
+
+    <section id="video">
+      <h2>Video</h2>
+      <!-- 有视频后，用下面这段替换占位框：
+      <div class="project-video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Project Title — Project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      -->
+      <figure>
+        <div class="ph" data-todo style="--ratio: 16 / 9"><b>视频 16:9</b>60–90 秒，前 5 秒就进玩法</div>
+      </figure>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>What I did</h3>
+          <ul>
+            <li data-todo>动词开头：设计了……（视频里能看到的东西）</li>
+            <li data-todo>实现了……</li>
+            <li data-todo>测试并调整了……</li>
+            <li data-todo>团队项目写清哪些不是你做的</li>
+          </ul>
+        </div>
+        <div class="text">
+          <h3>Summary</h3>
+          <p data-todo>2–4 句：玩家是谁、目标是什么、靠什么达成、什么在阻碍。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <h2>Design Goals</h2>
+      <div class="cols cols-3">
+        <div class="text">
+          <h3 data-todo>目标 1</h3>
+          <p data-todo>想让玩家感受到什么。后面每个机制都应能指回这里。</p>
+        </div>
+        <div class="text">
+          <h3 data-todo>目标 2</h3>
+          <p data-todo>第二个目标。</p>
+        </div>
+        <div class="text">
+          <h3 data-todo>目标 3</h3>
+          <p data-todo>第三个目标；没有就删，不凑数。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameplay">
+      <h2>Core Gameplay</h2>
+      <figure>
+        <div class="ph" data-todo style="--ratio: 21 / 9"><b>流程图 21:9</b>核心循环：行动 → 反馈 → 奖励 → 新决策</div>
+        <figcaption data-todo>玩家每一轮在做什么决定</figcaption>
+      </figure>
+      <div class="cols cols-3">
+        <div class="text">
+          <figure>
+            <div class="ph" data-todo style="--ratio: 4 / 3"><b>动图 4:3</b>只演示这一个机制</div>
+          </figure>
+          <h3 data-todo>机制 1</h3>
+          <p data-todo>规则一句话，再写它制造了什么选择。</p>
+        </div>
+        <div class="text">
+          <figure>
+            <div class="ph" data-todo style="--ratio: 4 / 3"><b>动图 4:3</b>只演示这一个机制</div>
+          </figure>
+          <h3 data-todo>机制 2</h3>
+          <p data-todo>规则一句话，再写它制造了什么选择。</p>
+        </div>
+        <div class="text">
+          <figure>
+            <div class="ph" data-todo style="--ratio: 4 / 3"><b>动图 4:3</b>只演示这一个机制</div>
+          </figure>
+          <h3 data-todo>机制 3</h3>
+          <p data-todo>规则一句话，再写它制造了什么选择。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 可选：没有真实内容就整节删除，并删掉目录里的链接 -->
+    <section id="systems">
+      <h2>Systems</h2>
+      <div class="cols cols-media">
+        <figure>
+          <div class="ph" data-todo style="--ratio: 16 / 9"><b>图解 16:9</b>系统图、数值曲线，或卡牌 / 敌人一览</div>
+        </figure>
+        <div class="text">
+          <h3 data-todo>最能代表你的系统：用结论当标题</h3>
+          <p data-todo>为什么需要它 → 怎么运作 → 你调了哪些数值。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 可选：没有真实内容就整节删除，并删掉目录里的链接 -->
+    <section id="level">
+      <h2>Level Design</h2>
+      <figure>
+        <div class="ph" data-todo style="--ratio: 21 / 9"><b>关卡图 21:9</b>俯视图，标出主路线、可选路线和关键节点</div>
+      </figure>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Beat</th><th>Player learns / does</th><th>Intensity</th></tr>
+          <tr><td data-todo>1 引入</td><td data-todo>安全环境里教一个机制</td><td data-todo>低</td></tr>
+          <tr><td data-todo>2 发展</td><td data-todo>机制组合</td><td data-todo>中</td></tr>
+          <tr><td data-todo>3 高潮</td><td data-todo>在压力下综合运用</td><td data-todo>高</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="iteration">
+      <h2>Iteration</h2>
+      <p data-todo>一句话：测了几轮、找谁测的。没有记录就不写数字。</p>
+      <div class="change">
+        <h3 data-todo>改动 1：用结论当标题</h3>
+        <div class="cols cols-2">
+          <figure>
+            <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动前截图</div>
+            <figcaption data-todo>Before：改动前</figcaption>
+          </figure>
+          <figure>
+            <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>同一角度的改动后截图</div>
+            <figcaption data-todo>After：改动后</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Problem</dt><dd data-todo>玩家具体做了什么？不要只写“体验不好”</dd></div>
+          <div><dt>Change</dt><dd data-todo>改了哪条规则 / 布局 / 数值</dd></div>
+          <div><dt>Result</dt><dd data-todo>改完再测，发生了什么变化</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3 data-todo>改动 2</h3>
+        <div class="cols cols-2">
+          <figure>
+            <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动前</div>
+            <figcaption data-todo>Before：改动前</figcaption>
+          </figure>
+          <figure>
+            <div class="ph" data-todo style="--ratio: 16 / 9"><b>图片 16:9</b>改动后</div>
+            <figcaption data-todo>After：改动后</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Problem</dt><dd data-todo>玩家具体做了什么？不要只写“体验不好”</dd></div>
+          <div><dt>Change</dt><dd data-todo>改了哪条规则 / 布局 / 数值</dd></div>
+          <div><dt>Result</dt><dd data-todo>改完再测，发生了什么变化</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 可选：没有真实内容就整节删除，并删掉目录里的链接 -->
+    <section id="art">
+      <h2>Art &amp; UI</h2>
+      <div class="cols cols-3">
+        <figure>
+          <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>参考与风格</div>
+          <figcaption data-todo>它如何帮助玩家读懂信息</figcaption>
+        </figure>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>场景 / 角色</div>
+          <figcaption data-todo>它如何帮助玩家读懂信息</figcaption>
+        </figure>
+        <figure>
+          <div class="ph" data-todo style="--ratio: 4 / 3"><b>图片 4:3</b>界面</div>
+          <figcaption data-todo>它如何帮助玩家读懂信息</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <h2>Reflection</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>What worked</h3>
+          <p data-todo>一条被试玩或反馈证实的设计决定。</p>
+        </div>
+        <div class="text">
+          <h3>What I would do differently</h3>
+          <p data-todo>一条具体的下一步：先改什么，为什么。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="project-end"><a href="/">← All projects</a><a href="/" data-todo>下一个项目 →</a></div>
+  </main>
+  <footer class="site-footer">©2026 Dingqian Zhang</footer>
+</body>
+</html>

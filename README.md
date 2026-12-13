@@ -14,12 +14,16 @@ To preview locally, serve the repository root with any static HTTP server (for e
 
 ## Lost in the Sands
 
-`/lostinthesands/` is not part of the old site, so the generator does not rebuild it. The page and `styles/pages/lostinthesands.css` are written by hand from the Figma frame "网页" in the `graduate-design` file: lengths in the stylesheet are Figma pixels multiplied by `--u`, which scales the 2560px design to the viewport. The sand image is a fixed full-viewport background. The YouTube video ID is in the page HTML.
+`/lostinthesands/` is not part of the old site, so the generator does not rebuild it. The page and `styles/pages/lostinthesands.css` are written by hand from the Figma frame "网页" in the `graduate-design` file: lengths in the stylesheet are Figma pixels multiplied by `--u`, which scales the 2560px design to the viewport. The sand image is a fixed full-viewport background. The YouTube video ID is in the page HTML. Everything after the video uses the shared project template (`styles/project.css`) with this page's colours.
 
-Its images come from the Figma source images saved in `Assets/LostInTheSands/`. Run `python tools/build_lostinthesands_media.py` (requires `Pillow`) to rebuild `media/lostinthesands/`.
+Its images come from the Figma source images saved in `Assets/LostInTheSands/`. Run `python tools/build_lostinthesands_media.py` (requires `Pillow`) to rebuild `media/lostinthesands/`. The gameplay clips (`gameplay-*.mp4`) and the diagrams (`core-loop*.svg`, `cross-layer*.svg`, standalone SVGs with their Raleway letters embedded) are added by hand.
 
 ## Desktop layout calibration
 
 The desktop reference viewport is 2560 x 1272 CSS pixels, calibrated visually against the owner's 3840 x 1908 reference screenshot (the actual OS/browser scaling was not independently measured). Content uses the original 2000px maximum width and 4vw side gutters. Typography follows the original viewport-based formula, capped at the content width; heading/paragraph margins are 34px/17px. Image frames preserve native aspect ratios, alignment, focal points, and corner radii, and reserve their grid area before lazy images load.
 
 Layout verification covered all eight pages at this desktop viewport and at 390px mobile width. Change shared layout rules in `styles/site.css`; the generator preserves image sizing metadata when pages are rebuilt.
+
+## New project pages
+
+New pages start from one of three placeholder templates (video game, board game, technical) in `.claude/skills/project-page/`. They share `styles/project.css` and are not rebuilt by the generator. Create one with `python .claude/skills/project-page/scripts/project_page.py new video-game my-slug "My Game"`, and run the same script with `check my-slug` before linking it from the home page.

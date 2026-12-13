@@ -18,7 +18,6 @@
 }
 .sands-column > p, .sands-column > h2 { margin: 0; padding: 0 calc(42 * var(--u)); font-size: inherit; font-weight: 400; }
 .sands-column > h2 { margin-top: calc(56 * var(--u)); }
-.sands-video + h2 { margin-top: calc(104 * var(--u)); }
 
 .sands-title { width: calc(1568 * var(--u)); margin: calc(27 * var(--u)) 0 0 calc(26 * var(--u)); }
 .sands-title img { width: 100%; height: auto; }
@@ -45,12 +44,26 @@
 /* The Figma placeholder is 1593x813; the player keeps that width at 16:9. */
 .sands-video { width: calc(1593 * var(--u)); aspect-ratio: 16 / 9; margin: calc(45 * var(--u)) 0 0 auto; }
 
+/* Everything after the video follows the shared project template (styles/project.css).
+   The dark veil keeps text readable over the bright sand at the bottom of the fixed background. */
+.sands-project {
+  --bg: transparent;
+  --fg: #fff;
+  --accent: #f0c987;
+  --muted: rgba(255, 255, 255, .8);
+  --col: min(1516px, calc(1516 * var(--u)));
+  padding-top: calc(40 * var(--u));
+  background: linear-gradient(rgba(26, 20, 14, 0), rgba(26, 20, 14, .84) 420px);
+}
+.sands-project h2 { padding-top: 0; border-top: 0; font-size: calc(64 * var(--u)); line-height: 1.174; }
+.sands-project .sands-overview p { max-width: none; }
+.loop-figure figcaption { margin-top: 1.2em; }
+
 @media (max-width: 767px) {
   .page-lostinthesands { --col: 88vw; }
   .sands-column { padding-top: calc(110px + 42 * var(--u)); font-size: clamp(23px, 6vw, 32px); }
   .sands-column > p, .sands-column > h2, .sands-tags { padding: 0 4vw; }
   .sands-column > h2 { margin-top: 20px; }
-  .sands-video + h2 { margin-top: 28px; }
   .sands-title { margin-top: 8px; }
   .sands-tags { flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: clamp(16px, 4.5vw, 21px); }
   .sands-tags li,
@@ -59,4 +72,6 @@
   .sands-tags-small { margin-top: 10px; font-size: clamp(14px, 3.8vw, 18px); }
   .sands-posters { margin-top: 24px; }
   .sands-video { margin-top: 12px; }
+  .sands-project { --col: 88vw; padding-top: 8px; }
+  .sands-project h2 { font-size: clamp(23px, 6vw, 32px); }
 }
