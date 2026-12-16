@@ -1,9 +1,10 @@
 /* Games I've played, shown on /games/ (scripts/games-feed.js) as cover + title cards. Newest entry last; the page shows it first.
-   BidKing is placed first on purpose, so it shows in the page's bottom row.
+   last: true puts a game in the page's bottom row instead (Meta Ghost, Gamble With Your Friends and BidKing, in list order).
    - slug:      the cover is /media/games/<slug>.webp, an official 600 x 900 image. Steam games use the store's library
                 capsule; Minecraft, VALORANT and Teamfight Tactics use their Microsoft Store poster. Games on neither
                 (League of Legends, Arknights and the mobile games) use official key art (the official site, or the
-                Nintendo eShop for Soul Knight), cropped to 2:3 with the official logo added where the site has one. source / sourceUrl record where each cover came from.
+                Nintendo eShop for Soul Knight), cropped to 2:3 with the official logo added where the site has one.
+                2048 has no key art: its cover is the official 2048 logo tile over the official site's share image. source / sourceUrl record where each cover came from.
    - title / titleZh: shown under the cover (titleZh may be empty).
    - genres:    the filter chips, Steam's official genres for the game (store page, English). Games that aren't on Steam
                 (League of Legends, Arknights, Minecraft, VALORANT, Teamfight Tactics and the mobile games) are matched by hand.
@@ -11,7 +12,6 @@
    - platform, tags: searchable only. Platform is a guess — change it to what you played on. */
 
 window.GAMES = [
-  { slug: 'bidking', title: 'BidKing', titleZh: '竞拍之王', year: '2026', platform: 'PC', genres: ['Casual', 'Indie', 'Massively Multiplayer', 'Simulation', 'Sports', 'Strategy'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/4128580/', tags: ['auction', 'party', 'online'] },
   { slug: 'pvz', title: 'Plants vs. Zombies', titleZh: '植物大战僵尸', year: '2009', platform: 'PC', genres: ['Strategy'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/3590/', tags: ['tower defense', 'classic'] },
   { slug: 'lol', title: 'League of Legends', titleZh: '英雄联盟', year: '2009', platform: 'PC', genres: ['Action', 'Strategy'], source: 'Riot Games', sourceUrl: 'https://www.riotgames.com/en', tags: ['moba', 'online', 'competitive'] },
   { slug: 'angrybirds', title: 'Angry Birds', titleZh: '愤怒的小鸟', year: '2009', platform: 'Mobile', genres: ['Casual'], source: 'Angry Birds official site', sourceUrl: 'https://www.angrybirds.com/', tags: ['physics', 'puzzle', 'classic'] },
@@ -21,9 +21,11 @@ window.GAMES = [
   { slug: 'templerun', title: 'Temple Run', titleZh: '神庙逃亡', year: '2011', platform: 'Mobile', genres: ['Action', 'Casual'], source: 'Imangi Studios', sourceUrl: 'https://imangistudios.com/thegames/temple-run/', tags: ['endless runner', 'classic'] },
   { slug: 'tothemoon', title: 'To the Moon', titleZh: '去月球', year: '2011', platform: 'PC', genres: ['Adventure', 'Indie', 'RPG'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/206440/', tags: ['story rich', 'narrative'] },
   { slug: 'subwaysurfers', title: 'Subway Surfers', titleZh: '地铁跑酷', year: '2012', platform: 'Mobile', genres: ['Action', 'Casual'], source: 'Subway Surfers official site', sourceUrl: 'https://subwaysurfers.com/', tags: ['endless runner'] },
+  { slug: 'badpiggies', title: 'Bad Piggies', titleZh: '捣蛋猪', year: '2012', platform: 'Mobile', genres: ['Casual'], source: 'Rovio official site', sourceUrl: 'https://www.rovio.com/games/bad-piggies/', tags: ['puzzle', 'physics', 'building', 'angry birds'] },
   { slug: 'ibbobb', title: 'ibb & obb', titleZh: '', year: '2013', platform: 'PC', genres: ['Action', 'Adventure', 'Indie'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/95400/', tags: ['co-op', 'puzzle platformer'] },
   { slug: 'isaac', title: 'The Binding of Isaac: Rebirth', titleZh: '以撒的结合：重生', year: '2014', platform: 'PC', genres: ['Action'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/250900/', tags: ['roguelike', 'indie'] },
   { slug: 'monumentvalley', title: 'Monument Valley', titleZh: '纪念碑谷', year: '2014', platform: 'Mobile', genres: ['Adventure', 'Casual', 'Indie', 'Strategy'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/1927720/', tags: ['puzzle', 'impossible geometry'] },
+  { slug: '2048', title: '2048', titleZh: '', year: '2014', platform: 'Mobile', genres: ['Casual', 'Indie'], source: '2048 official site', sourceUrl: 'https://play2048.co/', tags: ['puzzle', 'numbers'] },
   { slug: 'ori', title: 'Ori and the Blind Forest', titleZh: '奥日与黑暗森林', year: '2015', platform: 'PC', genres: ['Action'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/261570/', tags: ['metroidvania', 'platformer'] },
   { slug: 'inside', title: 'INSIDE', titleZh: '', year: '2016', platform: 'PC', genres: ['Action', 'Adventure', 'Indie'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/304430/', tags: ['puzzle platformer', 'atmospheric'] },
   { slug: 'clashroyale', title: 'Clash Royale', titleZh: '皇室战争', year: '2016', platform: 'Mobile', genres: ['Strategy'], source: 'Supercell', sourceUrl: 'https://supercell.com/en/games/clashroyale/', tags: ['card battle', 'pvp', 'online'] },
@@ -84,6 +86,7 @@ window.GAMES = [
   { slug: 'slaythespire2', title: 'Slay the Spire 2', titleZh: '杀戮尖塔2', year: '2026', platform: 'PC', genres: ['Indie', 'Strategy'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/2868840/', tags: ['deckbuilder', 'roguelike', 'indie'] },
   { slug: 'mecchachameleon', title: 'MECCHA CHAMELEON', titleZh: '', year: '2026', platform: 'PC', genres: ['Casual'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/4704690/', tags: ['party', 'hide and seek'] },
   { slug: 'probablystolen', title: 'Probably Stolen - Cyberpunk Shopkeeper Sim', titleZh: '深空当铺：可能是偷的', year: '2026', platform: 'PC', genres: ['Indie', 'RPG', 'Simulation', 'Strategy'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/4348910/', tags: ['shopkeeper', 'cyberpunk'] },
-  { slug: 'gamblewithyourfriends', title: 'Gamble With Your Friends', titleZh: '朋友，梭哈吧', year: '2026', platform: 'PC', genres: ['Adventure', 'Indie', 'Simulation'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/3892270/', tags: ['party', 'gambling', 'online'] },
-  { slug: 'metaghost', title: 'Meta Ghost: Breaking Show', titleZh: '数字魅影：极限竞赛', year: '2026', platform: 'PC', genres: ['Action', 'Indie', 'RPG'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/2507980/', tags: ['roguelike', 'action', 'anime'] }
+  { slug: 'metaghost', title: 'Meta Ghost: Breaking Show', titleZh: '数字魅影：极限竞赛', year: '2026', platform: 'PC', genres: ['Action', 'Indie', 'RPG'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/2507980/', last: true, tags: ['roguelike', 'action', 'anime'] },
+  { slug: 'gamblewithyourfriends', title: 'Gamble With Your Friends', titleZh: '朋友，梭哈吧', year: '2026', platform: 'PC', genres: ['Adventure', 'Indie', 'Simulation'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/3892270/', last: true, tags: ['party', 'gambling', 'online'] },
+  { slug: 'bidking', title: 'BidKing', titleZh: '竞拍之王', year: '2026', platform: 'PC', genres: ['Casual', 'Indie', 'Massively Multiplayer', 'Simulation', 'Sports', 'Strategy'], source: 'Steam', sourceUrl: 'https://store.steampowered.com/app/4128580/', last: true, tags: ['auction', 'party', 'online'] }
 ].map(g => ({ cover: `/media/games/${g.slug}.webp`, ...g }));
