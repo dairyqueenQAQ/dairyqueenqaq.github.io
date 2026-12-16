@@ -36,10 +36,19 @@
       </div>
     </article>`;
 
+  /* Column count: cards about 80% the size of the first layout (cards of at least 240px, at most 6 columns).
+     The grid always spans the page, so the nearest whole number of columns is used. */
+  const SCALE = 0.8, GAP = 16;
+  function columnCount(w) {
+    const base = Math.max(2, Math.min(6, Math.floor((w + GAP) / 240)));
+    const baseCard = (w - (base - 1) * GAP) / base;
+    return Math.max(2, Math.round((w + GAP) / (baseCard * SCALE + GAP)));
+  }
+
   /* Masonry: each card goes to the currently shortest column, so reading order stays left-to-right. */
   function layout(force) {
     const grid = $('#fd-grid');
-    const count = Math.max(2, Math.min(6, Math.floor((grid.clientWidth + 16) / 240)));
+    const count = columnCount(grid.clientWidth);
     if (!force && count === columns) return;
     columns = count;
     grid.style.setProperty('--cols', count);
