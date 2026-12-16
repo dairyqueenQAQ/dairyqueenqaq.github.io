@@ -1,0 +1,81 @@
+/* /games/ — top search bar, filter chips and full-width masonry cards (cover + title). */
+.page-feed {
+  /* Dark theme over the home page's smoke image. */
+  --accent: #ff6b4f;
+  --ink: #f4f4f2;
+  --muted: rgba(255,255,255,.56);
+  --soft: rgba(255,255,255,.08);
+  --line: rgba(255,255,255,.12);
+  --glass: rgba(14,14,14,.6);
+  --bar: rgba(8,8,8,.58);
+  --top: 72px;
+  --gutter: clamp(20px, 3vw, 64px);
+  color-scheme: dark;
+  background: none; /* the page colour sits on <html>, so the fixed image below can show through */
+  color: var(--ink);
+  font-family: Raleway, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 15px;
+}
+.page-feed button { font: inherit; color: inherit; }
+.page-feed svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root:has(body.page-feed) { background: #050505; }
+/* Fixed full-window background, as on the home page; the overlay keeps text readable. */
+.page-feed::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.35) 100%), url('/media/home/010.webp') center / cover no-repeat; }
+
+/* Top bar */
+.fd-top { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); align-items: center; gap: 24px; height: var(--top); padding: 0 var(--gutter); background: var(--bar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.fd-brand { display: grid; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -.01em; line-height: 1.15; }
+.fd-brand span { font-weight: 500; font-size: 11.5px; letter-spacing: .04em; color: var(--muted); }
+.fd-search { justify-self: center; display: flex; align-items: center; gap: 10px; width: min(520px, 100%); height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--muted); }
+.fd-search:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }
+.fd-search svg { width: 18px; height: 18px; flex: none; }
+.fd-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; }
+.fd-search input::placeholder { color: var(--muted); }
+.fd-top-links { justify-self: end; display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+.fd-top-links a { text-decoration: none; color: rgba(255,255,255,.72); }
+.fd-top-links a:hover { color: var(--ink); }
+
+/* Content spans the window, with a gutter on each side. */
+.fd-main { min-width: 0; padding: 0 var(--gutter) 80px; }
+
+/* Chips */
+.fd-chips { position: sticky; top: var(--top); z-index: 20; display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter) 14px; background: var(--bar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); scrollbar-width: none; }
+.fd-chips::-webkit-scrollbar { display: none; }
+.fd-chip { flex: none; height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.66); font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
+.fd-chip:hover { background: var(--soft); color: #fff; }
+.fd-chip.is-active { background: rgba(255,255,255,.16); color: #fff; font-weight: 700; }
+.fd-empty { padding: 60px 12px; color: var(--muted); text-align: center; }
+.fd-empty button { border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+/* Masonry */
+.fd-chips + .fd-empty + .fd-grid { margin-top: 14px; }
+.fd-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; align-items: start; }
+.fd-col { display: grid; gap: 22px; min-width: 0; }
+.fd-card { min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.07); border-radius: 16px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: fd-rise .45s both; }
+@keyframes fd-rise { from { opacity: 0; transform: translateY(10px); } }
+.fd-cover { aspect-ratio: 2 / 3; overflow: hidden; background: var(--soft); }
+.fd-cover > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fd-card-body { padding: 10px 12px 12px; }
+.fd-card-sub { min-height: 1.4em; margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fd-card h3 { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.42; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 767px) {
+  .page-feed { --top: 96px; --gutter: 3vw; }
+  .fd-top { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 0 var(--gutter); }
+  .fd-brand span { display: none; }
+  .fd-search { grid-column: 1 / -1; grid-row: 2; height: 38px; width: 100%; }
+  .fd-top { height: var(--top); align-content: center; row-gap: 10px; }
+  .fd-top-links { gap: 14px; font-size: 13px; }
+  .fd-top-links a:first-child { display: none; }
+  .fd-main { padding-bottom: 40px; }
+  .fd-chips { top: calc(var(--top) - 1px); padding-block: 8px 10px; }
+  .fd-grid { gap: 8px; }
+  .fd-col { gap: 14px; }
+  .fd-card { border-radius: 10px; }
+  .fd-card h3 { font-size: 13.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-card { animation: none; }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Games DingQian Zhang has played.">
+  <title>Games I've Played · DingQian Zhang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/pages/games-feed.css">
+  <script src="/games/data.js" defer></script>
+  <script src="/scripts/games-feed.js" defer></script>
+</head>
+<body class="page-feed">
+  <a class="skip-link" href="#main">Skip to Content</a>
+
+  <header class="fd-top">
+    <a class="fd-brand" href="/">DingQian Zhang<span>Game Design Portfolio</span></a>
+    <label class="fd-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span class="visually-hidden">Search games</span>
+      <input id="fd-q" type="search" placeholder="Search games, genres, tags" autocomplete="off">
+    </label>
+    <nav class="fd-top-links" aria-label="Main navigation"><a href="/">Projects</a><a href="/aboutme/">AboutMe!</a></nav>
+  </header>
+
+  <main id="main" class="fd-main">
+    <h1 class="visually-hidden">Games I've played</h1>
+    <div class="fd-chips" id="fd-chips" role="toolbar" aria-label="Filter games"></div>
+    <p class="fd-empty" id="fd-empty" hidden>No games match. <button type="button" data-reset>Show all</button></p>
+    <div class="fd-grid" id="fd-grid" aria-live="polite"></div>
+  </main>
+</body>
+</html>

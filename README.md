@@ -24,6 +24,10 @@ The desktop reference viewport is 2560 x 1272 CSS pixels, calibrated visually ag
 
 Layout verification covered all eight pages at this desktop viewport and at 390px mobile width. Change shared layout rules in `styles/site.css`; the generator preserves image sizing metadata when pages are rebuilt.
 
+## Games I've played (draft)
+
+`/games/` lists games I've played as cover cards (cover + title, over the home page's background), not yet linked from the home page. Cards don't open anything yet. The list is in `games/data.js`; the filter chips are each game's Steam genres (games not on Steam are matched by hand), and platforms are guesses. Covers are official art, 600 x 900 WebP in `media/games/`: the Steam store's library capsule for Steam games, the Microsoft Store poster for Minecraft, VALORANT and Teamfight Tactics, and for the rest (League of Legends, Arknights, mobile games) key art from the official site, cropped to 2:3 with the official logo added where available. Each entry's `source` / `sourceUrl` records where its cover came from. Code: `scripts/games-feed.js`, `styles/pages/games-feed.css`.
+
 ## New project pages
 
 New pages start from one of three placeholder templates (video game, board game, technical) in `.claude/skills/project-page/`. They share `styles/project.css` and are not rebuilt by the generator. Create one with `python .claude/skills/project-page/scripts/project_page.py new video-game my-slug "My Game"`, and run the same script with `check my-slug` before linking it from the home page.
