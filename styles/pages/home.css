@@ -1475,3 +1475,38 @@
   .fe-block-home-bee-image .sqs-block-alignment-wrapper,
   .fe-block-home-bee-date .sqs-block-alignment-wrapper { align-items: flex-end; }
 }
+
+/* Desktop: the intro text (left) and the first project cards (right) each stack in their own column,
+   so text that wraps onto more lines (narrow windows, browser zoom) no longer stretches the rows the
+   cards sit in. Sizes still follow the grid's row and column units. On phones the wrappers vanish
+   and every block keeps its own grid position. */
+.home-col { display: contents; }
+@media (min-width: 768px) {
+  .home-col {
+    --row: calc(var(--container-width) * var(--row-height-scaling-factor));
+    display: flex;
+    flex-direction: column;
+    row-gap: 11px;
+    min-width: 0;
+    z-index: 12;
+  }
+  .home-col > .fe-block { flex: none; }
+
+  /* Left: 9 columns, rows 6-41. */
+  .home-col-left { grid-area: 6/3/41/12; --c: calc((100% - 88px) / 9); }
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038,
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630,
+  .home-col-left > .fe-block-ea6d2eebc6cb8891c4cc { width: calc(var(--c) * 7 + 66px); }
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_2426 { height: calc(var(--row) * 9 + 88px); margin-top: calc(var(--row) * 3 + 33px); }
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630 { margin-top: calc(var(--row) * 2 + 22px); }
+
+  /* Right: 10 columns, rows 6-42; cards keep the same row heights as before. */
+  .home-col-right { grid-area: 6/14/42/24; --c: calc((100% - 99px) / 10); }
+  .home-col-right > .fe-block { width: calc(var(--c) * 7 + 66px); min-height: var(--row); }
+  .home-col-right > .fe-block-yui_3_17_2_1_1763364370381_40951 { width: 100%; min-height: calc(var(--row) * 2 + 11px); }
+  .home-col-right > .fe-block-yui_3_17_2_1_1763364370381_37957 { width: calc(var(--c) * 9 + 88px); height: var(--row); }
+  .home-col-right > .fe-block-efeabbb2184fe1a793e4 { height: calc(var(--row) * 5 + 44px); }
+  .home-col-right > .fe-block-home-bee-image,
+  .home-col-right > .fe-block-de96d8f366034dfbdbd1 { height: calc(var(--row) * 7 + 66px); }
+  .home-col-right > .fe-block-53222de2d572d1143714 { height: calc(var(--row) * 6 + 55px); }
+}
