@@ -39,8 +39,14 @@
 /* Content spans the window, with a gutter on each side. */
 .fd-main { min-width: 0; padding: 0 var(--gutter) 80px; }
 
-/* Chips */
-.fd-chips { position: sticky; top: var(--top); z-index: 20; display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter) 14px; background: var(--bar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); scrollbar-width: none; }
+/* Switch + chips bar */
+.fd-bar { position: sticky; top: var(--top); z-index: 20; display: flex; align-items: center; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter) 14px; background: var(--bar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.fd-switch { flex: none; display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); }
+.fd-switch button { height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.66); font-weight: 600; font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
+.fd-switch button:hover { color: #fff; }
+.fd-switch button[aria-pressed="true"] { background: #f4f4f2; color: #111; }
+.fd-chips { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.fd-chips:not(:empty) { padding-left: 14px; border-left: 1px solid var(--line); }
 .fd-chips::-webkit-scrollbar { display: none; }
 .fd-chip { flex: none; height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.66); font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
 .fd-chip:hover { background: var(--soft); color: #fff; }
@@ -49,7 +55,7 @@
 .fd-empty button { border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; }
 
 /* Masonry */
-.fd-chips + .fd-empty + .fd-grid { margin-top: 14px; }
+.fd-bar + .fd-empty + .fd-grid { margin-top: 14px; }
 .fd-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; align-items: start; }
 .fd-col { display: grid; gap: 22px; min-width: 0; }
 .fd-card { min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.07); border-radius: 16px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: fd-rise .45s both; }
@@ -70,13 +76,67 @@
   .fd-top-links { gap: 14px; font-size: 13px; }
   .fd-top-links a:first-child { display: none; }
   .fd-main { padding-bottom: 40px; }
-  .fd-chips { top: calc(var(--top) - 1px); padding-block: 8px 10px; }
+  .fd-bar { top: calc(var(--top) - 1px); padding-block: 8px 10px; gap: 10px; }
+  .fd-switch button { height: 30px; padding: 0 12px; font-size: 13px; }
+  .fd-chips:not(:empty) { padding-left: 10px; }
   .fd-grid { gap: 8px; }
   .fd-col { gap: 14px; }
   .fd-card { border-radius: 10px; }
   .fd-card h3 { font-size: 13.5px; }
 }
 
+/* Board games: a walnut shelf wall of square cubbies, a box standing in each (see the reference board game wall).
+   The wall's wood shows through the grid gaps as the shelf boards; each cubby is a shaded recess. */
+.bw { margin-top: 18px; }
+.bw-wall {
+  --wood: #5a3c26;
+  --board: clamp(8px, 1.1vw, 14px);
+  display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: var(--board);
+  max-width: 1500px; margin: 0 auto; padding: var(--board);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 7px, rgba(255,255,255,.025) 7px 8px, transparent 8px 13px),
+    linear-gradient(180deg, #6b4a30, var(--wood) 40%, #4a311f);
+  box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.bw-cell {
+  position: relative; aspect-ratio: 1 / 1.04; display: flex; align-items: flex-end; justify-content: center;
+  padding: 6% 6% 0; min-width: 0;
+  background: linear-gradient(180deg, #120d09 0%, #21170f 55%, #2c1f15 100%);
+  box-shadow: inset 0 14px 18px -8px rgba(0,0,0,.85), inset 10px 0 14px -10px rgba(0,0,0,.7), inset -10px 0 14px -10px rgba(0,0,0,.7);
+}
+/* The shelf's front lip under each box. */
+.bw-cell::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,220,180,.08); }
+/* Each box keeps its own shape (--ar = width / height) and is as large as the cubby allows, standing on the shelf. */
+.bw-cell { container-type: size; }
+.bw-box { position: relative; width: min(100cqw, calc(100cqh * var(--ar, 1))); aspect-ratio: var(--ar, 1); margin: 0; outline: 0; cursor: default;
+  transition: transform .25s cubic-bezier(.2,.7,.3,1); transform-origin: 50% 100%; }
+.bw-box img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.08), -6px 10px 16px rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.5); }
+/* The name fades in over the bottom of the box on hover or keyboard focus. */
+/* A cut-out stack of several boxes: transparent edges, so shadow the shapes, not the rectangle. */
+.bw-stack img { box-shadow: none; border-radius: 0; filter: drop-shadow(-5px 9px 10px rgba(0,0,0,.55)); }
+.bw-box figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding: 26px 8px 8px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.88) 55%); color: #fff; text-align: center; line-height: 1.3;
+  font-size: 12.5px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+.bw-box figcaption strong { display: block; font-weight: 600; }
+.bw-box figcaption span { display: block; color: var(--muted); font-size: 12px; }
+.bw-box:hover, .bw-box:focus-visible { transform: translateY(-6px) scale(1.04); z-index: 4; }
+.bw-box:hover figcaption, .bw-box:focus-visible figcaption { opacity: 1; transform: none; }
+.bw-box:focus-visible img { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bw-cell:has(.bw-box:hover, .bw-box:focus-visible) { z-index: 4; }
+/* Phones and touch screens: no hover, so the title sits under each box. */
+@media (hover: none) {
+  .bw-cell { aspect-ratio: 1 / 1.25; padding: 8% 8% 24px; }
+  .bw-box { position: static; transform: none !important; }
+  .bw-box figcaption { position: absolute; left: 4px; right: 4px; bottom: 5px; width: auto; max-width: none; padding: 0; background: none;
+    opacity: 1 !important; transform: none !important; font-size: 11px; line-height: 1.3; }
+  .bw-box figcaption strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .bw-box figcaption span { display: none; }
+  .bw-box figcaption strong { font-weight: 600; color: rgba(255,255,255,.8); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fd-card { animation: none; }
+  .bw-box { transition: none; }
 }

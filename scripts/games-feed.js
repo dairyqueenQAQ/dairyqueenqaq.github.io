@@ -1,20 +1,26 @@
-/* /games/: filter chips, search and masonry cover cards, rendered from /games/data.js. */
+/* /games/: a Video Games / Board Games switch, filter chips and search.
+   Video games are masonry cover cards from /games/data.js; board games are a shelf wall from /games/boardgames.js.
+   The board view is also reachable as /games/#board. */
 (() => {
-  const games = window.GAMES || [];
+  const lists = { video: window.GAMES || [], board: window.BOARDGAMES || [] };
   const $ = sel => document.querySelector(sel);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const state = { chip: 'All', q: '' };
+  const state = { mode: location.hash === '#board' ? 'board' : 'video', chip: 'All', q: '' };
+  let games = lists[state.mode];
   let visible = [];
   let columns = 0;
 
-  /* Filter chips: every Steam genre in the list, the most common first. */
-  const counts = new Map();
-  games.forEach(g => (g.genres || []).forEach(x => counts.set(x, (counts.get(x) || 0) + 1)));
-  const genres = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a));
+  /* Filter chips: every genre in the current list, the most common first (none for a list without genres). */
+  function genresOf(list) {
+    const counts = new Map();
+    list.forEach(g => (g.genres || []).forEach(x => counts.set(x, (counts.get(x) || 0) + 1)));
+    return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a));
+  }
 
   function renderChips() {
-    const chips = ['All', ...genres];
+    const genres = genresOf(games);
+    const chips = genres.length ? ['All', ...genres] : [];
     $('#fd-chips').innerHTML = chips.map(c =>
       `<button type="button" class="fd-chip${c === state.chip ? ' is-active' : ''}" data-chip="${esc(c)}" aria-pressed="${c === state.chip}">${esc(c)}</button>`).join('');
   }
@@ -24,6 +30,7 @@
     const list = games.filter(g =>
       (state.chip === 'All' || (g.genres || []).includes(state.chip)) &&
       (!q || [g.title, g.titleZh, g.platform, ...(g.genres || []), ...(g.tags || [])].join(' ').toLowerCase().includes(q)));
+    if (state.mode === 'board') return list;           // the shelf keeps list order
     const rest = list.filter(g => !g.last).reverse(); // newest first
     return [...rest, ...list.filter(g => g.last)];   // games marked last: true end the page, in list order
   }
@@ -82,12 +89,57 @@
     $('#fd-empty').hidden = visible.length > 0;
   }
 
+  /* Board games: a wall of square shelf cubbies, one box in each, filled row by row like a bookcase.
+     The last row is finished with empty cubbies so the wall stays a rectangle. */
+  const box = g => `<div class="bw-cell">
+      <figure class="bw-box${g.stack ? ' bw-stack' : ''}" tabindex="0" style="--ar:${g.w && g.h ? g.w / g.h : 1}">
+        <img src="${esc(g.cover)}" alt="${esc(g.title)}"${g.w ? ` width="${g.w}" height="${g.h}"` : ''} loading="lazy" decoding="async">
+        <figcaption><strong>${esc(g.title)}</strong>${g.titleZh ? `<span>${esc(g.titleZh)}</span>` : ''}</figcaption>
+      </figure>
+    </div>`;
+  const BOX = 150;
+  /* As many cubbies per row as fit (3 to 8), or up to two fewer when that leaves fewer empty cubbies in the last row. */
+  function wallColumns(w) {
+    const most = Math.max(3, Math.min(8, Math.floor(w / BOX)));
+    const n = visible.length;
+    if (!n) return most;
+    let best = most;
+    for (let c = most; c >= Math.max(3, most - 2); c--) if ((c - n % c) % c < (best - n % best) % best) best = c;
+    return best;
+  }
+  function renderWall() {
+    const wall = $('#bw-wall');
+    const cols = wallColumns(wall.clientWidth);
+    wall.style.setProperty('--cols', cols);
+    const empty = (cols - (visible.length % cols)) % cols || (visible.length ? 0 : cols);
+    wall.innerHTML = visible.map(box).join('') + '<div class="bw-cell bw-empty" aria-hidden="true"></div>'.repeat(empty);
+    wall.dataset.cols = cols;
+  }
+
   function refresh() {
     visible = filtered();
-    layout(true);
+    const board = state.mode === 'board';
+    $('#fd-grid').hidden = board;
+    $('#bw').hidden = !board;
+    if (board) { columns = 0; $('#fd-grid').innerHTML = ''; renderWall(); $('#fd-empty').hidden = visible.length > 0 || !lists.board.length; }
+    else layout(true);
+  }
+
+  function setMode(mode) {
+    if (mode === state.mode) return;
+    Object.assign(state, { mode, chip: 'All' });
+    games = lists[mode];
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+    document.body.classList.toggle('is-board', mode === 'board');
+    $('#fd-q').placeholder = mode === 'board' ? 'Search board games' : 'Search games, genres, tags';
+    history.replaceState(null, '', mode === 'board' ? '#board' : location.pathname);
+    renderChips();
+    refresh();
   }
 
   document.addEventListener('click', e => {
+    const mode = e.target.closest('[data-mode]');
+    if (mode) return setMode(mode.dataset.mode);
     const chip = e.target.closest('[data-chip]');
     if (chip) { state.chip = chip.dataset.chip; renderChips(); return refresh(); }
     if (e.target.closest('[data-reset]')) {
@@ -100,8 +152,14 @@
 
   let timer;
   $('#fd-q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value; refresh(); }, 120); });
-  new ResizeObserver(() => layout(false)).observe($('#fd-grid'));
+  new ResizeObserver(() => { if (state.mode === 'video') layout(false); }).observe($('#fd-grid'));
+  new ResizeObserver(() => {
+    const wall = $('#bw-wall');
+    if (state.mode === 'board' && String(wallColumns(wall.clientWidth)) !== wall.dataset.cols) renderWall();
+  }).observe($('#bw'));
 
-  renderChips();
-  refresh();
+  addEventListener('hashchange', () => setMode(location.hash === '#board' ? 'board' : 'video'));
+
+  if (state.mode === 'board') { state.mode = 'video'; setMode('board'); }
+  else { renderChips(); refresh(); }
 })();

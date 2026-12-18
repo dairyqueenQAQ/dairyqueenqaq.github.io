@@ -1,0 +1,42 @@
+/* Board games I've played, shown on /games/ (scripts/games-feed.js) in the Board Games view as a shelf wall.
+   The wall shows them in list order, left to right and top to bottom.
+   - slug:      the box image is /media/boardgames/<slug>.webp, the official box front (publisher art, from a board game
+                shop's product page), trimmed to the box. source / sourceUrl record where each image came from.
+   - w / h:     the image's size; boxes keep their real shape on the shelf (tall card-game boxes stay tall).
+   - title / titleZh: shown when a box is hovered or focused (titleZh may be empty).
+   - year, tags: searchable only. */
+
+window.BOARDGAMES = [
+  { slug: 'castlesofburgundy', title: 'The Castles of Burgundy', titleZh: '勃艮第城堡', year: '2011', w: 423, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/the-castles-of-burgundy-2019', tags: ['dice', 'tile placement', 'alea'] },
+  { slug: 'scout', title: 'SCOUT', titleZh: '', year: '2019', w: 341, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/scout', tags: ['card game', 'oink games'] },
+  { slug: 'seasaltpaper', title: 'Sea Salt & Paper', titleZh: '海盐折纸', year: '2022', w: 450, h: 600, source: '401 Games', sourceUrl: 'https://store.401games.ca/products/sea-salt-paper', tags: ['card game', 'set collection'] },
+  { slug: 'lasvegas', title: 'Las Vegas Royale', titleZh: '拉斯维加斯 豪华版', year: '2019', w: 424, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/las-vegas-royale', tags: ['dice', 'party', 'alea'] },
+  { slug: 'mindmgmt', title: 'MIND MGMT: The Psychic Espionage "Game."', titleZh: '心灵特工', year: '2021', w: 453, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/mind-mgmt-the-psychic-espionage-game-1', tags: ['hidden movement', 'deduction', 'one vs many'] },
+  { slug: 'kelp', title: 'Kelp: Shark vs Octopus', titleZh: '', year: '2024', w: 600, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/kelp-shark-vs-octopus', tags: ['two player', 'asymmetric', 'bluffing'] },
+  { slug: 'lifeboat', title: 'Live On (Lifeboat)', titleZh: '怒海求生', year: '2002', w: 300, h: 410, source: 'Chinese edition box (100 Games), photo supplied by DingQian; front face straightened', sourceUrl: '', tags: ['negotiation', 'hidden roles', 'lifeboat'] },
+  { slug: 'abracadawhat', title: 'Abracada...What?', titleZh: '出包魔法师', year: '2014', w: 559, h: 561, source: 'Board Game Bliss (box front straightened from the 3D box image)', sourceUrl: 'https://www.boardgamebliss.com/products/abracada-what', tags: ['deduction', 'family'] },
+  { slug: 'splendor', title: 'Splendor', titleZh: '璀璨宝石', year: '2014', w: 469, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/splendor', tags: ['engine building', 'gems'] },
+  { slug: '7wondersduel', title: '7 Wonders Duel', titleZh: '七大奇迹：对决', year: '2015', w: 600, h: 599, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/7-wonders-duel', tags: ['two player', 'card drafting'] },
+  { slug: 'harmonies', title: 'Harmonies', titleZh: '自然和弦', year: '2024', w: 600, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/harmonies', tags: ['tile placement', 'animals'] },
+  { slug: 'sanguosha', title: 'Legends of the Three Kingdoms', titleZh: '三国杀', year: '2008', w: 600, h: 435, source: 'Chinese 精装合集 box (Yoka Games), photo supplied by DingQian; front face straightened', sourceUrl: '', tags: ['hidden roles', 'card game', 'sanguosha'] },
+  { slug: 'startups', title: 'Startups', titleZh: '', year: '2017', w: 341, h: 600, source: 'Oink Games', sourceUrl: 'https://oinkgames.com/en/games/analog/startups/', tags: ['card game', 'oink games', 'investing'] },
+  { slug: 'movingwild', title: 'Moving Wild', titleZh: '', year: '2024', w: 342, h: 600, source: 'Oink Games', sourceUrl: 'https://oinkgames.com/en/games/analog/moving-wild/', tags: ['card drafting', 'animals', 'oink games'] },
+  { slug: 'carcassonne', title: 'Carcassonne', titleZh: '卡卡颂', year: '2000', w: 435, h: 597, source: 'Board Game Bliss (box front straightened from the 3D box image)', sourceUrl: 'https://www.boardgamebliss.com/products/carcassonne', tags: ['tile placement', 'classic'] },
+  { slug: 'camelup', title: 'Camel Up', titleZh: '骆驼快跑', year: '2014', w: 600, h: 599, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/camel-up', tags: ['betting', 'racing', 'family'] },
+  { slug: 'betrayal', title: 'Betrayal at House on the Hill', titleZh: '山中小屋', year: '2004', w: 593, h: 600, source: 'Board Game Bliss (2nd edition box)', sourceUrl: 'https://www.boardgamebliss.com/products/betrayal-at-house-on-the-hill', tags: ['haunted house', 'traitor', 'exploration'] },
+  { slug: 'bloodontheclocktower', title: 'Blood on the Clocktower', titleZh: '血染钟楼', year: '2022', w: 497, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/blood-on-the-clocktower-1', tags: ['social deduction', 'hidden roles', 'storyteller'] },
+  { slug: 'manila', title: 'Manila', titleZh: '马尼拉', year: '2005', w: 598, h: 600, source: 'Board Game Bliss (Zoch edition box)', sourceUrl: 'https://www.boardgamebliss.com/products/manila', tags: ['betting', 'auction', 'dice'] },
+  { slug: 'decrypto', title: 'Decrypto', titleZh: '解码战', year: '2018', w: 418, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/decrypto', tags: ['team', 'word game', 'deduction'] },
+  { slug: 'splendorpokemon', title: 'Splendor: Pokémon', titleZh: '璀璨宝石：宝可梦', year: '2023', w: 472, h: 600, source: 'User-supplied photo (Chinese edition box)', sourceUrl: '', tags: ['engine building', 'pokemon'] },
+  { slug: 'deepseaadventure', title: 'Deep Sea Adventure', titleZh: '', year: '2014', w: 341, h: 600, source: 'Oink Games', sourceUrl: 'https://oinkgames.com/en/games/analog/deep-sea-adventure/', tags: ['push your luck', 'oink games'] },
+  { slug: 'halligalli', title: 'Halli Galli', titleZh: '德国心脏病', year: '1990', w: 449, h: 600, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/halli-galli-1', tags: ['party', 'speed', 'bell'] },
+  { slug: 'themessage', title: 'The Message', titleZh: '风声', year: '2009', w: 426, h: 372, source: 'Board Game Bliss (Chinese edition box)', sourceUrl: 'https://www.boardgamebliss.com/products/the-message', tags: ['hidden roles', 'deduction', 'spy'] },
+  { slug: 'coup', title: 'Coup', titleZh: '政变', year: '2012', w: 399, h: 597, source: 'Board Game Bliss', sourceUrl: 'https://www.boardgamebliss.com/products/coup', tags: ['bluffing', 'hidden roles'] },
+  { slug: 'uno', title: 'UNO', titleZh: '', year: '1971', w: 404, h: 600, source: 'Mattel Shop', sourceUrl: 'https://shop.mattel.com/products/uno-w2087-en-ca', tags: ['card game', 'party', 'classic'] },
+  { slug: 'davincicode', title: 'Da Vinci Code (Coda)', titleZh: '达芬奇密码', year: '2002', w: 540, h: 600, source: 'User-supplied photo (Chinese edition box)', sourceUrl: '', tags: ['deduction', 'number tiles'] },
+  { slug: 'survive', title: 'Survive: Escape from Atlantis!', titleZh: '逃离亚特兰蒂斯', year: '1982', w: 600, h: 553, source: 'Board Game Bliss (30th anniversary edition)', sourceUrl: 'https://www.boardgamebliss.com/products/survive-escape-from-atlantis-30th-anniversary-edition', tags: ['survival', 'take that', 'family'] },
+  { slug: '6nimmt', title: '6 nimmt! (Take 5)', titleZh: '谁是牛头王', year: '1994', w: 388, h: 500, source: 'Board Game Bliss (AMIGO)', sourceUrl: 'https://www.boardgamebliss.com/products/6-nimmt', tags: ['card game', 'party', 'simultaneous'] },
+  { slug: 'ankh', title: 'Ankh: Rune of Life', titleZh: '安卡：生命之符', year: '', w: 600, h: 600, source: 'User-supplied image (Sanhanya / 地核桌游)', sourceUrl: '', tags: ['egypt', 'mythology'] },
+  { slug: 'jisutaotuo', title: '极速逃脱 1–4', titleZh: '亡命房间 · 活命岛 · 逃命疫区 · 殒命太空', year: '', w: 433, h: 592, stack: true, source: 'User-supplied photo (疯鸟新桌游), boxes 1–4 cut out and stacked', sourceUrl: '', tags: ['escape room', 'party', '亡命房间', '活命岛', '逃命疫区', '殒命太空'] },
+  { slug: 'incangold', title: 'Incan Gold', titleZh: '印加宝藏', year: '2005', w: 600, h: 443, source: 'Pandemonium Books', sourceUrl: 'https://pandemoniumbooks.com/products/incan-gold', tags: ['push your luck', 'party', 'diamant'] }
+].map(g => ({ cover: `/media/boardgames/${g.slug}.webp`, ...g }));
