@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bee My Flower — a 2v2 board game about bees and flowers, by DingQian Zhang and team.">
+  <title>Bee My Flower — DingQian Zhang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/project.css">
+  <link rel="stylesheet" href="/styles/pages/beemyflower.css">
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body class="page-beemyflower">
+  <a class="skip-link" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <a class="site-title" href="/">DingQian Zhang — Game Design Portfolio</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/aboutme/">AboutMe!</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Open Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden><a href="/aboutme/">AboutMe!</a></nav>
+  </header>
+
+  <main id="main" class="project bee-project">
+    <div class="project-open">
+      <p class="project-kicker">Board Game</p>
+      <h1>Bee My Flower</h1>
+      <p class="project-pitch">A 2v2 race to the hive: one teammate flies the bee, the other grows the flowers it needs to get home.</p>
+      <div class="project-actions">
+        <a href="/media/beemyflower/rulebook.pdf">Rulebook PDF</a>
+        <a href="#how-to-play">How to play</a>
+      </div>
+      <dl class="project-facts">
+        <div><dt>Players</dt><dd>2 - 4 (best with 4)</dd></div>
+        <div><dt>Length</dt><dd>20 - 30 min</dd></div>
+        <div><dt>Software</dt><dd>Photoshop / Blender<br>Procreate / Figma</dd></div>
+        <div><dt>Role (team of 4)</dt><dd>Lead Artist &amp; Designer</dd></div>
+        <div><dt>Time</dt><dd>2026.9 - 2026.10</dd></div>
+      </dl>
+      <figure>
+        <img src="/media/beemyflower/hero.webp" width="1920" height="1080" loading="eager" decoding="async" alt="The finished game on a table: the box with its flower and bee art, the rulebook, the green hexagonal board with flower tiles and two bees, and a basket of pollen tokens">
+      </figure>
+    </div>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>What I did</h3>
+          <ul>
+            <li>Art direction: set the overall art style of the game.</li>
+            <li>Board: painted the board art and made the physical board by hand.</li>
+            <li>Bees: made the 3D model that we printed for both bee pieces.</li>
+            <li>Design: proposed mutualism as our starting theme at the first brainstorm, then helped settle the game as a team-versus-team game built on cooperation inside each team.</li>
+          </ul>
+          <p>Team: Noah Z (Producer), Lucian (Lead Designer), Steven, that is me (Lead Artist), and Erika (Usability / QA Lead).</p>
+        </div>
+        <div class="text">
+          <h3>Summary</h3>
+          <p>Each team has a Bee player and a Flower player. The Bee rolls a die and flies across open flowers. Landing on one, it must give pollen to that flower's owner before collecting its own, even when the owner is on the other team.</p>
+          <p>The Flower player spends that pollen to plant flowers, then opens or closes them to clear a path for their Bee or to block the other one. The first Bee to bring at least 10 pollen back to the Hive wins.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="components">
+      <h2>Components</h2>
+      <p>Each component as the rulebook shows it, next to the finished piece.</p>
+      <div class="parts">
+        <figure class="part part-single">
+          <div class="part-art">
+            <img class="drawn" src="/media/beemyflower/comp-board-drawn.webp" width="700" height="771" loading="lazy" decoding="async" alt="Board art: green hexagons around the Hive, each marked with a pollen cost">
+          </div>
+          <figcaption><b>Hexagonal board</b><span>1</span></figcaption>
+        </figure>
+        <figure class="part part-beedie">
+          <div class="part-art">
+            <img class="drawn bees-drawn" src="/media/beemyflower/comp-bees-drawn.webp" width="294" height="123" loading="lazy" decoding="async" alt="Rulebook drawing of the white bee and the yellow bee">
+            <img class="drawn die-drawn" src="/media/beemyflower/comp-die-drawn.webp" width="76" height="80" loading="lazy" decoding="async" alt="Rulebook drawing of a four-sided die">
+          </div>
+          <figcaption><b>Bees &amp; die</b><span>2 bees, 1 D4</span></figcaption>
+        </figure>
+        <figure class="part">
+          <div class="part-art">
+            <img class="drawn" src="/media/beemyflower/comp-tiles-drawn.webp" width="345" height="394" loading="lazy" decoding="async" alt="Rulebook drawing of flower tiles: a yellow flower opens and closes into an orange bud, a white flower into a purple bud">
+            <div class="real pair">
+              <img class="" src="/media/beemyflower/comp-tile-open.webp" width="500" height="419" loading="lazy" decoding="async" alt="An open flower tile">
+              <img class="" src="/media/beemyflower/comp-tile-closed.webp" width="500" height="448" loading="lazy" decoding="async" alt="A closed bud tile">
+            </div>
+          </div>
+          <figcaption><b>Flower tiles</b><span>40: 20 yellow, 20 white</span></figcaption>
+        </figure>
+        <figure class="part part-pollen">
+          <div class="part-art">
+            <img class="drawn" src="/media/beemyflower/comp-pollen-bag-drawn.webp" width="500" height="463" loading="lazy" decoding="async" alt="Rulebook drawing of a cloth bag full of pollen">
+            <img class="real" src="/media/beemyflower/comp-pollen-bag.webp" width="700" height="400" loading="lazy" decoding="async" alt="The fabric pollen bag filled with crocheted pollen">
+          </div>
+          <div class="part-art">
+            <img class="drawn token-drawn" src="/media/beemyflower/comp-pollen-token-drawn.webp" width="166" height="153" loading="lazy" decoding="async" alt="Rulebook drawing of a pollen token shaped like a yellow flower">
+            <img class="real token" src="/media/beemyflower/comp-pollen-token.webp" width="600" height="484" loading="lazy" decoding="async" alt="A crocheted yellow pollen token">
+          </div>
+          <figcaption><b>Pollen</b><span>1 bag, 30 tokens</span></figcaption>
+        </figure>
+        <figure class="part part-photo">
+          <img src="/media/beemyflower/box-contents.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="The open box: a pollen bag, labelled bags of yellow and white flower tiles, the bee players, and the folded rulebook">
+          <figcaption><b>In the box</b><span>Packed in labelled bags</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Core Experience</h2>
+      <p>Our overarching experience goal was <strong>mutualism</strong>: the two teams compete, but no Bee or Flower can get far on its own. Three supporting goals shaped the rules.</p>
+      <div class="cols cols-3 goals">
+        <div class="change goal">
+          <img src="/media/beemyflower/goal-garden.webp" width="800" height="800" loading="lazy" decoding="async" alt="The finished garden: the board covered in open pink and yellow flowers and closed buds">
+          <h3>Build Something Beautiful</h3>
+          <p>Feel the satisfaction of watching a scattered field grow into a beautiful, thriving garden.</p>
+          <blockquote>“I’m literally a flower!”<cite>Playtester</cite></blockquote>
+        </div>
+        <div class="change goal">
+          <img src="/media/beemyflower/goal-sabotage.webp" width="800" height="800" loading="lazy" decoding="async" alt="A finger points at a wall of flower tiles outlined in red, closing a Bee in">
+          <h3>Playful Sabotage</h3>
+          <p>Enjoy messing with the other team: blocking paths, stealing opportunities and creating funny “gotcha!” moments.</p>
+        </div>
+        <div class="change goal">
+          <img src="/media/beemyflower/goal-planning.webp" width="800" height="800" loading="lazy" decoding="async" alt="Two hands hold up the blue four-sided die in front of a comic-style burst">
+          <h3>Clever Planning &amp; Trade-offs</h3>
+          <p>Make simple but meaningful choices about paths, pollen, growth, timing and cooperation, and feel smart when your plan works.</p>
+          <blockquote>“Bro, just don’t roll a 1!”<cite>Playtester</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="core-loop">
+      <h2>Core Game Loop</h2>
+      <div class="cols cols-2 loop">
+        <figure>
+          <img src="/media/beemyflower/core-game-loop.webp" width="1201" height="1439" loading="lazy" decoding="async" alt="Core game loop from the rulebook: the Bee player lands on a flower, submits pollen to the flower's owner, then gets new pollen; the Flower player uses pollen to place flowers and opens or closes them by flipping, which leads back to the Bee player">
+          <figcaption>The core game loop, as printed in the rulebook.</figcaption>
+        </figure>
+        <div class="text">
+          <h3>Bee player</h3>
+          <ol>
+            <li>Land on a flower.</li>
+            <li>Submit pollen to the flower's owner.</li>
+            <li>Get new pollen.</li>
+          </ol>
+          <h3>Flower player</h3>
+          <ol>
+            <li>Use pollen to place flowers.</li>
+            <li>Open or close your flowers by flipping them.</li>
+          </ol>
+          <p>The Bee must pay before it collects, so the pollen it gives away becomes the Flower players' budget. Landing on an opponent's open flower helps the other team, and that makes every landing a choice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-play">
+      <h2>How to Play</h2>
+      <div class="cols cols-3">
+        <div class="text">
+          <figure>
+            <img src="/media/beemyflower/board-in-play.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The board during a game, with flower tiles placed on numbered spaces and the two bees near the Hive">
+          </figure>
+          <h3>Setup</h3>
+          <p>Players form a yellow team and a white team. Both Bees start on the Hive in the centre, and each Flower player takes 3 pollen. Flower players then place their first flowers. Each space shows the pollen it costs to plant there.</p>
+        </div>
+        <div class="text">
+          <figure>
+            <img src="/media/beemyflower/bee-on-flower.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A bee standing on an open pink flower tile">
+          </figure>
+          <h3>Bee player</h3>
+          <ol>
+            <li>Roll the D4 and move exactly that many spaces, only through empty spaces and open flowers.</li>
+            <li>Land on an open flower: give its owner at least 1 pollen.</li>
+            <li>Then collect 3 pollen.</li>
+          </ol>
+        </div>
+        <div class="text">
+          <figure>
+            <img class="flower-states" src="/media/beemyflower/flower-states.webp" width="1109" height="1198" loading="lazy" decoding="async" alt="Flower tile art: an open white flower and its closed bud, and an open yellow flower and its closed bud">
+          </figure>
+          <h3>Flower player</h3>
+          <ol>
+            <li>Spend pollen to plant flowers on empty spaces, or save it.</li>
+            <li>Flip any of your flowers open or closed, for free.</li>
+          </ol>
+          <p>Open flowers welcome Bees. Closed flowers block them.</p>
+        </div>
+      </div>
+      <div class="cols cols-media">
+        <figure>
+          <img src="/media/beemyflower/blocked-bee.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A bee on a flower tile surrounded by six closed flower buds">
+          <figcaption>Surrounded by closed flowers, this Bee has no legal route, so it stays where it is.</figcaption>
+        </figure>
+        <div class="text">
+          <h3>End &amp; Scoring</h3>
+          <p>Turns go Bee 1, Bee 2, Flower 1, Flower 2. The first Bee to return to the Hive carrying at least 10 pollen wins for its team. It has to land on the Hive with the exact number rolled.</p>
+          <p>A Bee with no legal route is blocked and stays where it is for that turn.</p>
+        </div>
+      </div>
+      <h3>Example round</h3>
+      <figure>
+        <img src="/media/beemyflower/example-round.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Animated example round on the game board. The Yellow Bee rolls 2 and can reach a white flower or a yellow one; it lands on its own yellow flower, gives its teammate 1 pollen and collects 3. The White Bee rolls 3 and its only open flower in reach is yellow, so it pays the Yellow team 1 pollen to collect 3. The Yellow Flower player spends 2 pollen to plant beside its Bee and closes the flower next to the White Bee. The White Flower player plants on a 1-cost space and opens a flower for its Bee.">
+        <figcaption>A sample mid-game round, animated with the game's own art. The pollen totals on the right update as each player acts.</figcaption>
+      </figure>
+    </section>
+
+    <section id="theme">
+      <h2>Theme to Mechanics</h2>
+      <div class="cols theme-intro">
+        <p>Bees and flowers are a real mutualism: flowers feed the bee, and the bee helps the flowers spread. That fit our brief, a 2v2 game where one player works through another, so each team became one Bee and one Flower.</p>
+        <figure>
+          <img src="/media/beemyflower/mutualism-sketch.webp" width="380" height="468" loading="lazy" decoding="async" alt="Pencil-style drawing of a bee landing on an open peony with leaves">
+          <figcaption>Reference image from Pinterest.</figcaption>
+        </figure>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <tr><th>In the theme</th><th>In the game</th><th>Choice it creates</th></tr>
+          <tr><td>Bees and flowers need each other</td><td>Each team is one Bee player and one Flower player</td><td>Teammates plan together: the flowers decide where the Bee can go</td></tr>
+          <tr><td>Pollination: a bee gives before it takes</td><td>A Bee must give the flower's owner at least 1 pollen before collecting 3</td><td>Which flower to land on, knowing an opponent's flower feeds the other team</td></tr>
+          <tr><td>Flowers bloom and close</td><td>Flower players open or close their flowers for free</td><td>Open a path for your own Bee, or close one to block the other Bee</td></tr>
+          <tr><td>Bees carry pollen home</td><td>Win by returning to the Hive with 10 or more pollen</td><td>Keep collecting, or head home before the other Bee does</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="iteration">
+      <h2>Iteration</h2>
+      <p>After each playtest, every player filled in a survey: scores from 1 to 5 on gameplay, rules, decisions and pace, teamwork, visuals and strategy, plus written comments. The facilitator also logged every issue with its root cause, a severity from 1 to 5 and a proposed fix. We ranked the problems players raised most often, looked for their root cause, then chose the fix that would help most.</p>
+      <div class="change">
+        <h3>Brainstorm: from the brief to bees and flowers</h3>
+        <div class="cols brainstorm-pair">
+          <figure>
+            <img src="/media/beemyflower/brainstorm-whiteboard.webp" width="1148" height="859" loading="lazy" decoding="async" alt="The classroom whiteboard from our first session: the brief's keywords (team competition, trading, exploration, self reflection, 2v2, moral decision) with sketches of a rider on a horse, animals and stick figures">
+            <figcaption>Where it started: our whiteboard, with the brief's keywords and first sketches.</figcaption>
+          </figure>
+          <figure>
+            <a href="/media/beemyflower/brainstorm-board.webp"><img src="/media/beemyflower/brainstorm-board.webp" width="2200" height="1241" loading="lazy" decoding="async" alt="The team's FigJam brainstorm board: one column each for Lucian, Steven, Erika and Noah Z, with rows for team competition, trading, exploration, moral decision, experience goals, player moves and premise. Steven's column holds the Mutualism card with a bee and flower sketch."></a>
+            <figcaption>Our first brainstorm board in FigJam, one column per teammate. Mine is the pink one with the Mutualism card.</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Brief</dt><dd>A meaningful 2v2 game where one player works through another, like a rider and a horse, with exploration, trading between teams and different roles inside each team.</dd></div>
+          <div><dt>My idea</dt><dd>Mutualism. Each team is a Bee and a Flower: the flowers feed the bee, and the bee helps the flowers spread. It covered trading, team competition and exploration at once.</dd></div>
+          <div><dt>What changed next</dt><dd>The team took the bee-and-flower theme forward. The first goal was to grow the most flowers. It became a race to fly pollen home: 6 pollen in round 2, 10 in the final rulebook.</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>Week 1 playtest (14–17 October): the Bee could go anywhere</h3>
+        <figure>
+          <a href="/media/beemyflower/playtest-week1-survey.webp"><img src="/media/beemyflower/playtest-week1-survey.webp" width="2048" height="733" loading="lazy" decoding="async" alt="Week 1 survey spreadsheet: ten players' scores from 1 to 5 grouped under overall gameplay, rules and operations, decisions and pace, and teamwork, with group averages at the bottom and the low ones marked in red"></a>
+          <figcaption>Week 1 survey, one row per player. The team marked the weak averages in red. Click to enlarge.</figcaption>
+        </figure>
+        <div class="text feedback">
+          <h4>What we found</h4>
+          <ul>
+            <li>Too easy: “I found the gameplay challenging” averaged 2.5 out of 5 across 10 players.</li>
+            <li>Flower turns felt thin. “Other players’ actions have influence on my decisions” averaged 3.2, and one player wrote: “Placing the flowers didn’t seem very important. Only moving the bee felt important.”</li>
+            <li>One safe strategy: “staying near the hive seemed like the best strategy most of the time.”</li>
+            <li>From the session logs: Bees landed on a flower almost every turn, so they only visited their own flowers and Flower players had no reason to grow more. Flowers clustered around the Hive, and the race to 6 pollen was decided early.</li>
+          </ul>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Problem</dt><dd>Movement was too free. With a six-sided die and few limits, the Bee reached a flower every turn, which made the game easy and left the Flower player with little to decide.</dd></div>
+          <div><dt>Change</dt><dd>We swapped the six-sided die for a four-sided one, so a Bee can reach far fewer spaces each turn.</dd></div>
+          <div><dt>Result</dt><dd>At the next test on 19 October the four-sided die worked as intended: lower mobility made positioning matter, and one Bee even won by blocking the other. We kept it.</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>Week 2 playtest (19–22 October): the rules got in the way</h3>
+        <figure>
+          <a href="/media/beemyflower/playtest-week2-survey.webp"><img src="/media/beemyflower/playtest-week2-survey.webp" width="2048" height="668" loading="lazy" decoding="async" alt="Week 2 survey spreadsheet with players' scores and comments, the group average and median, and rows comparing them with the previous test"></a>
+          <figcaption>Week 2 survey, with rows comparing the averages to the previous test. Click to enlarge.</figcaption>
+        </figure>
+        <div class="text feedback">
+          <h4>What we found</h4>
+          <ul>
+            <li>The rules were harder to follow: “I felt the rules were easy to understand” was flagged at 3.75 out of 5. One player found the order of the rulebook confusing at first.</li>
+            <li>Blocking and high rolls were strong: “The blocking felt quite powerful,” and “rolling high is super beneficial.”</li>
+            <li>Some Bees hoarded: “I tried to collect pollen quickly instead of giving pollen to flower players.”</li>
+            <li>From the session logs: Flower players often ran out of pollen, skipped turns and only blocked spaces near the Hive. Bees kept mixing up whether to give or collect pollen first.</li>
+          </ul>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Problem</dt><dd>Flowers were starved of pollen and had no reason to grow outward, and the order of a Bee’s turn was hard to remember.</dd></div>
+          <div><dt>Change</dt><dd>We replaced the flat planting cost of 1 with costs by ring (1 outside, 2 in the middle, 3 next to the Hive) and removed the cap of 2 pollen per exchange. We tested two turn orders; collecting before moving felt wrong, so we kept “move, give, then collect.” The rulebook got the win condition first, a core game loop flowchart, a diagram of the pollen supply and clearer setup steps.</dd></div>
+          <div><dt>Result</dt><dd>In the playtest of the printed game, players praised the rulebook, but setup and where to get pollen still confused some of them.</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>What playtesters said about the printed game</h3>
+        <div class="cols cols-media">
+          <div class="printed-left">
+            <figure>
+              <img src="/media/beemyflower/playtest-board.webp" width="1400" height="788" loading="lazy" decoding="async" alt="The printed board on a table during a playtest, with flower tiles, bees and pollen tokens">
+              <figcaption>A playtest of the printed game.</figcaption>
+            </figure>
+            <dl class="change-notes">
+              <div><dt>Problem</dt><dd>Players were unsure about setup and where pollen comes from, and some rules were unclear.</dd></div>
+              <div><dt>Change</dt><dd>We clarified rule details, added diagrams to the rulebook and printed reminders for the key rules on the map.</dd></div>
+            </dl>
+          </div>
+          <div class="text feedback">
+            <h4>Worked</h4>
+            <ul>
+              <li>The box, the art and the rulebook were well liked. The rulebook was compared to a gardening kit.</li>
+              <li>The game had strategic depth and room for teamwork and dramatic moments.</li>
+            </ul>
+            <h4>Confusing</h4>
+            <ul>
+              <li>Setup, and where to get pollen.</li>
+              <li>Rules were scattered and some phrasing was unclear.</li>
+              <li>Flower players had little to do at the start.</li>
+              <li>It was not clear that a Bee can be fully blocked, and there was no rule for a stalemate.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visual">
+      <h2>Visual &amp; Component Design</h2>
+      <h3>The board</h3>
+      <p>We wanted players to see at a glance how much pollen it costs to plant a flower on each space, instead of memorising the costs or counting rings. That keeps their attention on the game itself.</p>
+      <div class="cols cols-3">
+        <figure>
+          <img src="/media/beemyflower/board-v1.webp" width="900" height="900" loading="lazy" decoding="async" alt="Drawing a hex grid by hand on brown paper">
+          <figcaption>Hand-drawn grid</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/board-v2.webp" width="900" height="900" loading="lazy" decoding="async" alt="Redrawing the hex board on a tablet above a printed test grid">
+          <figcaption>Redrawn on a tablet</figcaption>
+        </figure>
+        <figure>
+          <img class="board-art" src="/media/beemyflower/board-final.webp" width="823" height="900" loading="lazy" decoding="async" alt="Final board art: green hexagons around the Hive, each marked with a pollen cost of 1, 2 or 3">
+          <figcaption>Final art: costs rise towards the Hive</figcaption>
+        </figure>
+      </div>
+      <h3>Flower tiles</h3>
+      <div class="cols cols-3">
+        <figure>
+          <img src="/media/beemyflower/flower-v1.webp" width="900" height="900" loading="lazy" decoding="async" alt="Early cardboard tiles with a flower and a bee drawn in pen">
+          <figcaption>Pen on cardboard</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/flower-v2.webp" width="900" height="900" loading="lazy" decoding="async" alt="Crocheted yarn flowers on the paper prototype">
+          <figcaption>Crocheted flowers</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/flower-final.webp" width="900" height="900" loading="lazy" decoding="async" alt="Final flower tiles: an open white flower and a closed bud on green hexagons">
+          <figcaption>Final tiles: open bloom or closed bud</figcaption>
+        </figure>
+      </div>
+      <h3>The bees</h3>
+      <div class="cols bee-pair">
+        <figure>
+          <img src="/media/beemyflower/bee-printed.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The yellow bee and the white bee next to the blue four-sided die">
+          <figcaption>The two bees, printed from my model and painted by Lucian.</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/bee-on-crochet.webp" width="900" height="1200" loading="lazy" decoding="async" alt="The white bee and the yellow bee each sitting on a pink crocheted flower">
+          <figcaption>Resting on the crocheted flowers.</figcaption>
+        </figure>
+      </div>
+      <h3>Box art</h3>
+      <figure>
+        <img src="/media/beemyflower/cover.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Box cover: the Bee My Flower title among yellow, white and pink flowers, with two cartoon bees">
+        <figcaption>Box cover, made by Noah Z.</figcaption>
+      </figure>
+    </section>
+
+    <section id="final">
+      <h2>Final Game</h2>
+      <div class="cols final-top">
+        <figure>
+          <img src="/media/beemyflower/final-box.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="The finished box standing on a table">
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/final-table.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="The game laid out with the box, the board, flower tiles and the pollen basket">
+        </figure>
+      </div>
+      <figure>
+        <div class="cols final-play">
+          <img src="/media/beemyflower/final-rulebook.webp" width="1200" height="1406" loading="lazy" decoding="async" alt="The unfolded tri-fold rulebook with setup steps and the core game loop">
+          <img src="/media/beemyflower/final-play-group.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Six people around the table during a playtest, with the board, rulebook and pollen tokens laid out">
+          <img src="/media/beemyflower/final-play-table.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Players reaching across the table, one holding the rulebook open at the setup diagram">
+        </div>
+        <figcaption>Playtesting the printed game. Faces are covered with the game's own white and yellow flowers.</figcaption>
+      </figure>
+      <div class="cols final-details">
+        <figure>
+          <img src="/media/beemyflower/final-handmade.webp" width="900" height="1200" loading="lazy" decoding="async" alt="The back of the cardboard box, hand-lettered: Bee My Flower, NoHuman, handcrafted with love, prototype edition 2026">
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/final-tile-in-hand.webp" width="900" height="1200" loading="lazy" decoding="async" alt="A hand holding an open yellow flower tile above the board">
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/final-pollen-bag.webp" width="900" height="1200" loading="lazy" decoding="async" alt="The pollen bag, flower tiles and crocheted flowers spread in front of the box">
+        </figure>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <h2>Reflection</h2>
+      <div class="text">
+        <h3>What I would do differently</h3>
+        <p>Fix the turn order. Playtesters felt the first team had an advantage, because in Team 1, Team 2, Team 1, Team 2 the first team always moves first. I would switch to a snake order, Team 1, Team 2, Team 2, Team 1: Bee 1, Bee 2, then Flower 2 before Flower 1, so the second team gets two turns in a row to balance it.</p>
+      </div>
+    </section>
+
+    <div class="project-end"><a href="/">← All projects</a><a href="/lostinthesands/">Lost in the Sands →</a></div>
+  </main>
+  <footer class="site-footer">©2026 Dingqian Zhang</footer>
+</body>
+</html>

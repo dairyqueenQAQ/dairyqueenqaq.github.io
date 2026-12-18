@@ -41,8 +41,6 @@
 .project-actions a { padding: .45em 1em; border: 1px solid currentColor; text-decoration: none; }
 .project .project-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gap); margin: var(--gap) 0; }
 .project-facts dt { color: var(--muted); font-size: .85em; }
-.project-toc { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin-top: var(--gap); font-size: .95em; }
-.project-toc a { text-underline-offset: .25em; text-decoration-color: var(--line); }
 
 /* 2. Layout blocks. */
 .cols { display: grid; gap: var(--gap); align-items: start; }

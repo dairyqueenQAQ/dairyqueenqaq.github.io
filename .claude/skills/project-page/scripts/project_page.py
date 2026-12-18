@@ -56,12 +56,9 @@ def check(slug):
 
     ids = set(re.findall(r'\sid="([^"]+)"', live))
     anchors = set(re.findall(r'href="#([^"]+)"', live))
-    sections = set(re.findall(r'<section id="([^"]+)"', live))
     problems += [f"link to a section that does not exist: #{name}" for name in sorted(anchors - ids)]
-    if 'class="project-toc"' in live:  # the page menu is optional
-        problems += [f"section missing from the page menu: #{name}" for name in sorted(sections - anchors)]
 
-    print("\n".join(problems) or "ready: no placeholders, missing files or menu mismatches")
+    print("\n".join(problems) or "ready: no placeholders, missing files or broken section links")
     return bool(problems)
 
 

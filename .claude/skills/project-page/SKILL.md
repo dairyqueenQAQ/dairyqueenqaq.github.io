@@ -39,8 +39,8 @@ python .claude/skills/project-page/scripts/project_page.py new video-game my-slu
 2. **填开头和 What I did**，再填其余部分。
 3. **替换占位**：图片占位是 `<div class="ph" data-todo>`，换成
    `<img src="/media/my-slug/core-loop.webp" width="…" height="…" alt="…" loading="lazy" decoding="async">`（主视觉用 `loading="eager"`）。文字填好后删掉 `data-todo`。
-4. **删掉用不上的部分**：标了"可选"的小节没有内容就整节删除，连同目录里的链接。空着或凑数的小节比没有更伤作品。
-5. **检查**：`project_page.py check my-slug` 会列出剩余占位、缺失文件和目录不一致。
+4. **删掉用不上的部分**：标了"可选"的小节没有内容就整节删除。空着或凑数的小节比没有更伤作品。
+5. **检查**：`project_page.py check my-slug` 会列出剩余占位、缺失文件和指向不存在小节的链接。项目页不放页内目录。
 6. 在浏览器里看桌面和手机宽度。
 7. 用户要求上线时，再在首页 `index.html` 加卡片。仍有占位的页面不要链接到首页。
 

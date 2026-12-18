@@ -1,0 +1,114 @@
+/* Bee My Flower: cream paper and leaf green from the rulebook, honey for accents. */
+.bee-project {
+  --bg: #f9f9ed;
+  --fg: #22402b;
+  --accent: #96600f;
+  /* The painted flowers stay at the edges; a cream wash keeps them behind the text. */
+  background-image: linear-gradient(rgb(249 249 237 / .72), rgb(249 249 237 / .72)), url('/media/beemyflower/background.webp');
+}
+.bee-project h1 { color: #1f5a2a; font-weight: 600; }
+.bee-project .change { background: color-mix(in srgb, #fff 55%, transparent); }
+.bee-project h3 + .cols { margin-top: calc(var(--gap) / 2); }
+.bee-project .feedback h4 { color: var(--accent); }
+.bee-project .feedback h4:not(:first-child) { margin-top: 1em; }
+.bee-project ol { padding-left: 1.3em; }
+
+/* Components: rulebook drawing beside the made piece, straight on the page background. */
+.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap) calc(var(--gap) * 1.5); margin-top: var(--gap); }
+.part { display: flex; flex-direction: column; margin: 0; }
+.part-full { grid-column: 1 / -1; }
+.part-single .part-art { grid-template-columns: 1fr; justify-items: center; }
+.part-single .drawn { width: auto; max-width: 100%; max-height: 15rem; }
+.part-art { flex: 1; display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 1rem; min-height: 11rem; }
+.part-art img { width: 100%; height: auto; max-height: 15rem; object-fit: contain; }
+.part .real { filter: drop-shadow(0 6px 8px rgb(34 64 43 / .22)); }
+.part:has(.pair) .part-art { grid-template-columns: 1fr 1.6fr; }
+.part .pair { display: flex; align-items: center; gap: .5rem; filter: none; }
+.part .pair img { width: 50%; filter: drop-shadow(0 6px 8px rgb(34 64 43 / .22)); }
+.part .die-drawn { width: 55%; justify-self: center; }
+.part .token-drawn { width: 75%; justify-self: center; }
+.part .token { width: 85%; justify-self: center; }
+.part figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: .8rem; padding-top: .6rem; border-top: 1px solid rgb(34 64 43 / .15); font-size: .95rem; }
+.part figcaption b { font-weight: 600; color: #1f5a2a; white-space: nowrap; }
+.part figcaption span { color: var(--accent); text-align: right; }
+/* The box photo is shown whole, never cropped. */
+.part-photo { grid-column: span 2; }
+.part-photo img { width: 100%; height: auto; border-radius: 8px; }
+.part-beedie .part-art { grid-template-columns: 3fr 1fr; }
+.part-beedie .drawn { max-height: 9rem; }
+.part-pollen .part-art + .part-art { margin-top: .5rem; }
+@media (max-width: 1023px) {
+  .parts { grid-template-columns: repeat(2, 1fr); }
+  .part-photo { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .parts { grid-template-columns: 1fr; }
+  .part-art { min-height: 0; }
+  .part-photo { grid-column: auto; }
+}
+
+/* Core game loop: the rulebook diagram on the page background, text beside it. */
+.loop { align-items: center; }
+.loop img { width: 100%; max-width: 520px; height: auto; }
+.loop .text h3 + ol { margin-top: .4em; }
+.loop .text ol + h3 { margin-top: 1.2em; }
+
+/* Facts sized to their text and spread across the column, so the last one ends at the right edge. */
+@media (min-width: 768px) {
+  .bee-project .project-facts { display: flex; justify-content: space-between; gap: var(--gap); }
+  .bee-project .project-facts > div { flex: 0 1 auto; }
+}
+
+/* The flower art is uncropped and transparent; fit it in the same 4:3 box as the photos beside it. */
+.bee-project img.flower-states { aspect-ratio: 4 / 3; object-fit: contain; }
+
+/* A 4:3 and a 3:4 photo side by side: columns in proportion so both are the same height. */
+.bee-project .bee-pair { grid-template-columns: minmax(0, 4fr) minmax(0, 2.25fr); }
+.bee-project .bee-pair img { width: 100%; height: auto; }
+@media (max-width: 767px) { .bee-project .bee-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* Whiteboard photo (4:3) next to the FigJam board (16:9), columns in proportion so both are the same height. */
+.bee-project .brainstorm-pair { grid-template-columns: minmax(0, 1.336fr) minmax(0, 1.773fr); }
+.bee-project .brainstorm-pair img { width: 100%; height: auto; }
+@media (max-width: 767px) { .bee-project .brainstorm-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* Theme intro: the text beside the Mutualism card image. */
+.bee-project .theme-intro { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: center; }
+.bee-project .theme-intro img { width: 100%; max-width: 300px; height: auto; }
+@media (max-width: 767px) { .bee-project .theme-intro { grid-template-columns: minmax(0, 1fr); } }
+
+/* Core experience: three goal cards with a playtester quote at the bottom. */
+.bee-project .goals { align-items: stretch; }
+.bee-project .goal { display: flex; flex-direction: column; gap: .6rem; padding: 0; background: none; }
+.bee-project .goal h3 { color: #1f5a2a; }
+.bee-project .goal blockquote { margin: auto 0 0; padding-top: .6rem; border-top: 1px solid rgb(34 64 43 / .15); font-style: italic; color: var(--accent); }
+.bee-project .goal cite { display: block; font-style: normal; font-size: .85em; color: rgb(34 64 43 / .6); }
+.bee-project .goal img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+
+/* A Problem / Change pair without a Result: share the row between the two. */
+@media (min-width: 768px) {
+  .bee-project .change-notes:has(> div:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Final: the playtest row keeps one height, so columns follow each photo's shape. */
+.bee-project .final-play { grid-template-columns: minmax(0, .854fr) minmax(0, 1.333fr) minmax(0, .75fr); }
+.bee-project .final-play img,
+.bee-project .final-details img { width: 100%; height: auto; }
+.bee-project .final-details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) {
+  .bee-project .final-play { grid-template-columns: minmax(0, .854fr) minmax(0, .75fr); }
+  .bee-project .final-play img:nth-child(2) { grid-column: 1 / -1; order: -1; }
+}
+
+/* Final top row: the box and the table share the full width; the uncropped rulebook opens the playtest row. */
+.bee-project .final-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bee-project .final-top img { width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .bee-project .final-top { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The final board art has no background: fit it in the same square as the photos beside it. */
+.bee-project img.board-art { aspect-ratio: 1; object-fit: contain; }
+
+/* Printed-game feedback: Problem and Change sit side by side under the photo, beside the long feedback list. */
+.bee-project .printed-left > * + * { margin-top: var(--gap); }
