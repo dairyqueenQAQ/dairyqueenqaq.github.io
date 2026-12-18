@@ -561,7 +561,7 @@
 
   @media (min-width: 768px) {
     .fe-block-6a536b5a9e91f400991f {
-      grid-area: 42/3/43/12;
+      grid-area: 41/3/42/12;
       z-index: 12;
 
 
@@ -602,7 +602,7 @@
 
   @media (min-width: 768px) {
     .fe-block-fca1fe9f8ae15d48a3a4 {
-      grid-area: 43/3/50/10;
+      grid-area: 42/3/49/10;
       z-index: 14;
 
 
@@ -643,7 +643,7 @@
 
   @media (min-width: 768px) {
     .fe-block-4858ac7fe5f7d16cf482 {
-      grid-area: 50/3/51/9;
+      grid-area: 49/3/50/9;
       z-index: 17;
 
 
@@ -684,7 +684,7 @@
 
   @media (min-width: 768px) {
     .fe-block-62fe5af491bbdc6fb8f9 {
-      grid-area: 51/3/52/9;
+      grid-area: 50/3/51/9;
       z-index: 18;
 
 
@@ -1450,9 +1450,10 @@
 .fe-block-home-bagua-date .sqs-block,
 .fe-block-home-bagua-link .sqs-block { justify-content: flex-start; }
 @media (min-width: 768px) {
-  .fe-block-home-bagua-image { grid-area: 53/3/60/10; }
-  .fe-block-home-bagua-date { grid-area: 60/3/61/10; }
-  .fe-block-home-bagua-link { grid-area: 61/3/62/12; }
+  .fe-block-home-bagua-image { grid-area: 51/3/58/10; }
+  .fe-block-home-bagua-image .sqs-block { justify-content: flex-end; }
+  .fe-block-home-bagua-date { grid-area: 58/3/59/10; }
+  .fe-block-home-bagua-link { grid-area: 59/3/60/12; }
 }
 
 /* Bee My Flower card, second of the board games: image, date, link. */
