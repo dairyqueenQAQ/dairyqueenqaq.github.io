@@ -1494,9 +1494,11 @@
 
   /* Left: 9 columns, rows 6-41. */
   .home-col-left { grid-area: 6/3/41/12; --c: calc((100% - 88px) / 9); }
-  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038,
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630,
   .home-col-left > .fe-block-ea6d2eebc6cb8891c4cc { width: calc(var(--c) * 7 + 66px); }
+  /* Location: two lines ("…California" / "heading back…"), so the type shrinks a little to fit the column. */
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038 { width: 100%; container-type: inline-size; }
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038 h3 { font-size: min(calc(17px + 1.1 * var(--type-scale)), 6.6cqi); }
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_2426 { height: calc(var(--row) * 9 + 88px); margin-top: calc(var(--row) * 3 + 33px); }
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630 { margin-top: calc(var(--row) * 2 + 22px); }
 
@@ -1509,4 +1511,8 @@
   .home-col-right > .fe-block-home-bee-image,
   .home-col-right > .fe-block-de96d8f366034dfbdbd1 { height: calc(var(--row) * 7 + 66px); }
   .home-col-right > .fe-block-53222de2d572d1143714 { height: calc(var(--row) * 6 + 55px); }
+}
+@media (max-width: 767px) {
+  .fe-block-yui_3_17_2_1_1763364370381_14038 { container-type: inline-size; }
+  .fe-block-yui_3_17_2_1_1763364370381_14038 h3 { font-size: min(clamp(23px, 6vw, 32px), 6.6cqi); }
 }
