@@ -5,7 +5,7 @@
   display: grid;
   position: relative;
   grid-area: 1/1/-1/-1;
-  grid-template-rows: repeat(118,minmax(24px, auto));
+  grid-template-rows: repeat(127,minmax(24px, auto));
   grid-template-columns:
     minmax(var(--grid-gutter), 1fr)
     repeat(8, minmax(0, var(--cell-max-width)))
@@ -868,7 +868,7 @@
   }
 
   .fe-block-53222de2d572d1143714 {
-    grid-area: 77/2/83/10;
+    grid-area: 98/2/104/10;
     z-index: 12;
 
     @media (max-width: 767px) {
@@ -889,7 +889,7 @@
 
   @media (min-width: 768px) {
     .fe-block-53222de2d572d1143714 {
-      grid-area: 16/14/22/21;
+      grid-area: 34/14/40/21;
       z-index: 13;
 
 
@@ -909,7 +909,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1763364370381_37957 {
-    grid-area: 83/2/84/10;
+    grid-area: 87/2/88/10;
     z-index: 9;
 
     @media (max-width: 767px) {
@@ -930,7 +930,7 @@
 
   @media (min-width: 768px) {
     .fe-block-yui_3_17_2_1_1763364370381_37957 {
-      grid-area: 15/14/16/23;
+      grid-area: 24/14/25/23;
       z-index: 10;
 
 
@@ -950,7 +950,7 @@
   }
 
   .fe-block-1effd763e7341ffbff41 {
-    grid-area: 84/2/86/10;
+    grid-area: 104/2/106/10;
     z-index: 15;
 
     @media (max-width: 767px) {
@@ -971,7 +971,7 @@
 
   @media (min-width: 768px) {
     .fe-block-1effd763e7341ffbff41 {
-      grid-area: 22/14/23/20;
+      grid-area: 40/14/41/20;
       z-index: 16;
 
 
@@ -991,7 +991,7 @@
   }
 
   .fe-block-fb113dc2a116522482ad {
-    grid-area: 86/2/88/10;
+    grid-area: 106/2/108/10;
     z-index: 16;
 
     @media (max-width: 767px) {
@@ -1012,7 +1012,7 @@
 
   @media (min-width: 768px) {
     .fe-block-fb113dc2a116522482ad {
-      grid-area: 23/14/24/21;
+      grid-area: 41/14/42/21;
       z-index: 17;
 
 
@@ -1032,7 +1032,7 @@
   }
 
   .fe-block-974f35e1b24a1c139a78 {
-    grid-area: 88/2/94/10;
+    grid-area: 108/2/114/10;
     z-index: 13;
 
     @media (max-width: 767px) {
@@ -1053,7 +1053,7 @@
 
   @media (min-width: 768px) {
     .fe-block-974f35e1b24a1c139a78 {
-      grid-area: 24/14/31/21;
+      grid-area: 42/14/49/21;
       z-index: 14;
 
 
@@ -1073,7 +1073,7 @@
   }
 
   .fe-block-bde6051599e18c7100f6 {
-    grid-area: 94/2/96/10;
+    grid-area: 114/2/116/10;
     z-index: 16;
 
     @media (max-width: 767px) {
@@ -1094,7 +1094,7 @@
 
   @media (min-width: 768px) {
     .fe-block-bde6051599e18c7100f6 {
-      grid-area: 31/14/32/20;
+      grid-area: 49/14/50/20;
       z-index: 17;
 
 
@@ -1114,7 +1114,7 @@
   }
 
   .fe-block-2e81c8a69c74721edd1c {
-    grid-area: 96/2/98/10;
+    grid-area: 116/2/118/10;
     z-index: 17;
 
     @media (max-width: 767px) {
@@ -1135,7 +1135,7 @@
 
   @media (min-width: 768px) {
     .fe-block-2e81c8a69c74721edd1c {
-      grid-area: 32/14/33/20;
+      grid-area: 50/14/51/20;
       z-index: 18;
 
 
@@ -1155,7 +1155,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1763364370381_44296 {
-    grid-area: 98/2/104/10;
+    grid-area: 118/2/124/10;
     z-index: 11;
 
     @media (max-width: 767px) {
@@ -1176,7 +1176,7 @@
 
   @media (min-width: 768px) {
     .fe-block-yui_3_17_2_1_1763364370381_44296 {
-      grid-area: 33/14/40/21;
+      grid-area: 51/14/58/21;
       z-index: 12;
 
 
@@ -1196,7 +1196,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1763364370381_87981 {
-    grid-area: 104/2/106/10;
+    grid-area: 124/2/126/10;
     z-index: 14;
 
     @media (max-width: 767px) {
@@ -1217,7 +1217,7 @@
 
   @media (min-width: 768px) {
     .fe-block-yui_3_17_2_1_1763364370381_87981 {
-      grid-area: 40/14/41/20;
+      grid-area: 58/14/59/20;
       z-index: 15;
 
 
@@ -1237,7 +1237,7 @@
   }
 
   .fe-block-d0ea03e08d044e947cfa {
-    grid-area: 106/2/108/10;
+    grid-area: 126/2/128/10;
     z-index: 15;
 
     @media (max-width: 767px) {
@@ -1258,7 +1258,7 @@
 
   @media (min-width: 768px) {
     .fe-block-d0ea03e08d044e947cfa {
-      grid-area: 41/14/42/20;
+      grid-area: 59/14/60/20;
       z-index: 16;
 
 
@@ -1319,7 +1319,7 @@
   }
 
   .fe-block-de96d8f366034dfbdbd1 {
-    grid-area: 109/2/115/10;
+    grid-area: 88/2/94/10;
     z-index: 12;
 
     @media (max-width: 767px) {
@@ -1340,7 +1340,7 @@
 
   @media (min-width: 768px) {
     .fe-block-de96d8f366034dfbdbd1 {
-      grid-area: 43/14/50/21;
+      grid-area: 25/14/32/21;
       z-index: 13;
 
 
@@ -1360,7 +1360,7 @@
   }
 
   .fe-block-342358eb2d278163c7de {
-    grid-area: 115/2/117/10;
+    grid-area: 94/2/96/10;
     z-index: 15;
 
     @media (max-width: 767px) {
@@ -1381,7 +1381,7 @@
 
   @media (min-width: 768px) {
     .fe-block-342358eb2d278163c7de {
-      grid-area: 50/14/51/20;
+      grid-area: 32/14/33/20;
       z-index: 16;
 
 
@@ -1401,7 +1401,7 @@
   }
 
   .fe-block-4aa92232216c58966446 {
-    grid-area: 117/2/119/10;
+    grid-area: 96/2/98/10;
     z-index: 16;
 
     @media (max-width: 767px) {
@@ -1422,7 +1422,7 @@
 
   @media (min-width: 768px) {
     .fe-block-4aa92232216c58966446 {
-      grid-area: 51/14/52/20;
+      grid-area: 33/14/34/20;
       z-index: 17;
 
 
@@ -1453,4 +1453,24 @@
   .fe-block-home-bagua-image { grid-area: 53/3/60/10; }
   .fe-block-home-bagua-date { grid-area: 60/3/61/10; }
   .fe-block-home-bagua-link { grid-area: 61/3/62/12; }
+}
+
+/* Bee My Flower card, second of the board games: image, date, link. */
+.fe-block-home-bee-image { grid-area: 77/2/83/10; z-index: 12; }
+.fe-block-home-bee-date { grid-area: 83/2/85/10; z-index: 15; }
+.fe-block-home-bee-link { grid-area: 85/2/87/10; z-index: 16; }
+.fe-block-home-bee-image .sqs-block { justify-content: center; }
+.fe-block-home-bee-image .sqs-block-alignment-wrapper { align-items: center; }
+.fe-block-home-bee-date .sqs-block,
+.fe-block-home-bee-link .sqs-block { justify-content: flex-start; }
+.fe-block-home-bee-date .sqs-block-alignment-wrapper,
+.fe-block-home-bee-link .sqs-block-alignment-wrapper { align-items: flex-start; }
+@media (min-width: 768px) {
+    .fe-block-home-bee-image { grid-area: 15/14/22/21; z-index: 13; }
+  .fe-block-home-bee-date { grid-area: 22/14/23/20; z-index: 16; }
+  .fe-block-home-bee-link { grid-area: 23/14/24/20; z-index: 17; }
+  .fe-block-home-bee-image .sqs-block,
+  .fe-block-home-bee-date .sqs-block { justify-content: flex-end; }
+  .fe-block-home-bee-image .sqs-block-alignment-wrapper,
+  .fe-block-home-bee-date .sqs-block-alignment-wrapper { align-items: flex-end; }
 }
