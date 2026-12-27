@@ -1,0 +1,28 @@
+/* Procedural Map Generation: sand ground, slate rock, and the orange rock tops as accent. */
+.map-project {
+  --bg: #f4eee3;
+  --fg: #2a2c31;
+  --accent: #96531a;
+}
+.map-project .map-subtitle { color: var(--accent); font-size: calc(17px + 1.2 * var(--type-scale)); line-height: 1.3; }
+.map-project .change + .change { margin-top: var(--gap); }
+
+/* Pipeline: six numbered stages that match the Breakdown below. */
+.project .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; counter-reset: flow; }
+.project .flow li { margin: 0; padding: 1em; border-top: 3px solid var(--accent); background: var(--soft); counter-increment: flow; font-size: .92em; line-height: 1.4; }
+.flow b { display: block; margin-bottom: .4em; font-weight: 600; }
+.flow b::before { content: counter(flow) ". "; color: var(--accent); }
+
+/* Explaining loops (scripts/clips.js). Wide steps give clips with labels the full column. */
+.step + .step { margin-top: calc(var(--gap) * 1.5); }
+.step-wide { grid-template-columns: minmax(0, 1fr); }
+.map-project video[data-clip] { cursor: pointer; background: #22252d; }
+
+/* Weekly log: each picture opens that week's video. */
+.weeks { row-gap: calc(var(--gap) * 1.5); }
+.week a { display: block; }
+.week img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+@media (max-width: 1023px) {
+  .project .flow { grid-template-columns: minmax(0, 1fr); }
+}

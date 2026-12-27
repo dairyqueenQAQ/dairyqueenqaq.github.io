@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Procedural Map Generation — a Unity tool that scatters rocks by region to build a climbable map, by DingQian Zhang.">
+  <title>Procedural Map Generation — DingQian Zhang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/styles/project.css">
+  <link rel="stylesheet" href="/styles/pages/mapgeneration.css?v=3">
+  <script src="/scripts/site.js" defer></script>
+  <script src="/scripts/clips.js" defer></script>
+</head>
+<body class="page-mapgeneration">
+  <a class="skip-link" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <a class="site-title" href="/">DingQian Zhang — Game Design Portfolio</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/aboutme/">AboutMe!</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Open Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden><a href="/aboutme/">AboutMe!</a></nav>
+  </header>
+
+  <main id="main" class="project map-project">
+    <div class="project-open">
+      <p class="project-kicker">Technical Project</p>
+      <h1>Procedural Map Generation</h1>
+      <p class="map-subtitle">A Recreation of PEAK Map Generation</p>
+      <p class="project-pitch">A Unity tool that covers a simple block-out with thousands of rocks, following different rules for each part of the map, so the result can be explored and climbed. A study of how the game PEAK builds its mountains.</p>
+      <div class="project-actions">
+        <a href="#breakdown">Breakdown</a>
+        <a href="#weekly">Weekly videos</a>
+      </div>
+      <dl class="project-facts">
+        <div><dt>Role</dt><dd>Individual Work</dd></div>
+        <div><dt>Time</dt><dd>2026.10 - 2026.11</dd></div>
+        <div><dt>Type</dt><dd>Procedural Generation / Tool</dd></div>
+        <div><dt>Engine</dt><dd>Unity 6 (URP)</dd></div>
+        <div><dt>Software</dt><dd>Blender</dd></div>
+      </dl>
+      <figure>
+        <img src="/media/mapgeneration/overview.webp" width="1920" height="1080" loading="eager" decoding="async" alt="The robot stands in tall grass and looks at the finished map: orange-topped boulders, gray stone pillars and a high cliff built from rocks">
+      </figure>
+    </div>
+
+    <section id="video">
+      <h2>Final Result</h2>
+      <div class="project-video"><iframe src="https://www.youtube-nocookie.com/embed/_-rxVQ9eQ0I" title="Procedural Map Generation — Project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </section>
+
+    <section id="brief">
+      <h2>The Brief</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>What I did</h3>
+          <ul>
+            <li>Built a layered rock scatter tool in Unity, with a seed, live settings and a generate button for every layer.</li>
+            <li>Generated a kit of low-poly rocks with a Python script in Blender.</li>
+            <li>Set separate rules for the ground, the cliff, the cliff foot, the platform edges and the area near the cliff.</li>
+            <li>Made a world-space triplanar rock shader, then studied and rebuilt PEAK’s rock shader for the final look.</li>
+            <li>Made a third-person character that runs, jumps and climbs, to test the map from the player’s height.</li>
+          </ul>
+        </div>
+        <div class="text">
+          <h3>The problem</h3>
+          <p>The core experience is traveling and exploration. Players should meet different kinds of terrain, so one scatter rule for the whole map is not enough: open ground needs room to walk, and a wall needs enough rock to climb.</p>
+          <h3>Why this way</h3>
+          <p>I started with a Minecraft-style heightmap. It makes good hills, but a heightmap stores one height per point, so it cannot build a detailed vertical wall. Scattering rocks onto a block-out, the approach I studied in PEAK, works on ground and cliffs alike.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="flow">
+        <li><b>Rock kit</b>Blender script makes low-poly rocks, longest side 1 m</li>
+        <li><b>Regions</b>Rays hit the block-out; its slope decides which rules apply</li>
+        <li><b>Spacing</b>A random spot too close to another rock is skipped</li>
+        <li><b>Layers</b>Large rocks first, smaller rocks land on top of them</li>
+        <li><b>Zones</b>The ground changes with its distance to the cliff</li>
+        <li><b>Surface</b>World-space shader ties separate rocks into one mass</li>
+      </ol>
+      <div class="step">
+        <div class="text">
+          <h3>It starts from an almost empty shape</h3>
+          <p>The block-out only sets the overall form: a hill and a wall. The tool adds the rocks on top of it, so I can change the shape first and generate again.</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-blockout.mp4" poster="/media/mapgeneration/clip-blockout.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="The finished map turns to plain gray, its rocks disappear, and a smooth green hill with a bare wall is left"></video>
+          <figcaption>Take the rocks away and only the block-out is left. Rendered in Blender from the rock positions saved in Unity.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="breakdown">
+      <h2>Breakdown</h2>
+      <div class="step">
+        <div class="text">
+          <h3>1. A small kit makes the whole map</h3>
+          <p>A Python script scatters points near a squashed or stretched ellipsoid and wraps them in a convex hull. This gives six boulders, two slabs and two pillars of 46–56 faces each, all closed meshes that work directly as colliders.</p>
+          <p>Every rock is 1 m on its longest side, so the scale in Unity is simply the size of the rock in meters. Three larger composite rocks were added later for the cliff.</p>
+        </div>
+        <figure>
+          <img src="/media/mapgeneration/rock-kit.webp" width="1600" height="480" loading="lazy" decoding="async" alt="Clay render of ten simple faceted rocks, boulders, pillars and slabs, beside three larger rocks built from several joined shapes">
+          <figcaption>The ten scripted rocks and the three composite rocks.</figcaption>
+        </figure>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3>2. The slope picks the rule</h3>
+          <p>Ground layers shoot rays straight down and accept slopes of 0–35°. Cliff layers shoot rays inward from all sides and accept 60–120°. The cliff foot and the platform edges look around each point for a nearby wall or a drop.</p>
+          <p>The slope is read from the block-out, not from rocks already placed. Otherwise the flat top of a rock on the wall would count as ground.</p>
+        </div>
+        <div class="cols cols-2">
+          <figure>
+            <img src="/media/mapgeneration/region-ground.webp" width="640" height="520" loading="lazy" decoding="async" alt="The block-out with rocks only on the flat ground and the top of the cliff; the wall is bare">
+            <figcaption>Ground rules only</figcaption>
+          </figure>
+          <figure>
+            <img src="/media/mapgeneration/region-all.webp" width="640" height="520" loading="lazy" decoding="async" alt="The same view with the wall and the edges covered in rocks as well">
+            <figcaption>All regions</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3>3. Every rock checks its distance</h3>
+          <p>A ray from a random point finds where a rock would land. If another rock of the layer is closer than the minimum spacing, that spot is skipped.</p>
+          <p>The spacing here is 30 m, the setting for big rocks on the ground. It is what keeps paths open between them.</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-placing.mp4" poster="/media/mapgeneration/clip-placing.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="A ray hits the ground and a rock lands with a 30 meter circle around it. A second ray inside the circle is marked too close and skipped. A third ray outside the circle places the next rock"></video>
+          <figcaption>One spot is too close and gets skipped; the next one is far enough.</figcaption>
+        </figure>
+      </div>
+      <div class="step step-wide">
+        <div class="text">
+          <h3>4. Big rocks first, small rocks on top</h3>
+          <p>Each region runs its layers in order: Foundation, Big, Medium, Small. Later layers can land on the rocks before them, so small stones fill the gaps the large ones leave.</p>
+          <p>Every layer has its own count, size, spacing and seed. Regions do not depend on each other, so I can regenerate the ground without reshuffling the cliff.</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-layers.mp4" poster="/media/mapgeneration/clip-layers.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Rocks cover the bare cliff in four waves: the largest, then big, medium and small. New rocks are orange and a counter shows how many are placed"></video>
+          <figcaption>The cliff’s four layers: 1,500 largest, 2,000 big, 500 medium and 500 small rocks. New rocks are orange; sizes are typical placed sizes.</figcaption>
+        </figure>
+      </div>
+      <div class="step step-wide">
+        <div class="text">
+          <h3>5. The ground changes as you approach the cliff</h3>
+          <p>The third of the ground closest to the cliff has its own set: 320 stone pillars and 140 large rocks, which grow denser and larger toward the wall. The far zone keeps the open ground rules.</p>
+          <p>A 60 m band overlaps the two. The near-cliff rocks fade in across it, so there is no visible line where one rule stops.</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-zones.mp4" poster="/media/mapgeneration/clip-zones.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="The ground is colored in three zones: orange near the cliff, a yellow transition and blue open ground. Large rocks and pillars fill the orange zone, then a few rocks scatter over the blue one"></video>
+          <figcaption>Large rocks and pillars crowd the foot of the cliff; the open ground stays walkable.</figcaption>
+        </figure>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3>6. One surface across thousands of rocks</h3>
+          <p>The texture is projected from world position instead of each rock’s UVs, so it does not stretch when a rock is scaled and it lines up between neighbors. Faces that point up get a second color, like sand settled on top.</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-triplanar.mp4" poster="/media/mapgeneration/clip-triplanar.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Three rocks: a texture projected from one direction stretches, three color-coded directions cover the top, front and side, and the blended result has no stretching"></video>
+          <figcaption>One direction stretches the texture. Three directions, blended by the angle of the surface, do not.</figcaption>
+        </figure>
+      </div>
+      <div class="cols cols-3">
+        <figure>
+          <img src="/media/mapgeneration/surface-1-triplanar.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Blue-gray rocks whose upward faces turn red with hard, straight borders">
+          <figcaption>My first shader: a hard slope limit, so color follows every triangle edge.</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/mapgeneration/surface-2-soft.webp" width="1200" height="675" loading="lazy" decoding="async" alt="The same rocks in gray-green with soft borders between top and side">
+          <figcaption>My second version: smoothed normals and a softer transition.</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/mapgeneration/surface-3-peak.webp" width="1200" height="675" loading="lazy" decoding="async" alt="The same rocks in dark gray with orange tops that end in a rough, painterly edge">
+          <figcaption>Final: PEAK’s rock shader, rebuilt from the compiled game as a study, with its textures.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="controls">
+      <h2>Controls</h2>
+      <p>Everything is set in the Inspector, per layer. With the saved settings, the five regions place 7,494 rocks: 4,500 on the cliff, 2,134 on the ground, 460 near the cliff, and 200 each on the cliff foot and the platform edges.</p>
+      <figure>
+        <video data-clip src="/media/mapgeneration/clip-tuning.mp4" poster="/media/mapgeneration/clip-tuning.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="The count of the largest rock layer drops from 1,500 to 500 and gaps open in the cliff, then returns to 1,500 and the same rocks come back"></video>
+        <figcaption>The largest cliff layer at 1,500, 500 and 1,500 rocks. With too few, the block-out shows; the same seed brings the same rocks back.</figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table>
+          <tr><th>Parameter</th><th>What it changes</th><th>Range used</th></tr>
+          <tr><td>Count</td><td>How crowded a layer is</td><td>30 – 2,000 per layer</td></tr>
+          <tr><td>Size range</td><td>From loose stones to the main shape of the wall</td><td>1 – 2.5 m (Small) to 18 – 35 m (cliff Foundation), before region scaling</td></tr>
+          <tr><td>Min spacing</td><td>Clear ground between rocks</td><td>1 m (cliff Small) to 30 m (ground Big)</td></tr>
+          <tr><td>Slope range</td><td>Which surfaces get rocks</td><td>0 – 35° ground, 60 – 120° cliff</td></tr>
+          <tr><td>Sink</td><td>Whether a rock sits on the surface or grows out of it</td><td>0.12 – 0.4 of its size</td></tr>
+          <tr><td>Near-cliff scale</td><td>Rocks get bigger toward the wall</td><td>×0.8 – 1.5 far, ×1.5 – 3 near</td></tr>
+          <tr><td>Seed</td><td>A new layout with the same rules; the same seed always gives the same map</td><td>One global, one per layer</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="broke">
+      <h2>Where It Broke</h2>
+      <div class="change">
+        <h3>One rule for the whole map left no room to walk</h3>
+        <div class="cols cols-2">
+          <figure>
+            <img src="/media/mapgeneration/week9-one-rule.webp" width="1600" height="794" loading="lazy" decoding="async" alt="Week 1: dark rocks cover the ground as densely as the wall behind it">
+            <figcaption>Before: week 1</figcaption>
+          </figure>
+          <figure>
+            <img src="/media/mapgeneration/week10-capsule.webp" width="1200" height="673" loading="lazy" decoding="async" alt="Week 2: a blue capsule character stands on open sand in front of a dense rock wall">
+            <figcaption>After: week 2, with a 1.8 m character for scale</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Problem</dt><dd>My first layers treated ground and cliff the same way, so the ground was buried in rocks and there was nowhere to travel.</dd></div>
+          <div><dt>Change</dt><dd>I split the map into regions with their own layers, and added a player-sized character and camps to check the scale.</dd></div>
+          <div><dt>Result</dt><dd>The ground is open and the wall stays dense. The two can be tuned separately.</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>The near-cliff rocks did not meet the cliff</h3>
+        <div class="cols cols-2">
+          <figure>
+            <img src="/media/mapgeneration/seam-before.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="A thin strip of small pillars and rocks in front of the cliff, separate from the wall">
+            <figcaption>Before: a thin strip in front of the wall</figcaption>
+          </figure>
+          <figure>
+            <img src="/media/mapgeneration/seam-after.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Large pillars and boulders pile up against the cliff and get sparser toward the open ground">
+            <figcaption>After: the pile grows out of the wall</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>Problem</dt><dd>Generation stopped at the front of the cliff and used the same sizes everywhere, so the strip looked placed on the map instead of part of it.</dd></div>
+          <div><dt>Change</dt><dd>I let the area continue 80 m under the cliff, allowed rocks to cut into the wall, and scaled them up with distance.</dd></div>
+          <div><dt>Result</dt><dd>The large rocks now average 23 m at the far edge and 46 m by the wall, and the cliff flows into the ground.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="in-use">
+      <h2>In Use</h2>
+      <div class="cols cols-2">
+        <figure>
+          <video data-clip src="/media/mapgeneration/climb-loop.mp4" poster="/media/mapgeneration/climb-loop.webp" width="1194" height="672" muted loop playsinline preload="none" aria-label="The robot runs to a rock wall, climbs it, pulls itself over the top and jumps down to the next rock"></video>
+          <figcaption>Any rock steep enough can be grabbed. Nothing is marked as climbable by hand.</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/mapgeneration/robot-camp.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The robot stands beside a campfire inside a ring of small stones on the grass">
+          <figcaption>Camps reserve their own space: the generator keeps other rocks out of the ring.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="weekly">
+      <h2>Week by Week</h2>
+      <p>I recorded a walkthrough every week of this project. Select a picture to watch it on YouTube.</p>
+      <div class="cols cols-3 weeks">
+        <figure class="week">
+          <a href="https://youtu.be/o883j7INrKE"><img src="/media/mapgeneration/week9-one-rule.webp" width="1600" height="794" loading="lazy" decoding="async" alt="Watch the week 1 video: a wall and ground covered in dark rocks"></a>
+          <figcaption><b>Week 1 — First scatter tool.</b> Blender rocks placed in layers on horizontal and vertical surfaces.</figcaption>
+        </figure>
+        <figure class="week">
+          <a href="https://youtu.be/ldrd29U_tzk"><img src="/media/mapgeneration/week10-regions.webp" width="1600" height="889" loading="lazy" decoding="async" alt="Watch the week 2 video: a rock cliff with orange-topped stones above open ground"></a>
+          <figcaption><b>Week 2 — Rules per region.</b> Separate ground and cliff rules, the rock shader, camps and a first character.</figcaption>
+        </figure>
+        <figure class="week">
+          <a href="https://youtu.be/Y3uueh5ZvC4"><img src="/media/mapgeneration/zones-filled.webp" width="1344" height="800" loading="lazy" decoding="async" alt="Watch the week 3 video: the finished map with pillars, rocks and grass"></a>
+          <figcaption><b>Week 3 — Zones and climbing.</b> Near, transition and far zones, grass, and a robot that can climb the map.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="credits">
+      <h2>Credits</h2>
+      <ul>
+        <li>PEAK, the game this project studies. The final rock, ground and grass shaders are rebuilt from its compiled shaders and use its textures, and the six stone pillars are variations of its basalt column. They are here for learning only and are not my original work.</li>
+        <li>Robot: the model comes from Abyssing, another Unity project of mine. Its climbing and jumping animations are from Mixamo.</li>
+        <li>AI assistance: I used an AI assistant to learn the techniques and to help build the Unity tool, the shaders and the Blender rocks.</li>
+        <li>Made for a class research project in pairs. My partner built a separate project, which is not shown here.</li>
+      </ul>
+    </section>
+
+    <section id="reflection">
+      <h2>Reflection</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>What worked</h3>
+          <p>Giving every part of the map its own rules. It made the terrain more natural and more varied to travel through, and I could fix one area without breaking the others.</p>
+        </div>
+        <div class="text">
+          <h3>What I would do differently</h3>
+          <p>Design the climb, not only the look. The rest platforms on the cliff are placed, but the generator does not check that a player can reach one from another. I would add a route check and a stamina limit next.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="project-end"><a href="/">← All projects</a><a href="/lostinthesands/">Lost in the Sands →</a></div>
+  </main>
+  <footer class="site-footer">©2026 Dingqian Zhang</footer>
+</body>
+</html>

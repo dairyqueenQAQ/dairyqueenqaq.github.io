@@ -5,7 +5,7 @@
   display: grid;
   position: relative;
   grid-area: 1/1/-1/-1;
-  grid-template-rows: repeat(127,minmax(24px, auto));
+  grid-template-rows: repeat(137,minmax(24px, auto));
   grid-template-columns:
     minmax(var(--grid-gutter), 1fr)
     repeat(8, minmax(0, var(--cell-max-width)))
@@ -704,7 +704,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1763364370381_40951 {
-    grid-area: 65/2/67/10;
+    grid-area: 75/2/77/10;
     z-index: 10;
 
     @media (max-width: 767px) {
@@ -745,7 +745,7 @@
   }
 
   .fe-block-efeabbb2184fe1a793e4 {
-    grid-area: 67/2/73/10;
+    grid-area: 77/2/83/10;
     z-index: 12;
 
     @media (max-width: 767px) {
@@ -786,7 +786,7 @@
   }
 
   .fe-block-3eff49aca81b097531b6 {
-    grid-area: 73/2/75/10;
+    grid-area: 83/2/85/10;
     z-index: 15;
 
     @media (max-width: 767px) {
@@ -827,7 +827,7 @@
   }
 
   .fe-block-00f9bba6adac90676487 {
-    grid-area: 75/2/77/10;
+    grid-area: 85/2/87/10;
     z-index: 16;
 
     @media (max-width: 767px) {
@@ -868,7 +868,7 @@
   }
 
   .fe-block-53222de2d572d1143714 {
-    grid-area: 98/2/104/10;
+    grid-area: 108/2/114/10;
     z-index: 12;
 
     @media (max-width: 767px) {
@@ -909,7 +909,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1763364370381_37957 {
-    grid-area: 87/2/88/10;
+    grid-area: 97/2/98/10;
     z-index: 9;
 
     @media (max-width: 767px) {
@@ -950,7 +950,7 @@
   }
 
   .fe-block-1effd763e7341ffbff41 {
-    grid-area: 104/2/106/10;
+    grid-area: 114/2/116/10;
     z-index: 15;
 
     @media (max-width: 767px) {
@@ -991,7 +991,7 @@
   }
 
   .fe-block-fb113dc2a116522482ad {
-    grid-area: 106/2/108/10;
+    grid-area: 116/2/118/10;
     z-index: 16;
 
     @media (max-width: 767px) {
@@ -1032,7 +1032,7 @@
   }
 
   .fe-block-974f35e1b24a1c139a78 {
-    grid-area: 108/2/114/10;
+    grid-area: 118/2/124/10;
     z-index: 13;
 
     @media (max-width: 767px) {
@@ -1073,7 +1073,7 @@
   }
 
   .fe-block-bde6051599e18c7100f6 {
-    grid-area: 114/2/116/10;
+    grid-area: 124/2/126/10;
     z-index: 16;
 
     @media (max-width: 767px) {
@@ -1114,7 +1114,7 @@
   }
 
   .fe-block-2e81c8a69c74721edd1c {
-    grid-area: 116/2/118/10;
+    grid-area: 126/2/128/10;
     z-index: 17;
 
     @media (max-width: 767px) {
@@ -1155,7 +1155,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1763364370381_44296 {
-    grid-area: 118/2/124/10;
+    grid-area: 128/2/134/10;
     z-index: 11;
 
     @media (max-width: 767px) {
@@ -1196,7 +1196,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1763364370381_87981 {
-    grid-area: 124/2/126/10;
+    grid-area: 134/2/136/10;
     z-index: 14;
 
     @media (max-width: 767px) {
@@ -1237,7 +1237,7 @@
   }
 
   .fe-block-d0ea03e08d044e947cfa {
-    grid-area: 126/2/128/10;
+    grid-area: 136/2/138/10;
     z-index: 15;
 
     @media (max-width: 767px) {
@@ -1278,7 +1278,7 @@
   }
 
   .fe-block-3696e335bf2d2275c60f {
-    grid-area: 108/2/109/10;
+    grid-area: 118/2/119/10;
     z-index: 10;
 
     @media (max-width: 767px) {
@@ -1319,7 +1319,7 @@
   }
 
   .fe-block-de96d8f366034dfbdbd1 {
-    grid-area: 88/2/94/10;
+    grid-area: 98/2/104/10;
     z-index: 12;
 
     @media (max-width: 767px) {
@@ -1360,7 +1360,7 @@
   }
 
   .fe-block-342358eb2d278163c7de {
-    grid-area: 94/2/96/10;
+    grid-area: 104/2/106/10;
     z-index: 15;
 
     @media (max-width: 767px) {
@@ -1401,7 +1401,7 @@
   }
 
   .fe-block-4aa92232216c58966446 {
-    grid-area: 96/2/98/10;
+    grid-area: 106/2/108/10;
     z-index: 16;
 
     @media (max-width: 767px) {
@@ -1450,16 +1450,30 @@
 .fe-block-home-bagua-date .sqs-block,
 .fe-block-home-bagua-link .sqs-block { justify-content: flex-start; }
 @media (min-width: 768px) {
-  .fe-block-home-bagua-image { grid-area: 51/3/58/10; }
+  .fe-block-home-bagua-image { grid-area: 42/3/49/10; }
   .fe-block-home-bagua-image .sqs-block { justify-content: flex-end; }
-  .fe-block-home-bagua-date { grid-area: 58/3/59/10; }
-  .fe-block-home-bagua-link { grid-area: 59/3/60/12; }
+  .fe-block-home-bagua-date { grid-area: 49/3/50/10; }
+  .fe-block-home-bagua-link { grid-area: 50/3/51/12; }
+}
+
+/* Procedural Map Generation card, under Chinese Bagua VFX: image, date, link. */
+.fe-block-home-map-image { grid-area: 63/2/69/10; z-index: 2; }
+.fe-block-home-map-date { grid-area: 69/2/71/10; z-index: 2; }
+.fe-block-home-map-link { grid-area: 71/2/73/10; z-index: 2; }
+.fe-block-home-map-image .sqs-block { justify-content: center; }
+.fe-block-home-map-date .sqs-block,
+.fe-block-home-map-link .sqs-block { justify-content: flex-start; }
+@media (min-width: 768px) {
+  .fe-block-home-map-image { grid-area: 51/3/58/10; }
+  .fe-block-home-map-image .sqs-block { justify-content: flex-end; }
+  .fe-block-home-map-date { grid-area: 58/3/59/10; }
+  .fe-block-home-map-link { grid-area: 59/3/60/12; }
 }
 
 /* Bee My Flower card, second of the board games: image, date, link. */
-.fe-block-home-bee-image { grid-area: 77/2/83/10; z-index: 12; }
-.fe-block-home-bee-date { grid-area: 83/2/85/10; z-index: 15; }
-.fe-block-home-bee-link { grid-area: 85/2/87/10; z-index: 16; }
+.fe-block-home-bee-image { grid-area: 87/2/93/10; z-index: 12; }
+.fe-block-home-bee-date { grid-area: 93/2/95/10; z-index: 15; }
+.fe-block-home-bee-link { grid-area: 95/2/97/10; z-index: 16; }
 .fe-block-home-bee-image .sqs-block { justify-content: center; }
 .fe-block-home-bee-image .sqs-block-alignment-wrapper { align-items: center; }
 .fe-block-home-bee-date .sqs-block,
@@ -1492,15 +1506,17 @@
   }
   .home-col > .fe-block { flex: none; }
 
-  /* Left: 9 columns, rows 6-41. */
-  .home-col-left { grid-area: 6/3/41/12; --c: calc((100% - 88px) / 9); }
+  /* Left: 9 columns, rows 6-42. The divider and the Fox card sit at the bottom, level with TileTale on the right. */
+  .home-col-left { grid-area: 6/3/42/12; --c: calc((100% - 88px) / 9); }
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630,
   .home-col-left > .fe-block-ea6d2eebc6cb8891c4cc { width: calc(var(--c) * 7 + 66px); }
   /* Location: two lines ("…California" / "heading back…"), so the type shrinks a little to fit the column. */
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038 { width: 100%; container-type: inline-size; }
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038 h3 { font-size: min(calc(17px + 1.1 * var(--type-scale)), 6.6cqi); }
-  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_2426 { height: calc(var(--row) * 9 + 88px); margin-top: calc(var(--row) * 3 + 33px); }
-  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630 { margin-top: calc(var(--row) * 2 + 22px); }
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_2426 { height: calc(var(--row) * 9 + 88px); margin-top: var(--row); }
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630 { margin-top: calc(var(--row) * .5); }
+  .home-col-left > .fe-block-6a536b5a9e91f400991f { height: var(--row); margin-top: auto; }
+  .home-col-left > .fe-block-fca1fe9f8ae15d48a3a4 { width: calc(var(--c) * 7 + 66px); height: calc(var(--row) * 7 + 66px); }
 
   /* Right: 10 columns, rows 6-42; cards keep the same row heights as before. */
   .home-col-right { grid-area: 6/14/42/24; --c: calc((100% - 99px) / 10); }
@@ -1511,6 +1527,11 @@
   .home-col-right > .fe-block-home-bee-image,
   .home-col-right > .fe-block-de96d8f366034dfbdbd1 { height: calc(var(--row) * 7 + 66px); }
   .home-col-right > .fe-block-53222de2d572d1143714 { height: calc(var(--row) * 6 + 55px); }
+  /* Narrow windows: the left text wraps and gets taller, so share the spare height between the cards. */
+  .home-col-right > .fe-block-home-bee-image,
+  .home-col-right > .fe-block-yui_3_17_2_1_1763364370381_37957,
+  .home-col-right > .fe-block-de96d8f366034dfbdbd1,
+  .home-col-right > .fe-block-53222de2d572d1143714 { margin-top: auto; }
 }
 @media (max-width: 767px) {
   .fe-block-yui_3_17_2_1_1763364370381_14038 { container-type: inline-size; }
