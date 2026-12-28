@@ -22,11 +22,15 @@ Its images come from the Figma source images saved in `Assets/LostInTheSands/`. 
 
 The desktop reference viewport is 2560 x 1272 CSS pixels, calibrated visually against the owner's 3840 x 1908 reference screenshot (the actual OS/browser scaling was not independently measured). Content uses the original 2000px maximum width and 4vw side gutters. Typography follows the original viewport-based formula, capped at the content width; heading/paragraph margins are 34px/17px. Image frames preserve native aspect ratios, alignment, focal points, and corner radii, and reserve their grid area before lazy images load.
 
-Layout verification covered all eight pages at this desktop viewport and at 390px mobile width. Change shared layout rules in `styles/site.css`; the generator preserves image sizing metadata when pages are rebuilt.
+Layout verification covered all eight pages at this desktop viewport and at 390px mobile width. Change shared layout rules in `styles/site.css`; the generator preserves image sizing metadata when pages are rebuilt. Grid positions that differ from the generated page styles (so that wrapped text does not run into the next block) are in `styles/site.css` under "Desktop grid fixes".
 
 ## Games I've played (draft)
 
 `/games/` lists games I've played as cover cards (cover + title, over the home page's background), not yet linked from the home page. Cards don't open anything yet. The list is in `games/data.js`; the filter chips are each game's Steam genres (games not on Steam are matched by hand), and platforms are guesses. Covers are official art, 600 x 900 WebP in `media/games/`: the Steam store's library capsule for Steam games, the Microsoft Store poster for Minecraft, VALORANT and Teamfight Tactics, and for the rest (League of Legends, Arknights, mobile games) key art from the official site, cropped to 2:3 with the official logo added where available. Each entry's `source` / `sourceUrl` records where its cover came from. Code: `scripts/games-feed.js`, `styles/pages/games-feed.css`.
+
+## Chinese pages
+
+Every page has a Chinese version under `/zh/` (`/zh/`, `/zh/aboutme/`, `/zh/tiletale/` and so on). These are static copies: they use the same stylesheets, scripts and images as the English pages, so when you edit the text or layout of one language, make the same change in the other. The `.lang-switch` link in the header joins each pair, and links on Chinese pages lead to other Chinese pages. `/zh/games/` reads the same `games/*.js` data; the Chinese genre names are in `scripts/games-feed.js`. The Lost in the Sands diagrams have Chinese copies named `media/lostinthesands/*-zh.svg`. Chinese type rules are at the end of `styles/site.css`. `tools/build_from_reference.py` does not build the Chinese pages.
 
 ## New project pages
 

@@ -82,6 +82,7 @@
 .bee-project .goal { display: flex; flex-direction: column; gap: .6rem; padding: 0; background: none; }
 .bee-project .goal h3 { color: #1f5a2a; }
 .bee-project .goal blockquote { margin: auto 0 0; padding-top: .6rem; border-top: 1px solid rgb(34 64 43 / .15); font-style: italic; color: var(--accent); }
+html:lang(zh) .bee-project .goal blockquote { font-style: normal; }
 .bee-project .goal cite { display: block; font-style: normal; font-size: .85em; color: rgb(34 64 43 / .6); }
 .bee-project .goal img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
 

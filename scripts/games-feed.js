@@ -6,6 +6,14 @@
   const $ = sel => document.querySelector(sel);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* The Chinese page (/zh/games/) uses the same data: Chinese titles come first, and genres are shown through this map. */
+  const zh = document.documentElement.lang.startsWith('zh');
+  const genreZh = { All: '全部', Action: '动作', Adventure: '冒险', Casual: '休闲', Indie: '独立', 'Massively Multiplayer': '大型多人在线', RPG: '角色扮演', Simulation: '模拟', Sports: '体育', Strategy: '策略' };
+  const genreName = x => (zh && genreZh[x]) || x;
+  const mainTitle = g => (zh && g.titleZh) || g.title;
+  const subTitle = g => (zh && g.titleZh ? g.title : g.titleZh);
+  const hint = zh ? { video: '搜索游戏、类型、标签', board: '搜索桌游' } : { video: 'Search games, genres, tags', board: 'Search board games' };
+
   const state = { mode: location.hash === '#board' ? 'board' : 'video', chip: 'All', q: '' };
   let games = lists[state.mode];
   let visible = [];
@@ -22,14 +30,14 @@
     const genres = genresOf(games);
     const chips = genres.length ? ['All', ...genres] : [];
     $('#fd-chips').innerHTML = chips.map(c =>
-      `<button type="button" class="fd-chip${c === state.chip ? ' is-active' : ''}" data-chip="${esc(c)}" aria-pressed="${c === state.chip}">${esc(c)}</button>`).join('');
+      `<button type="button" class="fd-chip${c === state.chip ? ' is-active' : ''}" data-chip="${esc(c)}" aria-pressed="${c === state.chip}">${esc(genreName(c))}</button>`).join('');
   }
 
   function filtered() {
     const q = state.q.trim().toLowerCase();
     const list = games.filter(g =>
       (state.chip === 'All' || (g.genres || []).includes(state.chip)) &&
-      (!q || [g.title, g.titleZh, g.platform, ...(g.genres || []), ...(g.tags || [])].join(' ').toLowerCase().includes(q)));
+      (!q || [g.title, g.titleZh, g.platform, ...(g.genres || []), ...(g.genres || []).map(genreName), ...(g.tags || [])].join(' ').toLowerCase().includes(q)));
     if (state.mode === 'board') return list;           // the shelf keeps list order
     const rest = list.filter(g => !g.last).reverse(); // newest first
     return [...rest, ...list.filter(g => g.last)];   // games marked last: true end the page, in list order
@@ -37,10 +45,10 @@
 
   /* A card is the cover with the game's title underneath. */
   const card = g => `<article class="fd-card">
-      <div class="fd-cover"><img src="${esc(g.cover)}" alt="${esc(g.title)} cover" loading="lazy" decoding="async"></div>
+      <div class="fd-cover"><img src="${esc(g.cover)}" alt="${esc(mainTitle(g))}${zh ? ' 封面' : ' cover'}" loading="lazy" decoding="async"></div>
       <div class="fd-card-body">
-        <h3 title="${esc(g.title)}">${esc(g.title)}</h3>
-        <p class="fd-card-sub">${esc(g.titleZh)}</p>
+        <h3 title="${esc(mainTitle(g))}">${esc(mainTitle(g))}</h3>
+        <p class="fd-card-sub">${esc(subTitle(g))}</p>
       </div>
     </article>`;
 
@@ -93,8 +101,8 @@
      The last row is finished with empty cubbies so the wall stays a rectangle. */
   const box = g => `<div class="bw-cell">
       <figure class="bw-box${g.stack ? ' bw-stack' : ''}" tabindex="0" style="--ar:${g.w && g.h ? g.w / g.h : 1}">
-        <img src="${esc(g.cover)}" alt="${esc(g.title)}"${g.w ? ` width="${g.w}" height="${g.h}"` : ''} loading="lazy" decoding="async">
-        <figcaption><strong>${esc(g.title)}</strong>${g.titleZh ? `<span>${esc(g.titleZh)}</span>` : ''}</figcaption>
+        <img src="${esc(g.cover)}" alt="${esc(mainTitle(g))}"${g.w ? ` width="${g.w}" height="${g.h}"` : ''} loading="lazy" decoding="async">
+        <figcaption><strong>${esc(mainTitle(g))}</strong>${g.titleZh ? `<span>${esc(subTitle(g))}</span>` : ''}</figcaption>
       </figure>
     </div>`;
   const BOX = 150;
@@ -131,7 +139,7 @@
     games = lists[mode];
     document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
     document.body.classList.toggle('is-board', mode === 'board');
-    $('#fd-q').placeholder = mode === 'board' ? 'Search board games' : 'Search games, genres, tags';
+    $('#fd-q').placeholder = hint[mode];
     history.replaceState(null, '', mode === 'board' ? '#board' : location.pathname);
     renderChips();
     refresh();

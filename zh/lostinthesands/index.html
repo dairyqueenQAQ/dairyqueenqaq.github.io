@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DingQian Zhang 的游戏设计作品集与项目。">
+  <title>Lost in the Sands — DingQian Zhang</title>
+  <link rel="alternate" hreflang="en" href="https://dingqianzhang.com/lostinthesands/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dingqianzhang.com/zh/lostinthesands/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css?v=20261227b">
+  <link rel="stylesheet" href="/styles/project.css">
+  <link rel="stylesheet" href="/styles/pages/lostinthesands.css">
+  <script src="/scripts/site.js?v=20261227" defer></script>
+</head>
+<body class="page-lostinthesands">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="site-title" href="/zh/">DingQian Zhang — 游戏设计作品集</a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="/zh/aboutme/">关于我</a></nav>
+    <a class="lang-switch" href="/lostinthesands/" hreflang="en" lang="en">English</a>
+    <button class="menu-toggle" type="button" aria-label="打开菜单" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="移动端导航" hidden><a href="/zh/aboutme/">关于我</a></nav>
+  </header>
+  <main id="main"><section class="portfolio-section dark" style="background-image:url('/media/lostinthesands/background.webp')"><div class="sands-column">
+<p class="sands-kicker">电子游戏项目</p>
+<h1 class="sands-title"><img src="/media/lostinthesands/title.webp" width="2200" height="355" alt="Lost in the Sands" loading="eager" decoding="async"></h1>
+<p class="sands-summary">Lost in the Sands 是一款带有跨层机制的网格策略解谜游戏。</p>
+<ul class="sands-tags sands-tags-large">
+<li><img src="/media/lostinthesands/icon-user-gear.webp" width="216" height="173" alt="" loading="eager" decoding="async">个人作品</li>
+<li><img src="/media/lostinthesands/icon-user-gear.webp" width="216" height="173" alt="" loading="eager" decoding="async">毕业设计</li>
+</ul>
+<ul class="sands-tags sands-tags-small">
+<li>网格移动</li>
+<li>推箱子解谜</li>
+<li>格子消除机制</li>
+</ul>
+<div class="sands-posters">
+<img src="/media/lostinthesands/poster-landscape.webp" width="1400" height="788" alt="Lost in the Sands 横版海报" loading="eager" decoding="async">
+<img src="/media/lostinthesands/poster-cover.webp" width="1400" height="933" alt="Lost in the Sands 主视觉" loading="eager" decoding="async">
+<img src="/media/lostinthesands/poster-portrait.webp" width="921" height="1600" alt="Lost in the Sands 竖版海报" loading="eager" decoding="async">
+<img src="/media/lostinthesands/postcard.webp" width="933" height="1400" alt="Lost in the Sands 明信片" loading="eager" decoding="async">
+</div>
+<h2>视频</h2>
+<div class="video-block sands-video"><iframe src="https://www.youtube-nocookie.com/embed/F58Ygdu6UOM" title="Lost in the Sands — 项目视频" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+</div>
+<div class="project sands-project">
+  <section id="overview">
+    <h2>概览</h2>
+    <dl class="project-facts">
+      <div><dt>时间</dt><dd>2025.9 - 2026.5</dd></div>
+      <div><dt>团队</dt><dd>个人作品</dd></div>
+      <div><dt>职责</dt><dd>游戏设计师<br>2D/3D 美术<br>UI 设计师<br>程序</dd></div>
+      <div><dt>软件</dt><dd>Unity, Tripo, Figma<br>Blender, Photoshop<br>Cursor, Visual Studio<br>Substance 3D Painter</dd></div>
+    </dl>
+    <div class="text sands-overview">
+      <h3>简介</h3>
+      <p>Lost in the Sands 是一款玩法驱动的跨层策略 Roguelike。玩家扮演一台在沙漠遗迹中苏醒的小机器人，逐层深入，寻找离开所需的能量核心。在塔状建筑内，玩家推动障碍物、改变地形、寻找出口，同时还要考虑这一层的行动会如何影响下一层的谜题。</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>核心体验</h2>
+    <p class="project-pitch">一种策略体验：玩家预判变化，采取行动达成目标，并因此获得回报。</p>
+  </section>
+
+  <section id="goals">
+    <h2>设计目标</h2>
+    <div class="cols cols-3">
+      <div class="text">
+        <h3>把无力感变成规划</h3>
+        <p>在许多 Roguelike 中，过强的随机性会让玩家觉得游戏在和自己作对。我希望每一局都难以预料，但不让玩家感到无能为力。</p>
+      </div>
+      <div class="text">
+        <h3>让玩家塑造接下来的局面</h3>
+        <p>玩家可以预览下一层的基本结构，并在进入之前改变它的部分地形，所以每一步都同时影响两层。</p>
+      </div>
+      <div class="text">
+        <h3>平衡不确定性与策略</h3>
+        <p>目标不是消除随机性。系统仍会制造意外，但玩家能得到足够的信息来规划应对。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameplay">
+    <h2>核心玩法</h2>
+    <figure class="loop-figure">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/media/lostinthesands/core-loop-mobile-zh.svg" width="720" height="1998">
+        <img src="/media/lostinthesands/core-loop-zh.svg" width="1920" height="1024" alt="核心循环：1 研究下一层；2 移动并推动风柱，消耗能量；3 用风柱填满一行或一列；4 风柱共鸣并消除，给予能量并打开出口；5 移动到出口，消耗能量；6 进入下一层，然后从第 1 步重复。如果在第 2 步中步数耗尽，地面坍塌，玩家掉到下一层并损失储存的能量。">
+      </picture>
+      <figcaption>核心循环。从出口离开可以保留全部储存能量。地面坍塌时掉落会损失一部分，但掉落的风柱可以填补下一层的空缺。</figcaption>
+    </figure>
+    <div class="cols cols-3">
+      <div class="text">
+        <figure>
+          <video src="/media/lostinthesands/gameplay-move.mp4" poster="/media/lostinthesands/gameplay-move.webp" width="800" height="600" autoplay muted loop playsinline aria-label="机器人一次移动一格，收集能量水晶并踏上出口"></video>
+        </figure>
+        <h3>网格移动</h3>
+        <p>移动和使用能力会消耗能量，能量耗尽则本局结束。每层还有步数限制，步数用完后地面坍塌。</p>
+      </div>
+      <div class="text">
+        <figure>
+          <video src="/media/lostinthesands/gameplay-push.mp4" poster="/media/lostinthesands/gameplay-push.webp" width="800" height="600" autoplay muted loop playsinline aria-label="机器人把风柱沿网格推动两格"></video>
+        </figure>
+        <h3>推箱子解谜</h3>
+        <p>障碍物是分为三个等级的风柱。1 级和 2 级风柱后方的格子空着时，可以推动；3 级风柱无法移动。</p>
+      </div>
+      <div class="text">
+        <figure>
+          <video src="/media/lostinthesands/gameplay-match.mp4" poster="/media/lostinthesands/gameplay-match.webp" width="800" height="600" autoplay muted loop playsinline aria-label="机器人推动风柱补全一列；风柱碎裂成能量水晶，出口随之打开"></video>
+        </figure>
+        <h3>格子消除机制</h3>
+        <p>当一行或一列的每个格子都有风柱时，风柱会共鸣并碎裂，恢复能量，并打开通往下一层的出口。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems">
+    <h2>跨层机制</h2>
+    <figure class="loop-figure">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/media/lostinthesands/cross-layer-mobile-zh.svg" width="720" height="2036">
+        <img src="/media/lostinthesands/cross-layer-zh.svg" width="1920" height="540" loading="lazy" alt="一层如何改变下一层：1 中央三乘三区域始终安全，玩家再放置第二个安全区；2 其余地面坍塌，风柱掉到下方的格子；3 在下一层，一根掉落的风柱补全了一条线，另一根与落点上的风柱合并并升级。">
+      </picture>
+    </figure>
+    <div class="cols cols-2">
+      <div class="text">
+        <h3>留下的东西会落到下一层</h3>
+        <p>一层的步数用完后，地面坍塌。风柱掉到下方对应的格子，落在一起的风柱会合并升级。因此，一次坍塌可能补全下一层的一条线，也可能留下一根重得推不动的风柱。</p>
+      </div>
+      <div class="text">
+        <h3>保护的区域能争取时间</h3>
+        <p>从第 3 层起，地面中央保持不塌，玩家还可以在其余部分坍塌前再放置一个保护区。之后，一条线只需要填满剩下的格子，选得好就能立即消除。随地面掉落会损失储存的能量，从出口离开则不会。</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <tr><th>能力</th><th>作用</th><th>使用时机</th></tr>
+        <tr><td>预览（Q）</td><td>显示下一层。</td><td>决定推动哪些风柱、让哪些掉落之前。</td></tr>
+        <tr><td>跳至坍塌（G）</td><td>跳过剩余步数，直接选择保护区。</td><td>当前层已经布置成理想状态时。</td></tr>
+        <tr><td>创建出口（F）</td><td>消耗能量打开一个出口。</td><td>无法补全一行或一列时。</td></tr>
+        <tr><td>重新开始（R）</td><td>重新开始当前层。</td><td>某次推动让局面陷入困境时。</td></tr>
+      </table>
+    </div>
+    <div class="cols cols-2 upgrade-intro">
+      <figure>
+        <video src="/media/lostinthesands/gameplay-upgrade.mp4" poster="/media/lostinthesands/gameplay-upgrade.webp" width="800" height="600" autoplay muted loop playsinline aria-label="收集等级 3 时，机器人每一步拾取三颗水晶，能量从 37 升到 65"></video>
+        <figcaption>收集等级 3 的实际效果：每一步可以同时拾取多颗水晶。</figcaption>
+      </figure>
+      <div class="text">
+        <h3>塑造每一局的升级</h3>
+        <p>更深的楼层会加入选择。到达第 4、5、6 层时，玩家从两种升级中选择一种：从更多格子收集水晶，或减少移动消耗的能量。</p>
+        <p>再次选择同一种升级会提高它的等级。一局有三次选择，玩家可以把一种能力升到最高级，也可以混合搭配，按自己喜欢的玩法培养机器人。</p>
+      </div>
+    </div>
+    <div class="upgrade">
+      <div class="upgrade-name"><img src="/media/lostinthesands/ui-icon-collect.webp" width="157" height="182" loading="lazy" alt=""><h4>收集等级</h4></div>
+      <ol>
+        <li><img src="/media/lostinthesands/ui-collect-1.webp" width="604" height="486" loading="lazy" alt=""><b>等级 1</b>收集前方一格的水晶。</li>
+        <li><img src="/media/lostinthesands/ui-collect-2.webp" width="604" height="486" loading="lazy" alt=""><b>等级 2</b>收集前方三格的水晶。</li>
+        <li><img src="/media/lostinthesands/ui-collect-3.webp" width="604" height="486" loading="lazy" alt=""><b>等级 3</b>还能收集两侧格子的水晶。</li>
+      </ol>
+    </div>
+    <div class="upgrade">
+      <div class="upgrade-name"><img src="/media/lostinthesands/ui-icon-move.webp" width="157" height="182" loading="lazy" alt=""><h4>移动等级</h4></div>
+      <ol>
+        <li><b>等级 1</b>推动风柱不消耗能量。</li>
+        <li><b>等级 2</b>与上一步方向相同的移动也不消耗能量。</li>
+        <li><b>等级 3</b>每一步消耗加倍，但水晶提供三倍能量。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="iteration">
+    <h2>迭代过程</h2>
+    <p>在最终设计之前，我制作并试玩测试了两个版本。取舍始终围绕同一个核心体验：预判变化，采取行动达成目标，并因此获得回报。</p>
+    <div class="change">
+      <h3>草图：层层叠起的棋盘</h3>
+      <div class="cols cols-media">
+        <figure>
+          <img src="/media/lostinthesands/sketch.webp" width="1350" height="912" loading="lazy" alt="钢笔草图：三块叠放的棋盘，编号 1 到 3，从一格扩大到三乘三，再到五乘五，旁边有关于玩家、格子、资源和障碍物的手写笔记">
+        </figure>
+        <div class="text">
+          <p>这个想法最初在纸上是一座由棋盘组成的塔，每块都比上面一块更大。玩家探索一层，然后掉到下一层。</p>
+          <p>笔记中已经有一些保留至今的规则：每层提供固定的行动点数，用完后玩家掉到下一层，每个格子都可以放资源或障碍物。</p>
+          <p>在这个最初的概念中，玩家控制一个角色穿过固定的楼层。测试时，我发现随机性太低，可互动的东西也太少，于是转向新版本。</p>
+        </div>
+      </div>
+    </div>
+    <div class="change">
+      <h3>版本 1：同时移动所有角色</h3>
+      <div class="cols cols-2">
+        <div class="text">
+          <p>在灰盒原型中，WASD 会同时移动棋盘上的所有角色。遇到边缘或障碍物的角色留在原地。</p>
+          <p>玩家一路收集分数和道具，并在该层行动用完之前，把每个角色引导到洞口。</p>
+        </div>
+        <figure>
+          <svg class="grid-move" viewBox="0 0 620 246" role="img" aria-label="两块四乘四棋盘，分别为按下 W 之前和之后。顶角的角色靠着边缘，留在原地；另一个角色向上移动一格，到达洞口。">
+            <g><rect class="tile" x="2" y="4" width="52" height="52" rx="6"/><rect class="tile" x="64" y="4" width="52" height="52" rx="6"/><rect class="tile" x="126" y="4" width="52" height="52" rx="6"/><rect class="tile" x="188" y="4" width="52" height="52" rx="6"/><rect class="tile" x="2" y="66" width="52" height="52" rx="6"/><rect class="tile" x="64" y="66" width="52" height="52" rx="6"/><rect class="hole" x="126" y="66" width="52" height="52" rx="6"/><rect class="tile" x="188" y="66" width="52" height="52" rx="6"/><rect class="tile" x="2" y="128" width="52" height="52" rx="6"/><rect class="hole" x="64" y="128" width="52" height="52" rx="6"/><rect class="tile" x="126" y="128" width="52" height="52" rx="6"/><rect class="hole" x="188" y="128" width="52" height="52" rx="6"/><rect class="tile" x="2" y="190" width="52" height="52" rx="6"/><rect class="tile" x="64" y="190" width="52" height="52" rx="6"/><rect class="tile" x="126" y="190" width="52" height="52" rx="6"/><rect class="tile" x="188" y="190" width="52" height="52" rx="6"/><circle cx="28" cy="30" r="14"/><circle cx="90" cy="216" r="14"/></g>
+            <g><rect class="key" x="290" y="66" width="40" height="40" rx="6"/><text x="310" y="93">W</text><path d="M268 126h82m-14-12 14 12-14 12"/></g>
+            <g><rect class="tile" x="376" y="4" width="52" height="52" rx="6"/><rect class="tile" x="438" y="4" width="52" height="52" rx="6"/><rect class="tile" x="500" y="4" width="52" height="52" rx="6"/><rect class="tile" x="562" y="4" width="52" height="52" rx="6"/><rect class="tile" x="376" y="66" width="52" height="52" rx="6"/><rect class="tile" x="438" y="66" width="52" height="52" rx="6"/><rect class="hole" x="500" y="66" width="52" height="52" rx="6"/><rect class="tile" x="562" y="66" width="52" height="52" rx="6"/><rect class="tile" x="376" y="128" width="52" height="52" rx="6"/><rect class="hole" x="438" y="128" width="52" height="52" rx="6"/><rect class="tile" x="500" y="128" width="52" height="52" rx="6"/><rect class="hole" x="562" y="128" width="52" height="52" rx="6"/><rect class="tile" x="376" y="190" width="52" height="52" rx="6"/><rect class="tile" x="438" y="190" width="52" height="52" rx="6"/><rect class="tile" x="500" y="190" width="52" height="52" rx="6"/><rect class="tile" x="562" y="190" width="52" height="52" rx="6"/><circle cx="402" cy="30" r="14"/><circle cx="464" cy="154" r="14"/></g>
+          </svg>
+          <figcaption>一次按键移动两个角色。第一个被边缘挡住，第二个到达洞口并进入下一层。</figcaption>
+        </figure>
+      </div>
+      <div class="cols cols-3">
+        <div class="text">
+          <figure>
+            <video src="/media/lostinthesands/v1-move.mp4" poster="/media/lostinthesands/v1-move.webp" width="800" height="800" autoplay muted loop playsinline aria-label="灰盒原型：三个角色一起移动，其中两个从洞口掉到下一层"></video>
+          </figure>
+          <h4>一次输入，多个角色</h4>
+          <p>每次按键都会移动整组角色，所以玩家要规划一条对所有角色都有效的路线。</p>
+        </div>
+        <div class="text">
+          <figure>
+            <video src="/media/lostinthesands/v1-collapse.mp4" poster="/media/lostinthesands/v1-collapse.webp" width="800" height="800" autoplay muted loop playsinline aria-label="灰盒原型：一层消失，上面的障碍物掉到下方棋盘上"></video>
+          </figure>
+          <h4>上一层重塑下一层</h4>
+          <p>一层坍塌时，它的障碍物和资源会掉落，并与下方地形结合。玩家可以提前规划，让局面对自己有利。</p>
+        </div>
+        <div class="text">
+          <figure>
+            <video src="/media/lostinthesands/v1-fall.mp4" poster="/media/lostinthesands/v1-fall.webp" width="800" height="800" autoplay muted loop playsinline aria-label="灰盒原型：留在该层的角色随地面掉落，生命值从 4 降到 3"></video>
+          </figure>
+          <h4>行动用完会受伤</h4>
+          <p>没有进入洞口的角色会随地面掉落并损失生命值。图中从 4/6 降到 3/6。</p>
+        </div>
+      </div>
+      <dl class="change-notes">
+        <div><dt>试玩反馈</dt><dd>玩家觉得游戏玩久了比较平淡。分数没有实际用途，他们没什么理由去收集，而且角色很容易被困住。</dd></div>
+        <div><dt>需要改进</dt><dd>给玩家更清晰的目标，重做能力和道具，让分数值得收集，并加强视觉和声音反馈。</dd></div>
+        <div><dt>下一版本</dt><dd>版本 2 加入了明确的胜利条件：在有限步数内到达出口。掉落物与地形的互动方式更多，行动也变成了可以收集和升级的卡牌。</dd></div>
+      </dl>
+    </div>
+    <div class="change">
+      <h3>从版本 2 到最终版：砍掉卡牌系统</h3>
+      <p>试玩显示，卡牌不适合这么短的单局，所以我把它们砍掉了。我回到纸上，寻找一条既能清除障碍、又能打开下行通路的规则。</p>
+      <div class="cols cols-media">
+        <figure>
+          <img src="/media/lostinthesands/v2-sketch.webp" width="1600" height="1148" loading="lazy" alt="两页笔记本上的钢笔草图和中文笔记：用小网格测试哪些格子会消除、哪些能在坍塌后保留，并用箭头把消除与出口及奖励联系起来">
+        </figure>
+        <div class="text">
+          <h4>在纸上推演规则</h4>
+          <p>这几页写于 2026 年 3 月，测试了三个障碍物连成一线时会发生什么、出口出现在哪里，以及哪些格子能在坍塌后保留。</p>
+          <p>有两个想法成为最终规则：清除障碍物会打开出口；坍塌后会保留一小块安全区。在草图中，这块三乘三区域由雕像决定；在最终版里，由玩家自己选择。</p>
+          <p>其他笔记是尚待解决的问题，例如消除是否应该奖励额外步数，以及随机性该占多少。</p>
+        </div>
+      </div>
+      <div class="demo-row">
+        <img src="/media/lostinthesands/v2-demo-board.webp" width="800" height="740" loading="lazy" alt="原型 2.0：白色圆柱站在明亮的三乘三区域中，周围是黑色方块和褪色的格子，下方可以看到下一层">
+        <img src="/media/lostinthesands/v2-demo-tower-a.webp" width="500" height="1440" loading="lazy" alt="Unity 编辑器中叠放的十层原型，从一角观看">
+        <img src="/media/lostinthesands/v2-demo-tower-b.webp" width="500" height="1440" loading="lazy" alt="同样的十层，从正面观看">
+      </div>
+      <div class="text">
+        <h4>在新原型中测试</h4>
+        <p>每行每列能容纳的障碍物数量有限。超过上限就会碎裂，露出出口并返还能量。在雕像区域内移动不消耗能量，在区域外移动则会消耗。两张长图展示了 Unity 中完整的十层结构。</p>
+      </div>
+      <dl class="change-notes">
+        <div><dt>问题</dt><dd>各层大小不同，即使有下一层的镜头视图，也很难把两层对应起来。前几层还显得沉闷，因为消除行列要到很后面才有意义。</dd></div>
+        <div><dt>改动</dt><dd>障碍物有了等级，并且可以叠加。清除它们会打开一个通往下一层的随机入口，并留下奖励。玩家还可以放置雕像，阻止地面坍塌。</dd></div>
+        <div><dt>结果</dt><dd>我用新的能力和新的下行方式解决了这两个问题。“预览”显示下一层；当玩家无法补全一条线时，“创建出口”可以消耗能量打开一条出路。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="art">
+    <h2>美术与 UI</h2>
+    <div class="change">
+      <h3>角色</h3>
+      <p>玩家角色是一台小机器人，背着沉重的背包，双眼发光，身上有绿色的锈蚀斑块。块状的造型在较高的游戏镜头下依然清晰可辨，三段动画涵盖了它在网格上的行动。</p>
+      <figure>
+        <img src="/media/lostinthesands/art-robot.webp" width="2000" height="683" loading="lazy" alt="机器人模型的 T-Pose，分别为正面、侧面和背面">
+        <figcaption>机器人模型：正面、侧面和背面。</figcaption>
+      </figure>
+      <div class="cols cols-3">
+        <figure>
+          <video src="/media/lostinthesands/art-robot-idle.mp4" poster="/media/lostinthesands/art-robot-idle.webp" width="640" height="640" autoplay muted loop playsinline aria-label="机器人站着四处张望"></video>
+          <figcaption>待机</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-robot-walk.mp4" poster="/media/lostinthesands/art-robot-walk.webp" width="640" height="640" autoplay muted loop playsinline aria-label="机器人原地行走"></video>
+          <figcaption>行走</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-robot-push.mp4" poster="/media/lostinthesands/art-robot-push.webp" width="640" height="640" autoplay muted loop playsinline aria-label="机器人身体前倾，用双臂推"></video>
+          <figcaption>推动</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="change">
+      <h3>世界与沙尘特效</h3>
+      <p>遗迹使用一小套低多边形模型，共用沙土和陶土色系。能量水晶为亮蓝色，让奖励在棋盘上格外醒目。每个等级的风柱都有自己的造型。</p>
+      <div class="model-grid">
+        <figure>
+          <img src="/media/lostinthesands/art-pillar-1.webp" width="640" height="640" loading="lazy" alt="1 级风柱：低矮陶土底座中的细管">
+          <figcaption>风柱，等级 1</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-pillar-2.webp" width="640" height="640" loading="lazy" alt="2 级风柱：更高的陶土外壳中有更多管子，底部有岩石">
+          <figcaption>风柱，等级 2</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-pillar-3.webp" width="640" height="640" loading="lazy" alt="3 级风柱：完整的柱体，开口处露出管子">
+          <figcaption>风柱，等级 3</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-crystal.webp" width="640" height="640" loading="lazy" alt="一簇蓝色能量水晶">
+          <figcaption>能量水晶</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-tile.webp" width="640" height="640" loading="lazy" alt="带有低多边形岩石的方形沙地格">
+          <figcaption>沙地格</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-exit.webp" width="640" height="640" loading="lazy" alt="圆形石质出口平台">
+          <figcaption>出口</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-tower.webp" width="640" height="640" loading="lazy" alt="四面都有尖拱、屋顶带栏杆的陶土塔">
+          <figcaption>拱塔</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/art-colonnade.webp" width="640" height="640" loading="lazy" alt="一排残破的陶土柱">
+          <figcaption>残柱</figcaption>
+        </figure>
+      </div>
+      <div class="cols cols-2">
+        <figure>
+          <video src="/media/lostinthesands/art-sand-grains.mp4" poster="/media/lostinthesands/art-sand-grains.webp" width="800" height="600" autoplay muted loop playsinline aria-label="机器人等待时，细沙在残柱前落下"></video>
+          <figcaption>细沙不断沿着墙壁和柱子落下。</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-sand-clear.mp4" poster="/media/lostinthesands/art-sand-clear.webp" width="800" height="600" autoplay muted loop playsinline aria-label="两根风柱碎成碎片和火花，留下一颗蓝色水晶和一个出口"></video>
+          <figcaption>被消除的风柱迸裂成碎片和火花，留下水晶和出口。</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-sand-dust.mp4" poster="/media/lostinthesands/art-sand-dust.webp" width="800" height="600" autoplay muted loop playsinline aria-label="沙尘在坍塌的地面上飘过，环绕着仍然立着的格子"></video>
+          <figcaption>坍塌之后，沙尘飘过塌落的地面，发光的沙粒勾勒出保护区的轮廓。</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/art-sand-vortex.mp4" poster="/media/lostinthesands/art-sand-vortex.webp" width="800" height="600" autoplay muted loop playsinline aria-label="机器人踏上出口，漩涡打开，沙子充满画面，散去后机器人落在下一层"></video>
+          <figcaption>踏上出口会打开漩涡。沙子充满屏幕，散去时机器人落在下一层。</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="change">
+      <h3>UI</h3>
+      <p>界面由圆点、细线和六边形构成，这些简单的形状与低多边形世界相配。当前层数、剩余能量和坍塌前的剩余步数始终显示在屏幕上。</p>
+      <div class="ui-row">
+        <figure>
+          <img src="/media/lostinthesands/ui-hud.webp" width="1600" height="900" loading="lazy" alt="第 4 层的游戏画面：顶部是能量和步数，右上角是楼层地图，右下角是四个能力按钮">
+          <figcaption>第 4 层的游戏界面。</figcaption>
+        </figure>
+        <figure>
+          <video src="/media/lostinthesands/ui-map.mp4" poster="/media/lostinthesands/ui-map.webp" width="644" height="728" autoplay muted loop playsinline aria-label="楼层地图：六边形内叠放的小网格，第四个网格闪烁，并有箭头指向它"></video>
+          <figcaption>楼层地图。当前层会闪烁，并有箭头指示。</figcaption>
+        </figure>
+      </div>
+      <ul class="icon-row">
+        <li><span><img src="/media/lostinthesands/ui-icon-preview.webp" width="131" height="111" loading="lazy" alt=""></span>预览（Q）</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-collapse.webp" width="131" height="111" loading="lazy" alt=""></span>跳至坍塌（G）</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-exit.webp" width="131" height="111" loading="lazy" alt=""></span>创建出口（F）</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-restart.webp" width="131" height="111" loading="lazy" alt=""></span>重新开始（R）</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-energy.webp" width="24" height="41" loading="lazy" alt=""></span>能量</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-steps.webp" width="50" height="38" loading="lazy" alt=""></span>剩余步数</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-collect.webp" width="157" height="182" loading="lazy" alt=""></span>收集等级</li>
+        <li><span><img src="/media/lostinthesands/ui-icon-move.webp" width="157" height="182" loading="lazy" alt=""></span>移动等级</li>
+      </ul>
+      <div class="cols cols-2">
+        <figure>
+          <img src="/media/lostinthesands/ui-upgrade.webp" width="1600" height="900" loading="lazy" alt="升级界面并排显示两个选项：左侧为收集等级，右侧为移动等级">
+          <figcaption>升级界面。玩家选择提升收集等级或移动等级。</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/lostinthesands/ui-tutorial.webp" width="1600" height="900" loading="lazy" alt="教程页面，图解保护区、坍塌，以及“预览”和“跳至坍塌”按钮">
+          <figcaption>教程页面。图解说明了保护区以及坍塌的作用。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="reflection">
+    <h2>反思</h2>
+    <div class="cols cols-media reflection">
+      <figure>
+        <div class="photo-pair">
+          <img src="/media/lostinthesands/exhibition-1.webp" width="800" height="1200" loading="lazy" alt="展览上，一名戴耳机的玩家正在试玩游戏，从背后拍摄，上方是大幅 Lost in the Sands 横幅">
+          <img src="/media/lostinthesands/exhibition-2.webp" width="800" height="1200" loading="lazy" alt="另一名背着背包的玩家在同一张展台前试玩，从背后拍摄">
+        </div>
+        <figcaption>玩家在展览上试玩游戏。</figcaption>
+      </figure>
+      <div class="text">
+        <h3>我学到了什么</h3>
+        <p>创造一个新颖又好玩的机制很难。引导玩家从零开始学会它，本身就是一个设计问题，同样需要仔细思考。</p>
+        <h3>如果重来，我会怎么做</h3>
+        <p>我会重做教程。展览上的玩家觉得图文页面太抽象，新规则出现得也太快。我会让玩家在游玩中学习，先用几层熟悉一个机制，再加入下一个，并用一小段演示来说明坍塌。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="project-end"><a href="/zh/">← 全部项目</a><a href="/zh/theedgeofabyss/">The Edge of Abyss →</a></div>
+</div>
+</section></main>
+  <footer class="site-footer">©2026 Dingqian Zhang</footer>
+</body>
+</html>

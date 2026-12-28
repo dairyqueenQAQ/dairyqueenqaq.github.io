@@ -18,7 +18,7 @@
   }), { threshold: .35 });
   clips.forEach(clip => {
     clip.tabIndex = 0;
-    clip.title = 'Click to pause or play';
+    clip.title = document.documentElement.lang.startsWith('zh') ? '点击暂停或播放' : 'Click to pause or play';
     clip.addEventListener('click', () => { if (!clip.controls) toggle(clip); });
     clip.addEventListener('keydown', event => {
       if (clip.controls || (event.key !== 'Enter' && event.key !== ' ')) return;

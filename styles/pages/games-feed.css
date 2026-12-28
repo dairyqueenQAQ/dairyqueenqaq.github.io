@@ -35,6 +35,9 @@
 .fd-top-links { justify-self: end; display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
 .fd-top-links a { text-decoration: none; color: rgba(255,255,255,.72); }
 .fd-top-links a:hover { color: var(--ink); }
+.fd-top-links { align-items: center; }
+.fd-top-links .lang-switch { padding: .25em .9em; font-size: inherit; }
+.fd-top-links .lang-switch:hover, .fd-top-links .lang-switch:focus-visible { background: var(--ink); color: #111; }
 
 /* Content spans the window, with a gutter on each side. */
 .fd-main { min-width: 0; padding: 0 var(--gutter) 80px; }

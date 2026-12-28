@@ -142,3 +142,108 @@ main > .portfolio-section:first-of-type { padding-top: var(--header-height); }
 .page-home .sqs-block hr { background: #fff; opacity: 1; }
 
 .video-block iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* Desktop grid fixes for the pages exported from the old site: neighbouring blocks were placed on the
+   same grid rows, so text that wrapped ran into the next block. Each block now has rows of its own;
+   rows grow with their text. Kept here because the generator rewrites styles/pages/. */
+@media (min-width: 768px) {
+  .page-fox .fe-block-yui_3_17_2_1_1768110624033_64583 { grid-area: 12 / 2 / 14 / 7; }
+  html:lang(zh) .page-fox .fe-block-yui_3_17_2_1_1768110624033_65049 :is(h1, h2) { word-break: keep-all; }
+  .page-fox .fe-block-yui_3_17_2_1_1768110624033_63645 { grid-area: 8 / 2 / 9 / 8; }
+  .page-fox .fe-block-c17385ae7dd162b59049 { grid-area: 9 / 2 / 10 / 8; }
+  .page-fox .fe-block-yui_3_17_2_1_1768110624033_65513 { grid-area: 20 / 2 / 21 / 8; }
+  .page-fox .fe-block-yui_3_17_2_1_1768110624033_116065 { grid-area: 29 / 15 / 37 / 25; }
+  .page-bouncespace .fe-block-yui_3_17_2_1_1765009094126_13325 { grid-area: 12 / 2 / 14 / 7; }
+  .page-bouncespace .fe-block-8ce79597870d53ec41ed { grid-area: 18 / 2 / 19 / 9; }
+  .page-bouncespace .fe-block-yui_3_17_2_1_1765009094126_17199 { grid-area: 44 / 11 / 46 / 18; }
+  .page-bouncespace .fe-block-e211c66a469c1487aa0d { grid-area: 123 / 2 / 124 / 8; }
+  .page-bouncespace .fe-block-3bb7345fe16bbaf8a41c { grid-area: 116 / 14 / 118 / 18; }
+  .page-bouncespace .fe-block-b89556546cd48f3f840c { grid-area: 119 / 13 / 120 / 15; }
+  .page-bouncespace .fe-block-57a7009b35442e7265c5 { grid-area: 116 / 21 / 117 / 22; }
+  .page-bouncespace .fe-block-40d3ce3aebd4659b99fc { grid-area: 116 / 24 / 117 / 26; }
+  .page-bouncespace .fe-block-40d3ce3aebd4659b99fc p { width: min-content; margin-left: auto; word-break: keep-all; }
+  .page-bouncespace .fe-block-yui_3_17_2_1_1765100643852_17834 { grid-area: 156 / 2 / 161 / 14; }
+  /* These labels were indented past the pictures with spaces. */
+  .page-bouncespace :is(.fe-block-3bb7345fe16bbaf8a41c, .fe-block-b89556546cd48f3f840c, .fe-block-57a7009b35442e7265c5) p { white-space: pre-line !important; }
+  .page-bouncespace .fe-block-b89556546cd48f3f840c p { padding-right: 14px; text-align: center; }
+  .page-bouncespace .fe-block-yui_3_17_2_1_1765009094126_13325 h3 { font-size: calc(17px + .75 * var(--type-scale)); }
+  .page-chinesebaguavfx .fe-block-yui_3_17_2_1_1765627396854_9325 { grid-area: 275 / 2 / 286 / 26; }
+  .page-chinesebaguavfx .fe-block-yui_3_17_2_1_1765627396854_9836 { grid-area: 274 / 4 / 275 / 17; }
+  .page-chinesebaguavfx .fe-block-yui_3_17_2_1_1765627396854_7917 { grid-area: 261 / 2 / 271 / 26; }
+  .page-chinesebaguavfx .fe-block-yui_3_17_2_1_1765627396854_8857 { grid-area: 260 / 5 / 261 / 14; }
+  .page-chinesebaguavfx .fe-block-79f68ac5dcfdc7340494 { grid-area: 2 / 20 / 3 / 25; }
+  .page-chinesebaguavfx .fe-block-5a2bcb60f388e863ee29 { grid-area: 79 / 14 / 80 / 20; }
+  .page-chinesebaguavfx .fe-block-yui_3_17_2_1_1765616870450_52112 { grid-area: 79 / 2 / 80 / 8; }
+  .page-chinesebaguavfx .fe-block-yui_3_17_2_1_1765627396854_5055 { grid-area: 237 / 2 / 238 / 8; }
+  .page-chinesebaguavfx .fe-block-yui_3_17_2_1_1765627396854_8383 { grid-area: 259 / 5 / 260 / 14; }
+  .page-chinesebaguavfx .fe-block-e80785da280ae6943ddc { grid-area: 273 / 4 / 274 / 14; }
+  .page-tiletale .fe-block-yui_3_17_2_1_1763536236382_42112 { grid-area: 120 / 2 / 124 / 14; }
+  .page-tiletale .fe-block-bd8befd927034a92b12f { grid-area: 126 / 2 / 130 / 14; }
+  .page-tiletale .fe-block-yui_3_17_2_1_1763536236382_44648 { grid-area: 149 / 13 / 157 / 26; }
+  .page-theedgeofabyss .fe-block-8b5065204203d43f5609 { grid-area: 94 / 13 / 95 / 15; }
+  .page-theedgeofabyss .fe-block-e77237b8aafbc9b042b4 { grid-area: 16 / 2 / 19 / 10; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765338175442_3973 { grid-area: 237 / 2 / 238 / 8; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765175088580_2456 { grid-area: 3 / 7 / 17 / 26; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765175088580_3466 { grid-area: 9 / 2 / 11 / 7; }
+  .page-theedgeofabyss .fe-block-113a6fcc179c69eb62f4 { grid-area: 11 / 2 / 13 / 7; }
+  .page-theedgeofabyss .fe-block-73f65606bca6e24b7dff { grid-area: 13 / 2 / 15 / 7; }
+  .page-theedgeofabyss .fe-block-d5f501f902ea4f99c9e2 { grid-area: 62 / 17 / 66 / 26; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765261956642_4471 { grid-area: 72 / 2 / 78 / 14; }
+  .page-theedgeofabyss .fe-block-06db3acb931de0314939 { grid-area: 85 / 2 / 86 / 8; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765261956642_7099 { grid-area: 94 / 5 / 95 / 6; }
+  html:lang(en) .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765261956642_7099 p { margin-inline: -9px; text-align: center; }
+  .page-theedgeofabyss .fe-block-d060e45dc3cc128e4406 { grid-area: 92 / 15 / 98 / 18; }
+  .page-theedgeofabyss .fe-block-01f0fe9cd467b89f9d23 { grid-area: 98 / 8 / 104 / 11; }
+  .page-theedgeofabyss .fe-block-f89314add99ec8a194da { grid-area: 100 / 5 / 101 / 8; }
+  .page-theedgeofabyss .fe-block-4c400b5900ef53725ffd { grid-area: 101 / 6 / 102 / 7; }
+  .page-theedgeofabyss .fe-block-2b9f9f9b0a93cadcb715 { grid-area: 180 / 2 / 181 / 8; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765598644427_3575 { grid-area: 11 / 2 / 13 / 10; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765598644427_4567 { grid-area: 19 / 5 / 20 / 11; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765598644427_5963 { grid-area: 20 / 6 / 21 / 11; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765598644427_5499 { grid-area: 21 / 7 / 24 / 11; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765603915183_17672 { grid-area: 35 / 15 / 37 / 17; }
+  .page-theedgeofabyss .fe-block-fca9bd7a051e26b75247 { grid-area: 35 / 19 / 37 / 21; }
+  .page-theedgeofabyss .fe-block-57963cfd52270a7f9673 { grid-area: 35 / 23 / 37 / 25; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765603915183_3363 { grid-area: 47 / 14 / 48 / 26; }
+  .page-theedgeofabyss .fe-block-d69a365e6c98eefdfe70 { grid-area: 48 / 14 / 49 / 26; }
+  .page-theedgeofabyss .fe-block-5bc9e5abd419b9f38cc7 { grid-area: 49 / 14 / 50 / 26; }
+  .page-theedgeofabyss .fe-block-0fbee287d6adbd370bb0 { grid-area: 70 / 16 / 73 / 26; }
+  .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765261956642_7099 .sqs-html-content { overflow-wrap: normal; }
+  .page-theedgeofabyss .fe-block-f89314add99ec8a194da p { white-space: pre-line !important; }
+  .page-theedgeofabyss :is(.fe-block-yui_3_17_2_1_1765603915183_17672, .fe-block-fca9bd7a051e26b75247, .fe-block-57963cfd52270a7f9673) p { width: min-content; margin-left: auto; white-space: pre-line !important; word-break: keep-all; }
+  .page-trigramdeduction .fe-block-yui_3_17_2_1_1764941099005_97407 { grid-area: 66 / 2 / 67 / 12; }
+  .page-trigramdeduction .fe-block-ca58a4a4ae287adc7754 { grid-area: 69 / 2 / 70 / 12; }
+  .page-trigramdeduction .fe-block-3ff44e3e96c30efc6be8 { grid-area: 72 / 2 / 76 / 12; }
+  .page-trigramdeduction .fe-block-669021f7214fe1cc80cf { grid-area: 134 / 2 / 135 / 8; }
+  .page-trigramdeduction .fe-block-4e65e759fe3f9f598c69 { grid-area: 155 / 11 / 156 / 17; }
+  .page-trigramdeduction .fe-block-447d73177879b7c5fc0d { grid-area: 159 / 11 / 160 / 17; }
+  .page-trigramdeduction .fe-block-4ac8f6f1e75cc0f84ddd { grid-area: 164 / 11 / 165 / 17; }
+  .page-trigramdeduction .fe-block-105fad3bb5a6b555eda1 { grid-area: 167 / 11 / 168 / 17; }
+  .page-trigramdeduction .fe-block-2bd1f06f56b5a0efc59e { grid-area: 170 / 11 / 171 / 17; }
+}
+@media (min-width: 768px) and (max-width: 1399px) {
+  .page-bouncespace .fe-block-b89556546cd48f3f840c p, .page-theedgeofabyss .fe-block-yui_3_17_2_1_1765261956642_7099 p { font-size: calc(5px + .75vw); }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .page-bouncespace .fe-block-40d3ce3aebd4659b99fc p { font-size: 13px; }
+  html:lang(zh) .page-bouncespace .fe-block-40d3ce3aebd4659b99fc p { width: 2.2em; word-break: normal; }
+}
+
+/* Language switch, at the right end of the header on pages that have a Chinese version. */
+.lang-switch { position: relative; z-index: 102; flex: none; padding: .2em .8em; border: 1px solid currentColor; border-radius: 99px; font-size: calc(15px + .3 * var(--type-scale)); line-height: 1.4; text-decoration: none; white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
+.lang-switch:hover, .lang-switch:focus-visible { background: #111; color: #fafafa; }
+.site-header:has(.lang-switch) .site-title { margin-right: auto; }
+@media (max-width: 767px) {
+  .site-header:has(.lang-switch) { gap: 12px; }
+  .site-header:has(.lang-switch) .site-title { max-width: none; min-width: 0; font-size: clamp(16px, 4.8vw, 19px); }
+  .lang-switch { margin-top: 5px; padding: .2em .6em; font-size: 14px; }
+}
+
+/* Chinese pages (/zh/): Raleway for Latin letters and digits, the system's Chinese font for the rest.
+   Quotation marks come from the Chinese font too, so they are full width. */
+@font-face { font-family: "Chinese quotes"; src: local("PingFang SC"), local("PingFangSC-Regular"), local("Microsoft YaHei"), local("Noto Sans CJK SC"), local("Noto Sans SC"); unicode-range: U+2018-2019, U+201C-201D; }
+html:lang(zh) { font-family: "Chinese quotes", Raleway, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; font-variant-numeric: lining-nums; }
+html:lang(zh) :is(h1, h2, h3, h4, .site-title, .desktop-nav a, .sqs-html-content) { letter-spacing: 0; }
+html:lang(zh) .site-title { word-break: keep-all; }
+html:lang(zh) .project { line-height: 1.75; }
+html:lang(zh) :is(blockquote, cite, em) { font-style: normal; }

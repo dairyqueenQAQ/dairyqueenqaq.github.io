@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bee My Flower：一款关于蜜蜂与花朵的 2v2 桌游，由 DingQian Zhang 和团队制作。">
+  <title>Bee My Flower — DingQian Zhang</title>
+  <link rel="alternate" hreflang="en" href="https://dingqianzhang.com/beemyflower/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dingqianzhang.com/zh/beemyflower/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css?v=20261227b">
+  <link rel="stylesheet" href="/styles/project.css">
+  <link rel="stylesheet" href="/styles/pages/beemyflower.css?v=20261227">
+  <script src="/scripts/site.js?v=20261227" defer></script>
+</head>
+<body class="page-beemyflower">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="site-title" href="/zh/">DingQian Zhang — 游戏设计作品集</a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="/zh/aboutme/">关于我</a></nav>
+    <a class="lang-switch" href="/beemyflower/" hreflang="en" lang="en">English</a>
+    <button class="menu-toggle" type="button" aria-label="打开菜单" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="移动端导航" hidden><a href="/zh/aboutme/">关于我</a></nav>
+  </header>
+
+  <main id="main" class="project bee-project">
+    <div class="project-open">
+      <p class="project-kicker">桌游</p>
+      <h1>Bee My Flower</h1>
+      <p class="project-pitch">一场 2v2 的归巢竞赛：一名队友驾驭蜜蜂，另一名队友种出它回家路上需要的花。</p>
+      <div class="project-actions">
+        <a href="/media/beemyflower/rulebook.pdf">规则书 PDF（英文）</a>
+        <a href="#how-to-play">玩法说明</a>
+      </div>
+      <dl class="project-facts">
+        <div><dt>人数</dt><dd>2 - 4 人（4 人最佳）</dd></div>
+        <div><dt>时长</dt><dd>20 - 30 分钟</dd></div>
+        <div><dt>软件</dt><dd>Photoshop / Blender<br>Procreate / Figma</dd></div>
+        <div><dt>职责（4 人团队）</dt><dd>主美 &amp; 设计师</dd></div>
+        <div><dt>时间</dt><dd>2026.9 - 2026.10</dd></div>
+      </dl>
+      <figure>
+        <img src="/media/beemyflower/hero.webp" width="1920" height="1080" loading="eager" decoding="async" alt="桌上的游戏成品：画着花朵和蜜蜂的盒子、规则书、摆着花朵板块和两只蜜蜂的绿色六边形棋盘，以及一篮花粉标记">
+      </figure>
+    </div>
+
+    <section id="overview">
+      <h2>概览</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>我的工作</h3>
+          <ul>
+            <li>美术方向：确定游戏的整体美术风格。</li>
+            <li>棋盘：绘制棋盘美术，并手工制作实体棋盘。</li>
+            <li>蜜蜂：制作 3D 模型，两只蜜蜂棋子都由它打印而成。</li>
+            <li>设计：在第一次头脑风暴中提出以“互利共生”作为最初的主题，之后参与把游戏确定为队伍对抗、队内合作的形式。</li>
+          </ul>
+          <p>团队：Noah Z（制作人）、Lucian（主设计师）、Steven（也就是我，主美）和 Erika（可用性 / QA 负责人）。</p>
+        </div>
+        <div class="text">
+          <h3>简介</h3>
+          <p>每队有一名蜜蜂玩家和一名花朵玩家。蜜蜂掷骰子，在开放的花朵之间飞行。落在一朵花上时，必须先把花粉交给这朵花的主人，才能采集自己的花粉，哪怕花的主人是对手。</p>
+          <p>花朵玩家用这些花粉种花，再通过开花或闭合，为自己的蜜蜂开路，或者挡住对方的蜜蜂。最先带着至少 10 个花粉回到蜂巢的蜜蜂获胜。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="components">
+      <h2>游戏配件</h2>
+      <p>规则书里的配件插图，与实物成品放在一起对照。</p>
+      <div class="parts">
+        <figure class="part part-single">
+          <div class="part-art">
+            <img class="drawn" src="/media/beemyflower/comp-board-drawn.webp" width="700" height="771" loading="lazy" decoding="async" alt="棋盘美术：绿色六边形环绕蜂巢，每格标有花粉费用">
+          </div>
+          <figcaption><b>六边形棋盘</b><span>1 块</span></figcaption>
+        </figure>
+        <figure class="part part-beedie">
+          <div class="part-art">
+            <img class="drawn bees-drawn" src="/media/beemyflower/comp-bees-drawn.webp" width="294" height="123" loading="lazy" decoding="async" alt="规则书中白蜜蜂和黄蜜蜂的插图">
+            <img class="drawn die-drawn" src="/media/beemyflower/comp-die-drawn.webp" width="76" height="80" loading="lazy" decoding="async" alt="规则书中四面骰的插图">
+          </div>
+          <figcaption><b>蜜蜂与骰子</b><span>2 只蜜蜂，1 个 D4</span></figcaption>
+        </figure>
+        <figure class="part">
+          <div class="part-art">
+            <img class="drawn" src="/media/beemyflower/comp-tiles-drawn.webp" width="345" height="394" loading="lazy" decoding="async" alt="规则书中花朵板块的插图：黄花闭合成橙色花苞，白花闭合成紫色花苞">
+            <div class="real pair">
+              <img class="" src="/media/beemyflower/comp-tile-open.webp" width="500" height="419" loading="lazy" decoding="async" alt="开放状态的花朵板块">
+              <img class="" src="/media/beemyflower/comp-tile-closed.webp" width="500" height="448" loading="lazy" decoding="async" alt="闭合状态的花苞板块">
+            </div>
+          </div>
+          <figcaption><b>花朵板块</b><span>40 块：黄 20，白 20</span></figcaption>
+        </figure>
+        <figure class="part part-pollen">
+          <div class="part-art">
+            <img class="drawn" src="/media/beemyflower/comp-pollen-bag-drawn.webp" width="500" height="463" loading="lazy" decoding="async" alt="规则书中装满花粉的布袋插图">
+            <img class="real" src="/media/beemyflower/comp-pollen-bag.webp" width="700" height="400" loading="lazy" decoding="async" alt="装满钩织花粉的布袋">
+          </div>
+          <div class="part-art">
+            <img class="drawn token-drawn" src="/media/beemyflower/comp-pollen-token-drawn.webp" width="166" height="153" loading="lazy" decoding="async" alt="规则书中黄花形状的花粉标记插图">
+            <img class="real token" src="/media/beemyflower/comp-pollen-token.webp" width="600" height="484" loading="lazy" decoding="async" alt="钩织的黄色花粉标记">
+          </div>
+          <figcaption><b>花粉</b><span>1 个布袋，30 个标记</span></figcaption>
+        </figure>
+        <figure class="part part-photo">
+          <img src="/media/beemyflower/box-contents.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="打开的盒子：花粉袋、贴有标签的黄花和白花板块袋、蜜蜂棋子，以及折好的规则书">
+          <figcaption><b>盒内一览</b><span>分装在贴好标签的袋子里</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>核心体验</h2>
+      <p>我们最核心的体验目标是<strong>互利共生</strong>：两队相互竞争，但任何一只蜜蜂或一朵花都没法单靠自己走远。规则围绕三个辅助目标展开。</p>
+      <div class="cols cols-3 goals">
+        <div class="change goal">
+          <img src="/media/beemyflower/goal-garden.webp" width="800" height="800" loading="lazy" decoding="async" alt="完成的花园：棋盘上铺满盛开的粉色、黄色花朵和闭合的花苞">
+          <h3>共同创造美好</h3>
+          <p>看着零散的田野渐渐长成一座美丽繁茂的花园，从中获得满足感。</p>
+          <blockquote>“我真的就是一朵花！”<cite>试玩玩家</cite></blockquote>
+        </div>
+        <div class="change goal">
+          <img src="/media/beemyflower/goal-sabotage.webp" width="800" height="800" loading="lazy" decoding="async" alt="一根手指指着红框标出的一排花朵板块，它们把一只蜜蜂围在里面">
+          <h3>俏皮的使坏</h3>
+          <p>享受给对手捣乱的乐趣：堵住去路、抢走机会，制造好笑的“中招了吧！”时刻。</p>
+        </div>
+        <div class="change goal">
+          <img src="/media/beemyflower/goal-planning.webp" width="800" height="800" loading="lazy" decoding="async" alt="两只手举着蓝色四面骰，背景是漫画风格的爆炸图案">
+          <h3>巧妙的规划与取舍</h3>
+          <p>在路线、花粉、种植、时机和合作上做出简单但有意义的选择，并在计划成功时觉得自己很聪明。</p>
+          <blockquote>“兄弟，千万别掷出 1 啊！”<cite>试玩玩家</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="core-loop">
+      <h2>核心游戏循环</h2>
+      <div class="cols cols-2 loop">
+        <figure>
+          <img src="/media/beemyflower/core-game-loop.webp" width="1201" height="1439" loading="lazy" decoding="async" alt="规则书中的核心游戏循环图：蜜蜂玩家落在花上，把花粉交给花的主人，再获得新的花粉；花朵玩家用花粉放置花朵，并通过翻面让花开放或闭合，然后又回到蜜蜂玩家">
+          <figcaption>核心游戏循环，取自印刷版规则书（英文）。</figcaption>
+        </figure>
+        <div class="text">
+          <h3>蜜蜂玩家</h3>
+          <ol>
+            <li>落在一朵花上。</li>
+            <li>把花粉交给花的主人。</li>
+            <li>获得新的花粉。</li>
+          </ol>
+          <h3>花朵玩家</h3>
+          <ol>
+            <li>用花粉放置花朵。</li>
+            <li>翻转自己的花朵，让它开放或闭合。</li>
+          </ol>
+          <p>蜜蜂必须先付出才能采集，它交出的花粉就成了花朵玩家的预算。落在对手开放的花上会帮到对方，所以每一次降落都是一个选择。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-play">
+      <h2>玩法说明</h2>
+      <div class="cols cols-3">
+        <div class="text">
+          <figure>
+            <img src="/media/beemyflower/board-in-play.webp" width="1200" height="900" loading="lazy" decoding="async" alt="游戏进行中的棋盘，花朵板块摆在标有数字的格子上，两只蜜蜂在蜂巢附近">
+          </figure>
+          <h3>游戏准备</h3>
+          <p>玩家分为黄队和白队。两只蜜蜂都从中央的蜂巢出发，每名花朵玩家拿 3 个花粉，然后放置自己的第一批花朵。每个格子上都标有在此种花所需的花粉数。</p>
+        </div>
+        <div class="text">
+          <figure>
+            <img src="/media/beemyflower/bee-on-flower.webp" width="1200" height="900" loading="lazy" decoding="async" alt="一只蜜蜂站在开放的粉色花朵板块上">
+          </figure>
+          <h3>蜜蜂玩家</h3>
+          <ol>
+            <li>掷 D4，并移动恰好相同的格数，只能经过空格和开放的花朵。</li>
+            <li>落在开放的花朵上时，给花的主人至少 1 个花粉。</li>
+            <li>然后采集 3 个花粉。</li>
+          </ol>
+        </div>
+        <div class="text">
+          <figure>
+            <img class="flower-states" src="/media/beemyflower/flower-states.webp" width="1109" height="1198" loading="lazy" decoding="async" alt="花朵板块美术：开放的白花和它闭合的花苞，开放的黄花和它闭合的花苞">
+          </figure>
+          <h3>花朵玩家</h3>
+          <ol>
+            <li>花费花粉在空格上种花，也可以把花粉存起来。</li>
+            <li>免费翻转自己的任意花朵，让它们开放或闭合。</li>
+          </ol>
+          <p>开放的花朵欢迎蜜蜂，闭合的花朵阻挡蜜蜂。</p>
+        </div>
+      </div>
+      <div class="cols cols-media">
+        <figure>
+          <img src="/media/beemyflower/blocked-bee.webp" width="1200" height="900" loading="lazy" decoding="async" alt="花朵板块上的一只蜜蜂被六个闭合的花苞包围">
+          <figcaption>这只蜜蜂被闭合的花朵团团围住，没有合法路线，只能留在原地。</figcaption>
+        </figure>
+        <div class="text">
+          <h3>结束与胜利条件</h3>
+          <p>回合顺序为蜜蜂 1、蜜蜂 2、花朵 1、花朵 2。最先带着至少 10 个花粉回到蜂巢的蜜蜂，为自己的队伍赢得胜利。它必须用掷出的点数恰好落在蜂巢上。</p>
+          <p>没有合法路线的蜜蜂会被困住，该回合留在原地。</p>
+        </div>
+      </div>
+      <h3>回合示例</h3>
+      <figure>
+        <img src="/media/beemyflower/example-round.webp" width="1280" height="800" loading="lazy" decoding="async" alt="棋盘上的回合示例动画。黄蜜蜂掷出 2，可以到达一朵白花或一朵黄花；它落在己方的黄花上，给队友 1 个花粉并采集 3 个。白蜜蜂掷出 3，能到达的开放花朵只有黄花，于是付给黄队 1 个花粉，采集 3 个。黄队花朵玩家花 2 个花粉在己方蜜蜂旁边种花，并闭合白蜜蜂旁边的花。白队花朵玩家在费用为 1 的格子上种花，并为己方蜜蜂打开一朵花。">
+        <figcaption>游戏中期的一个示例回合，用游戏自己的美术素材制作成动画。每位玩家行动后，右侧的花粉总数会随之更新。</figcaption>
+      </figure>
+    </section>
+
+    <section id="theme">
+      <h2>从主题到机制</h2>
+      <div class="cols theme-intro">
+        <p>蜜蜂和花朵是真实存在的互利共生关系：花喂养蜜蜂，蜜蜂帮助花传播。这正好契合我们的命题：做一款 2v2 游戏，其中一名玩家要通过另一名玩家来行动。于是每支队伍都由一只蜜蜂和一朵花组成。</p>
+        <figure>
+          <img src="/media/beemyflower/mutualism-sketch.webp" width="380" height="468" loading="lazy" decoding="async" alt="铅笔风格的画：一只蜜蜂落在带叶子的盛开牡丹上">
+          <figcaption>参考图来自 Pinterest。</figcaption>
+        </figure>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <tr><th>主题中</th><th>游戏中</th><th>带来的选择</th></tr>
+          <tr><td>蜜蜂和花朵彼此需要</td><td>每队由一名蜜蜂玩家和一名花朵玩家组成</td><td>队友一起规划：花朵决定蜜蜂能去哪里</td></tr>
+          <tr><td>授粉：蜜蜂先给予，再索取</td><td>蜜蜂必须先给花的主人至少 1 个花粉，才能采集 3 个</td><td>落在哪朵花上，同时清楚落在对手的花上会养肥对方</td></tr>
+          <tr><td>花会开放，也会闭合</td><td>花朵玩家可以免费让自己的花开放或闭合</td><td>为自己的蜜蜂开路，或闭合花朵挡住对方的蜜蜂</td></tr>
+          <tr><td>蜜蜂把花粉带回家</td><td>带着 10 个或更多花粉回到蜂巢即可获胜</td><td>继续采集，还是抢在对方蜜蜂之前回家</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="iteration">
+      <h2>迭代过程</h2>
+      <p>每次试玩后，所有玩家都会填写问卷：对玩法、规则、决策与节奏、团队合作、视觉和策略按 1 到 5 打分，并写下文字评论。主持人也会记录每个问题的根本原因、1 到 5 的严重程度和修改建议。我们把玩家最常提到的问题排序，找出根本原因，再选择帮助最大的改法。</p>
+      <div class="change">
+        <h3>头脑风暴：从命题到蜜蜂与花朵</h3>
+        <div class="cols brainstorm-pair">
+          <figure>
+            <img src="/media/beemyflower/brainstorm-whiteboard.webp" width="1148" height="859" loading="lazy" decoding="async" alt="第一次讨论时的教室白板：写着命题关键词（团队竞争、交易、探索、自我反思、2v2、道德抉择），还画着骑马的人、动物和火柴人">
+            <figcaption>一切的起点：我们的白板，上面是命题关键词和最初的草图。</figcaption>
+          </figure>
+          <figure>
+            <a href="/media/beemyflower/brainstorm-board.webp"><img src="/media/beemyflower/brainstorm-board.webp" width="2200" height="1241" loading="lazy" decoding="async" alt="团队的 FigJam 头脑风暴板：Lucian、Steven、Erika 和 Noah Z 各占一列，各行分别是团队竞争、交易、探索、道德抉择、体验目标、玩家行动和故事前提。Steven 那一列有一张互利共生（Mutualism）卡片，配有蜜蜂和花的草图。"></a>
+            <figcaption>我们在 FigJam 上的第一块头脑风暴板，每位组员一列。粉色那列是我的，上面有互利共生（Mutualism）卡片。</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>命题</dt><dd>一款有意义的 2v2 游戏：一名玩家通过另一名玩家来行动，就像骑手和马；同时包含探索、队伍间的交易，以及队内的不同角色。</dd></div>
+          <div><dt>我的想法</dt><dd>互利共生。每队是一只蜜蜂和一朵花：花喂养蜜蜂，蜜蜂帮助花传播。这个主题一次涵盖了交易、团队竞争和探索。</dd></div>
+          <div><dt>后续变化</dt><dd>团队采用了蜜蜂与花朵的主题。最初的目标是种出最多的花，后来变成了把花粉带回家的竞赛：第 2 轮需要 6 个花粉，最终规则书里是 10 个。</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>第 1 周试玩（10 月 14–17 日）：蜜蜂想去哪就去哪</h3>
+        <figure>
+          <a href="/media/beemyflower/playtest-week1-survey.webp"><img src="/media/beemyflower/playtest-week1-survey.webp" width="2048" height="733" loading="lazy" decoding="async" alt="第 1 周问卷表格：十名玩家的 1 到 5 分评分，按整体玩法、规则与操作、决策与节奏、团队合作分组，底部是各组平均分，偏低的用红色标出"></a>
+          <figcaption>第 1 周问卷，每行是一名玩家。团队用红色标出了偏低的平均分。点击查看大图。</figcaption>
+        </figure>
+        <div class="text feedback">
+          <h4>我们的发现</h4>
+          <ul>
+            <li>太简单：“我觉得玩法有挑战性”这一项，10 名玩家的平均分只有 2.5（满分 5 分）。</li>
+            <li>花朵玩家的回合很单薄。“其他玩家的行动会影响我的决策”平均 3.2 分，一名玩家写道：“放花好像不太重要，只有移动蜜蜂才让人觉得重要。”</li>
+            <li>只有一种稳妥策略：“大多数时候，待在蜂巢附近似乎就是最佳策略。”</li>
+            <li>来自现场记录：蜜蜂几乎每回合都能落在花上，所以只去自己队的花，花朵玩家也没有理由多种花。花朵都挤在蜂巢周围，6 个花粉的竞赛早早就分出了胜负。</li>
+          </ul>
+        </div>
+        <dl class="change-notes">
+          <div><dt>问题</dt><dd>移动太自由。用六面骰又几乎没有限制，蜜蜂每回合都能到达花朵，游戏因此过于简单，花朵玩家也没什么可决定的。</dd></div>
+          <div><dt>改动</dt><dd>我们把六面骰换成四面骰，蜜蜂每回合能到达的格子大大减少。</dd></div>
+          <div><dt>结果</dt><dd>在 10 月 19 日的下一次测试中，四面骰达到了预期效果：机动性降低后，站位变得重要，有一只蜜蜂甚至靠堵住对方赢得了比赛。我们保留了这个改动。</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>第 2 周试玩（10 月 19–22 日）：规则成了绊脚石</h3>
+        <figure>
+          <a href="/media/beemyflower/playtest-week2-survey.webp"><img src="/media/beemyflower/playtest-week2-survey.webp" width="2048" height="668" loading="lazy" decoding="async" alt="第 2 周问卷表格，包含玩家评分和评论、小组平均分和中位数，以及与上一次测试对比的几行"></a>
+          <figcaption>第 2 周问卷，其中几行将平均分与上一次测试作了对比。点击查看大图。</figcaption>
+        </figure>
+        <div class="text feedback">
+          <h4>我们的发现</h4>
+          <ul>
+            <li>规则更难懂了：“我觉得规则容易理解”得分 3.75（满分 5 分），被标为需要关注。一名玩家起初觉得规则书的顺序让人困惑。</li>
+            <li>阻挡和高点数都很强：“阻挡感觉相当厉害”，“掷出高点数超级占便宜”。</li>
+            <li>有些蜜蜂会囤积花粉：“我想尽快收集花粉，而不是把花粉给花朵玩家。”</li>
+            <li>来自现场记录：花朵玩家经常花粉不够，只能跳过回合，或者只堵蜂巢附近的格子。蜜蜂玩家总是记混该先给花粉还是先采集。</li>
+          </ul>
+        </div>
+        <dl class="change-notes">
+          <div><dt>问题</dt><dd>花朵玩家缺少花粉，也没有理由向外扩张；蜜蜂回合的步骤顺序又很难记住。</dd></div>
+          <div><dt>改动</dt><dd>我们把固定为 1 的种花费用改成按环递增（外圈 1、中圈 2、紧邻蜂巢 3），并取消了每次交换最多 2 个花粉的上限。我们测试了两种回合顺序，先采集再移动感觉不对，所以保留了“移动、给予、再采集”。规则书改为开头就写明胜利条件，并加入核心游戏循环流程图、花粉供应示意图和更清晰的准备步骤。</dd></div>
+          <div><dt>结果</dt><dd>在印刷版的试玩中，玩家称赞了规则书，但仍有一些人对游戏准备和从哪里拿花粉感到困惑。</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>试玩玩家对印刷版的评价</h3>
+        <div class="cols cols-media">
+          <div class="printed-left">
+            <figure>
+              <img src="/media/beemyflower/playtest-board.webp" width="1400" height="788" loading="lazy" decoding="async" alt="试玩时桌上的印刷版棋盘，摆着花朵板块、蜜蜂和花粉标记">
+              <figcaption>印刷版的一次试玩。</figcaption>
+            </figure>
+            <dl class="change-notes">
+              <div><dt>问题</dt><dd>玩家不确定如何准备游戏、花粉从哪里来，部分规则也不够清楚。</dd></div>
+              <div><dt>改动</dt><dd>我们明确了规则细节，在规则书中加入图解，并把关键规则的提示印在棋盘上。</dd></div>
+            </dl>
+          </div>
+          <div class="text feedback">
+            <h4>效果好的地方</h4>
+            <ul>
+              <li>盒子、美术和规则书都很受欢迎，有人说规则书像一套园艺工具包。</li>
+              <li>游戏有策略深度，也有团队合作和戏剧性时刻的空间。</li>
+            </ul>
+            <h4>令人困惑的地方</h4>
+            <ul>
+              <li>游戏准备，以及从哪里拿花粉。</li>
+              <li>规则分散，有些措辞不清楚。</li>
+              <li>花朵玩家在开局时没什么事可做。</li>
+              <li>没有讲清楚蜜蜂可能被完全堵住，也没有应对僵局的规则。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visual">
+      <h2>视觉与配件设计</h2>
+      <h3>棋盘</h3>
+      <p>我们希望玩家一眼就能看出在每个格子种花要花多少花粉，不用背费用，也不用数圈数，这样注意力就能留在游戏本身。</p>
+      <div class="cols cols-3">
+        <figure>
+          <img src="/media/beemyflower/board-v1.webp" width="900" height="900" loading="lazy" decoding="async" alt="在牛皮纸上手绘六边形网格">
+          <figcaption>手绘网格</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/board-v2.webp" width="900" height="900" loading="lazy" decoding="async" alt="在平板上重绘六边形棋盘，下方是打印的测试网格">
+          <figcaption>在平板上重绘</figcaption>
+        </figure>
+        <figure>
+          <img class="board-art" src="/media/beemyflower/board-final.webp" width="823" height="900" loading="lazy" decoding="async" alt="最终棋盘美术：绿色六边形环绕蜂巢，每格标有 1、2 或 3 的花粉费用">
+          <figcaption>最终美术：越靠近蜂巢，费用越高</figcaption>
+        </figure>
+      </div>
+      <h3>花朵板块</h3>
+      <div class="cols cols-3">
+        <figure>
+          <img src="/media/beemyflower/flower-v1.webp" width="900" height="900" loading="lazy" decoding="async" alt="早期的纸板板块，用笔画着花和蜜蜂">
+          <figcaption>纸板手绘</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/flower-v2.webp" width="900" height="900" loading="lazy" decoding="async" alt="纸质原型上的毛线钩织花朵">
+          <figcaption>钩织花朵</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/flower-final.webp" width="900" height="900" loading="lazy" decoding="async" alt="最终花朵板块：绿色六边形上开放的白花和闭合的花苞">
+          <figcaption>最终板块：盛开的花或闭合的花苞</figcaption>
+        </figure>
+      </div>
+      <h3>蜜蜂</h3>
+      <div class="cols bee-pair">
+        <figure>
+          <img src="/media/beemyflower/bee-printed.webp" width="1200" height="900" loading="lazy" decoding="async" alt="黄蜜蜂和白蜜蜂，旁边是蓝色四面骰">
+          <figcaption>两只蜜蜂，由我的模型打印而成，Lucian 上色。</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/bee-on-crochet.webp" width="900" height="1200" loading="lazy" decoding="async" alt="白蜜蜂和黄蜜蜂各停在一朵粉色钩织花上">
+          <figcaption>停在钩织花朵上。</figcaption>
+        </figure>
+      </div>
+      <h3>盒子美术</h3>
+      <figure>
+        <img src="/media/beemyflower/cover.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="盒子封面：Bee My Flower 标题被黄色、白色和粉色的花朵环绕，还有两只卡通蜜蜂">
+        <figcaption>盒子封面，由 Noah Z 制作。</figcaption>
+      </figure>
+    </section>
+
+    <section id="final">
+      <h2>最终成品</h2>
+      <div class="cols final-top">
+        <figure>
+          <img src="/media/beemyflower/final-box.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="立在桌上的盒子成品">
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/final-table.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="摆开的游戏：盒子、棋盘、花朵板块和花粉篮">
+        </figure>
+      </div>
+      <figure>
+        <div class="cols final-play">
+          <img src="/media/beemyflower/final-rulebook.webp" width="1200" height="1406" loading="lazy" decoding="async" alt="展开的三折规则书，印有准备步骤和核心游戏循环">
+          <img src="/media/beemyflower/final-play-group.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="试玩时六个人围坐在桌边，桌上摆着棋盘、规则书和花粉标记">
+          <img src="/media/beemyflower/final-play-table.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="玩家们把手伸向桌面，其中一人拿着翻到准备图解的规则书">
+        </div>
+        <figcaption>试玩印刷版。人脸用游戏里的白花和黄花遮住了。</figcaption>
+      </figure>
+      <div class="cols final-details">
+        <figure>
+          <img src="/media/beemyflower/final-handmade.webp" width="900" height="1200" loading="lazy" decoding="async" alt="纸盒背面的手写字：Bee My Flower，NoHuman，用爱手工制作，2026 原型版">
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/final-tile-in-hand.webp" width="900" height="1200" loading="lazy" decoding="async" alt="一只手在棋盘上方拿着开放的黄花板块">
+        </figure>
+        <figure>
+          <img src="/media/beemyflower/final-pollen-bag.webp" width="900" height="1200" loading="lazy" decoding="async" alt="盒子前摊开的花粉袋、花朵板块和钩织花朵">
+        </figure>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <h2>反思</h2>
+      <div class="text">
+        <h3>如果重来，我会怎么做</h3>
+        <p>调整回合顺序。试玩玩家觉得先手队伍有优势，因为在“1 队、2 队、1 队、2 队”的顺序里，总是 1 队先行动。我会改成蛇形顺序“1 队、2 队、2 队、1 队”：蜜蜂 1、蜜蜂 2，然后花朵 2 先于花朵 1，让 2 队连续行动两次来平衡。</p>
+      </div>
+    </section>
+
+    <div class="project-end"><a href="/zh/">← 全部项目</a><a href="/zh/lostinthesands/">Lost in the Sands →</a></div>
+  </main>
+  <footer class="site-footer">©2026 Dingqian Zhang</footer>
+</body>
+</html>

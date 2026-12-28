@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DingQian Zhang 玩过的游戏。">
+  <title>游戏经历 · DingQian Zhang</title>
+  <link rel="alternate" hreflang="en" href="https://dingqianzhang.com/games/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dingqianzhang.com/zh/games/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css?v=20261227b">
+  <link rel="stylesheet" href="/styles/pages/games-feed.css?v=20261227">
+  <script src="/games/data.js" defer></script>
+  <script src="/games/boardgames.js" defer></script>
+  <script src="/scripts/games-feed.js?v=20261227" defer></script>
+</head>
+<body class="page-feed">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="fd-top">
+    <a class="fd-brand" href="/zh/">DingQian Zhang<span>游戏设计作品集</span></a>
+    <label class="fd-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span class="visually-hidden">搜索游戏</span>
+      <input id="fd-q" type="search" placeholder="搜索游戏、类型、标签" autocomplete="off">
+    </label>
+    <nav class="fd-top-links" aria-label="主导航"><a href="/zh/">项目</a><a href="/zh/aboutme/">关于我</a><a class="lang-switch" href="/games/" hreflang="en" lang="en">English</a></nav>
+  </header>
+
+  <main id="main" class="fd-main">
+    <h1 class="visually-hidden">我玩过的游戏</h1>
+    <div class="fd-bar">
+      <div class="fd-switch" role="group" aria-label="游戏类别">
+        <button type="button" data-mode="video" aria-pressed="true">电子游戏</button>
+        <button type="button" data-mode="board" aria-pressed="false">桌游</button>
+      </div>
+      <div class="fd-chips" id="fd-chips" role="toolbar" aria-label="筛选游戏"></div>
+    </div>
+    <p class="fd-empty" id="fd-empty" hidden>没有符合条件的游戏。<button type="button" data-reset>显示全部</button></p>
+    <div class="fd-grid" id="fd-grid" aria-live="polite"></div>
+    <div class="bw" id="bw" hidden><div class="bw-wall" id="bw-wall" aria-live="polite"></div></div>
+  </main>
+</body>
+</html>

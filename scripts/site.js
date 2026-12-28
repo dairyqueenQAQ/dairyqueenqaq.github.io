@@ -3,9 +3,12 @@
   const menu = document.querySelector('.mobile-nav');
   if (!button || !menu) return;
 
+  const zh = document.documentElement.lang.startsWith('zh');
+  const labels = zh ? { open: '打开菜单', close: '关闭菜单' } : { open: 'Open Menu', close: 'Close Menu' };
+
   function setOpen(open) {
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Close Menu' : 'Open Menu');
+    button.setAttribute('aria-label', open ? labels.close : labels.open);
     menu.hidden = !open;
     document.body.classList.toggle('menu-open', open);
     if (open) menu.querySelector('a')?.focus();

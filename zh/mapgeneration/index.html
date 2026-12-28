@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="程序化地形生成：一个按区域散布岩石、生成可攀爬地图的 Unity 工具，由 DingQian Zhang 制作。">
+  <title>程序化地形生成 — DingQian Zhang</title>
+  <link rel="alternate" hreflang="en" href="https://dingqianzhang.com/mapgeneration/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dingqianzhang.com/zh/mapgeneration/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css?v=20261227b">
+  <link rel="stylesheet" href="/styles/project.css">
+  <link rel="stylesheet" href="/styles/pages/mapgeneration.css?v=3">
+  <script src="/scripts/site.js?v=20261227" defer></script>
+  <script src="/scripts/clips.js?v=20261227" defer></script>
+</head>
+<body class="page-mapgeneration">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="site-title" href="/zh/">DingQian Zhang — 游戏设计作品集</a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="/zh/aboutme/">关于我</a></nav>
+    <a class="lang-switch" href="/mapgeneration/" hreflang="en" lang="en">English</a>
+    <button class="menu-toggle" type="button" aria-label="打开菜单" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="移动端导航" hidden><a href="/zh/aboutme/">关于我</a></nav>
+  </header>
+
+  <main id="main" class="project map-project">
+    <div class="project-open">
+      <p class="project-kicker">技术项目</p>
+      <h1>程序化地形生成</h1>
+      <p class="map-subtitle">复刻 PEAK 的地形生成</p>
+      <p class="project-pitch">一个 Unity 工具：在简单的白模上铺设数千块岩石，地图的不同部分遵循不同规则，让生成的地形可以探索、可以攀爬。这是对游戏 PEAK 如何构建山体的一次研究。</p>
+      <div class="project-actions">
+        <a href="#breakdown">技术拆解</a>
+        <a href="#weekly">每周视频</a>
+      </div>
+      <dl class="project-facts">
+        <div><dt>职责</dt><dd>个人作品</dd></div>
+        <div><dt>时间</dt><dd>2026.10 - 2026.11</dd></div>
+        <div><dt>类型</dt><dd>程序化生成 / 工具</dd></div>
+        <div><dt>引擎</dt><dd>Unity 6（URP）</dd></div>
+        <div><dt>软件</dt><dd>Blender</dd></div>
+      </dl>
+      <figure>
+        <img src="/media/mapgeneration/overview.webp" width="1920" height="1080" loading="eager" decoding="async" alt="机器人站在高草中望向完成的地图：橙色顶面的巨石、灰色石柱，以及由岩石堆成的高崖">
+      </figure>
+    </div>
+
+    <section id="video">
+      <h2>最终效果</h2>
+      <div class="project-video"><iframe src="https://www.youtube-nocookie.com/embed/_-rxVQ9eQ0I" title="程序化地形生成 — 项目视频" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </section>
+
+    <section id="brief">
+      <h2>项目概要</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>我的工作</h3>
+          <ul>
+            <li>在 Unity 中制作分层岩石散布工具，每一层都有种子、实时参数和生成按钮。</li>
+            <li>用 Blender 中的 Python 脚本生成一套低多边形岩石。</li>
+            <li>为地面、悬崖、崖脚、平台边缘和近崖区域分别设定规则。</li>
+            <li>制作世界空间三平面映射岩石 Shader，之后研究并重建了 PEAK 的岩石 Shader，用于最终效果。</li>
+            <li>制作可以奔跑、跳跃和攀爬的第三人称角色，从玩家的高度测试地图。</li>
+          </ul>
+        </div>
+        <div class="text">
+          <h3>要解决的问题</h3>
+          <p>核心体验是旅行与探索。玩家应该遇到不同类型的地形，所以整张地图只用一条散布规则是不够的：开阔地面需要行走空间，岩壁则需要足够多的岩石供攀爬。</p>
+          <h3>为什么这样做</h3>
+          <p>我最初使用类似 Minecraft 的高度图。它很适合做山丘，但高度图每个点只存一个高度，无法构建有细节的垂直岩壁。把岩石散布到白模上，也就是我从 PEAK 中研究的方法，对地面和悬崖都适用。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>制作流程</h2>
+      <ol class="flow">
+        <li><b>岩石套件</b>Blender 脚本生成低多边形岩石，最长边 1 m</li>
+        <li><b>区域</b>射线击中白模，由坡度决定使用哪些规则</li>
+        <li><b>间距</b>随机点离其他岩石太近就跳过</li>
+        <li><b>分层</b>先放大岩石，小岩石落在它们上面</li>
+        <li><b>分区</b>地面随着与悬崖的距离而变化</li>
+        <li><b>表面</b>世界空间 Shader 把分散的岩石连成一体</li>
+      </ol>
+      <div class="step">
+        <div class="text">
+          <h3>从几乎空白的形状开始</h3>
+          <p>白模只确定整体形态：一座山丘和一面岩壁。岩石由工具添加在上面，所以我可以先修改形状，再重新生成。</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-blockout.mp4" poster="/media/mapgeneration/clip-blockout.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="完成的地图变成纯灰色，岩石逐渐消失，只剩下平滑的绿色山丘和光秃的岩壁"></video>
+          <figcaption>去掉岩石后，只剩下白模。使用 Unity 中保存的岩石位置，在 Blender 中渲染。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="breakdown">
+      <h2>技术拆解</h2>
+      <div class="step">
+        <div class="text">
+          <h3>1. 一小套岩石组成整张地图</h3>
+          <p>Python 脚本在压扁或拉长的椭球附近散布点，再用凸包把它们包起来。由此得到六块巨石、两块石板和两根石柱，每个 46–56 个面，全部是可以直接用作碰撞体的封闭网格。</p>
+          <p>每块岩石最长边都是 1 m，所以在 Unity 中的缩放值就是岩石的实际米数。后来又为悬崖添加了三块更大的组合岩石。</p>
+        </div>
+        <figure>
+          <img src="/media/mapgeneration/rock-kit.webp" width="1600" height="480" loading="lazy" decoding="async" alt="十块简单切面岩石（巨石、石柱和石板）的素模渲染，旁边是三块由多个形状拼接的大岩石">
+          <figcaption>脚本生成的十块岩石和三块组合岩石。</figcaption>
+        </figure>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3>2. 由坡度选择规则</h3>
+          <p>地面层垂直向下发射射线，接受 0–35° 的坡度。悬崖层从四周向内发射射线，接受 60–120°。崖脚和平台边缘则检查每个点附近是否有岩壁或落差。</p>
+          <p>坡度从白模读取，而不是从已放置的岩石读取。否则，岩壁上某块岩石的平顶也会被当作地面。</p>
+        </div>
+        <div class="cols cols-2">
+          <figure>
+            <img src="/media/mapgeneration/region-ground.webp" width="640" height="520" loading="lazy" decoding="async" alt="白模上只有平地和崖顶有岩石，岩壁光秃">
+            <figcaption>只用地面规则</figcaption>
+          </figure>
+          <figure>
+            <img src="/media/mapgeneration/region-all.webp" width="640" height="520" loading="lazy" decoding="async" alt="同一视角，岩壁和边缘也铺满了岩石">
+            <figcaption>全部区域</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3>3. 每块岩石都检查间距</h3>
+          <p>从随机点发出的射线找到岩石的落点。如果同一层的另一块岩石比最小间距更近，就跳过这个点。</p>
+          <p>这里的间距为 30 m，是地面大岩石的设置。正是它让岩石之间留出通路。</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-placing.mp4" poster="/media/mapgeneration/clip-placing.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="射线击中地面，一块岩石落下，周围有 30 米的圆圈。圆圈内的第二条射线被标为太近而跳过，圆圈外的第三条射线放下了下一块岩石"></video>
+          <figcaption>一个点太近被跳过，下一个点距离足够。</figcaption>
+        </figure>
+      </div>
+      <div class="step step-wide">
+        <div class="text">
+          <h3>4. 先放大岩石，再放小岩石</h3>
+          <p>每个区域按顺序运行各层：Foundation、Big、Medium、Small。后面的层可以落在之前的岩石上，让小石块填补大岩石留下的空隙。</p>
+          <p>每一层都有自己的数量、尺寸、间距和种子。各区域互不依赖，所以我可以重新生成地面，而不打乱悬崖。</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-layers.mp4" poster="/media/mapgeneration/clip-layers.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="岩石分四批覆盖光秃的悬崖：最大、大、中、小。新出现的岩石为橙色，计数器显示已放置的数量"></video>
+          <figcaption>悬崖的四层：1,500 块最大、2,000 块大、500 块中和 500 块小岩石。新出现的岩石为橙色，图中尺寸为典型的放置尺寸。</figcaption>
+        </figure>
+      </div>
+      <div class="step step-wide">
+        <div class="text">
+          <h3>5. 越靠近悬崖，地面越不同</h3>
+          <p>最靠近悬崖的三分之一地面有自己的一套内容：320 根石柱和 140 块大岩石，越靠近岩壁越密、越大。远处区域保持开阔地面的规则。</p>
+          <p>两者之间有 60 m 的重叠带。近崖岩石在其中逐渐出现，因此看不出某条规则在哪里终止。</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-zones.mp4" poster="/media/mapgeneration/clip-zones.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="地面按三个区域着色：靠近悬崖为橙色，过渡带为黄色，开阔地面为蓝色。大岩石和石柱填满橙色区域，随后少量岩石散布在蓝色区域"></video>
+          <figcaption>大岩石和石柱聚集在崖脚，开阔地面仍然可以行走。</figcaption>
+        </figure>
+      </div>
+      <div class="step">
+        <div class="text">
+          <h3>6. 数千块岩石共用一个表面</h3>
+          <p>纹理按世界坐标投影，而不是使用每块岩石自己的 UV，所以缩放岩石时不会拉伸，相邻岩石之间也能对齐。朝上的面使用第二种颜色，像是落在上面的沙子。</p>
+        </div>
+        <figure>
+          <video data-clip src="/media/mapgeneration/clip-triplanar.mp4" poster="/media/mapgeneration/clip-triplanar.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="三块岩石：从单一方向投影的纹理被拉伸；三个以颜色区分的方向覆盖顶面、正面和侧面；混合后的结果没有拉伸"></video>
+          <figcaption>单一方向会拉伸纹理；三个方向按表面角度混合，则不会。</figcaption>
+        </figure>
+      </div>
+      <div class="cols cols-3">
+        <figure>
+          <img src="/media/mapgeneration/surface-1-triplanar.webp" width="1200" height="675" loading="lazy" decoding="async" alt="蓝灰色岩石，朝上的面变为红色，边界生硬笔直">
+          <figcaption>我的第一版 Shader：坡度阈值生硬，颜色沿着每条三角形边缘分界。</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/mapgeneration/surface-2-soft.webp" width="1200" height="675" loading="lazy" decoding="async" alt="同样的岩石为灰绿色，顶面与侧面之间的边界柔和">
+          <figcaption>我的第二版：平滑法线，过渡更柔和。</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/mapgeneration/surface-3-peak.webp" width="1200" height="675" loading="lazy" decoding="async" alt="同样的岩石为深灰色，橙色顶面的边缘粗糙，有绘画感">
+          <figcaption>最终版：PEAK 的岩石 Shader，作为学习从编译后的游戏中重建，并使用其贴图。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="controls">
+      <h2>参数控制</h2>
+      <p>所有参数都在 Inspector 中按层设置。使用保存的设置时，五个区域共放置 7,494 块岩石：悬崖 4,500 块，地面 2,134 块，近崖 460 块，崖脚和平台边缘各 200 块。</p>
+      <figure>
+        <video data-clip src="/media/mapgeneration/clip-tuning.mp4" poster="/media/mapgeneration/clip-tuning.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="最大岩石层的数量从 1,500 降到 500，悬崖出现空隙；恢复到 1,500 后，同样的岩石又回来了"></video>
+        <figcaption>悬崖最大岩石层分别为 1,500、500 和 1,500 块时的效果。数量太少会露出白模；使用同一种子，同样的岩石会重新出现。</figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table>
+          <tr><th>参数</th><th>作用</th><th>使用范围</th></tr>
+          <tr><td>数量</td><td>一层的拥挤程度</td><td>每层 30 – 2,000</td></tr>
+          <tr><td>尺寸范围</td><td>从零散石块到岩壁的主体形状</td><td>1 – 2.5 m（Small）至 18 – 35 m（悬崖 Foundation），区域缩放前</td></tr>
+          <tr><td>最小间距</td><td>岩石之间的空地</td><td>1 m（悬崖 Small）至 30 m（地面 Big）</td></tr>
+          <tr><td>坡度范围</td><td>哪些表面会放置岩石</td><td>地面 0 – 35°，悬崖 60 – 120°</td></tr>
+          <tr><td>下沉</td><td>岩石是搁在表面上，还是从中长出来</td><td>自身尺寸的 0.12 – 0.4</td></tr>
+          <tr><td>近崖缩放</td><td>越靠近岩壁，岩石越大</td><td>远处 ×0.8 – 1.5，近处 ×1.5 – 3</td></tr>
+          <tr><td>种子</td><td>规则不变，生成新的布局；同一种子总是得到同一张地图</td><td>一个全局种子，每层一个种子</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="broke">
+      <h2>遇到的问题</h2>
+      <div class="change">
+        <h3>整张地图只用一条规则，没有行走空间</h3>
+        <div class="cols cols-2">
+          <figure>
+            <img src="/media/mapgeneration/week9-one-rule.webp" width="1600" height="794" loading="lazy" decoding="async" alt="第 1 周：深色岩石铺满地面，与后面的岩壁一样密">
+            <figcaption>之前：第 1 周</figcaption>
+          </figure>
+          <figure>
+            <img src="/media/mapgeneration/week10-capsule.webp" width="1200" height="673" loading="lazy" decoding="async" alt="第 2 周：蓝色胶囊角色站在开阔的沙地上，前方是密集的岩壁">
+            <figcaption>之后：第 2 周，用 1.8 m 的角色作比例参照</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>问题</dt><dd>最初的几层对地面和悬崖一视同仁，地面被岩石淹没，无处可走。</dd></div>
+          <div><dt>改动</dt><dd>我把地图分成多个区域，每个区域有自己的层，并加入玩家大小的角色和营地来检查比例。</dd></div>
+          <div><dt>结果</dt><dd>地面开阔，岩壁依然密集，两者可以分别调整。</dd></div>
+        </dl>
+      </div>
+      <div class="change">
+        <h3>近崖岩石与悬崖没有衔接</h3>
+        <div class="cols cols-2">
+          <figure>
+            <img src="/media/mapgeneration/seam-before.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="悬崖前有一条由小石柱和岩石组成的窄带，与岩壁分离">
+            <figcaption>之前：岩壁前的一条窄带</figcaption>
+          </figure>
+          <figure>
+            <img src="/media/mapgeneration/seam-after.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="巨大的石柱和巨石堆靠在悬崖上，越往开阔地面越稀疏">
+            <figcaption>之后：石堆从岩壁中延伸出来</figcaption>
+          </figure>
+        </div>
+        <dl class="change-notes">
+          <div><dt>问题</dt><dd>生成在悬崖正面就停止了，而且各处使用相同的尺寸，窄带看起来像摆在地图上，而不是地图的一部分。</dd></div>
+          <div><dt>改动</dt><dd>我让这片区域在悬崖下方继续延伸 80 m，允许岩石嵌入岩壁，并让岩石越靠近悬崖越大。</dd></div>
+          <div><dt>结果</dt><dd>现在大岩石在远端平均 23 m，在岩壁旁平均 46 m，悬崖自然过渡到地面。</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="in-use">
+      <h2>实际运行</h2>
+      <div class="cols cols-2">
+        <figure>
+          <video data-clip src="/media/mapgeneration/climb-loop.mp4" poster="/media/mapgeneration/climb-loop.webp" width="1194" height="672" muted loop playsinline preload="none" aria-label="机器人跑向岩壁，攀爬上去，翻过顶端，再跳到下一块岩石上"></video>
+          <figcaption>只要足够陡，任何岩石都可以抓住，没有手动标记哪些可以攀爬。</figcaption>
+        </figure>
+        <figure>
+          <img src="/media/mapgeneration/robot-camp.webp" width="1600" height="900" loading="lazy" decoding="async" alt="机器人站在篝火旁，四周是草地上的一圈小石头">
+          <figcaption>营地会预留自己的空间：生成器不会让其他岩石进入圆圈。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="weekly">
+      <h2>每周进展</h2>
+      <p>项目进行期间，我每周都录制一段讲解视频。点击图片可在 YouTube 上观看。</p>
+      <div class="cols cols-3 weeks">
+        <figure class="week">
+          <a href="https://youtu.be/o883j7INrKE"><img src="/media/mapgeneration/week9-one-rule.webp" width="1600" height="794" loading="lazy" decoding="async" alt="观看第 1 周视频：铺满深色岩石的岩壁和地面"></a>
+          <figcaption><b>第 1 周 — 第一版散布工具。</b>把 Blender 岩石分层放置在水平和垂直表面上。</figcaption>
+        </figure>
+        <figure class="week">
+          <a href="https://youtu.be/ldrd29U_tzk"><img src="/media/mapgeneration/week10-regions.webp" width="1600" height="889" loading="lazy" decoding="async" alt="观看第 2 周视频：开阔地面上方，岩石悬崖带有橙色顶面的石块"></a>
+          <figcaption><b>第 2 周 — 分区域规则。</b>地面与悬崖规则分开，加入岩石 Shader、营地和第一个角色。</figcaption>
+        </figure>
+        <figure class="week">
+          <a href="https://youtu.be/Y3uueh5ZvC4"><img src="/media/mapgeneration/zones-filled.webp" width="1344" height="800" loading="lazy" decoding="async" alt="观看第 3 周视频：带有石柱、岩石和草地的完成地图"></a>
+          <figcaption><b>第 3 周 — 分区与攀爬。</b>近处、过渡和远处三个分区，草地，以及能攀爬地图的机器人。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="credits">
+      <h2>致谢与来源</h2>
+      <ul>
+        <li>PEAK，本项目研究的游戏。最终的岩石、地面和草地 Shader 都是根据其编译后的 Shader 重建的，并使用其贴图；六根石柱是其玄武岩柱的变体。这些内容仅用于学习，不是我的原创作品。</li>
+        <li>机器人：模型来自我的另一个 Unity 项目 Abyssing，攀爬和跳跃动画来自 Mixamo。</li>
+        <li>AI 辅助：我使用 AI 助手学习相关技术，并协助制作 Unity 工具、Shader 和 Blender 岩石。</li>
+        <li>本项目为课程的双人研究项目。我的搭档制作了另一个独立项目，未在此展示。</li>
+      </ul>
+    </section>
+
+    <section id="reflection">
+      <h2>反思</h2>
+      <div class="cols cols-2">
+        <div class="text">
+          <h3>有效的做法</h3>
+          <p>让地图的每个部分都有自己的规则。地形因此更自然，旅途也更多样，而且我可以修改一个区域而不影响其他区域。</p>
+        </div>
+        <div class="text">
+          <h3>如果重来，我会怎么做</h3>
+          <p>不只设计外观，也设计攀爬过程。悬崖上已放置休息平台，但生成器不会检查玩家能否从一个平台到达另一个。下一步我会加入路线检查和体力限制。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="project-end"><a href="/zh/">← 全部项目</a><a href="/zh/lostinthesands/">Lost in the Sands →</a></div>
+  </main>
+  <footer class="site-footer">©2026 Dingqian Zhang</footer>
+</body>
+</html>
