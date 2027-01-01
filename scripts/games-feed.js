@@ -1,4 +1,4 @@
-/* /games/: a Video Games / Board Games switch, filter chips and search.
+/* /games/: a Video Games / Board Games switch and search.
    Video games are masonry cover cards from /games/data.js; board games are a shelf wall from /games/boardgames.js.
    The board view is also reachable as /games/#board. */
 (() => {
@@ -6,38 +6,23 @@
   const $ = sel => document.querySelector(sel);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* The Chinese page (/zh/games/) uses the same data: Chinese titles come first, and genres are shown through this map. */
+  /* The Chinese page (/zh/games/) uses the same data: Chinese titles come first, and genres can be searched by the names in this map. */
   const zh = document.documentElement.lang.startsWith('zh');
-  const genreZh = { All: '全部', Action: '动作', Adventure: '冒险', Casual: '休闲', Indie: '独立', 'Massively Multiplayer': '大型多人在线', RPG: '角色扮演', Simulation: '模拟', Sports: '体育', Strategy: '策略' };
+  const genreZh = { Action: '动作', Adventure: '冒险', Casual: '休闲', Indie: '独立', 'Massively Multiplayer': '大型多人在线', RPG: '角色扮演', Simulation: '模拟', Sports: '体育', Strategy: '策略' };
   const genreName = x => (zh && genreZh[x]) || x;
   const mainTitle = g => (zh && g.titleZh) || g.title;
   const subTitle = g => (zh && g.titleZh ? g.title : g.titleZh);
   const hint = zh ? { video: '搜索游戏、类型、标签', board: '搜索桌游' } : { video: 'Search games, genres, tags', board: 'Search board games' };
 
-  const state = { mode: location.hash === '#board' ? 'board' : 'video', chip: 'All', q: '' };
+  const state = { mode: location.hash === '#board' ? 'board' : 'video', q: '' };
   let games = lists[state.mode];
   let visible = [];
   let columns = 0;
 
-  /* Filter chips: every genre in the current list, the most common first (none for a list without genres). */
-  function genresOf(list) {
-    const counts = new Map();
-    list.forEach(g => (g.genres || []).forEach(x => counts.set(x, (counts.get(x) || 0) + 1)));
-    return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a));
-  }
-
-  function renderChips() {
-    const genres = genresOf(games);
-    const chips = genres.length ? ['All', ...genres] : [];
-    $('#fd-chips').innerHTML = chips.map(c =>
-      `<button type="button" class="fd-chip${c === state.chip ? ' is-active' : ''}" data-chip="${esc(c)}" aria-pressed="${c === state.chip}">${esc(genreName(c))}</button>`).join('');
-  }
-
   function filtered() {
     const q = state.q.trim().toLowerCase();
     const list = games.filter(g =>
-      (state.chip === 'All' || (g.genres || []).includes(state.chip)) &&
-      (!q || [g.title, g.titleZh, g.platform, ...(g.genres || []), ...(g.genres || []).map(genreName), ...(g.tags || [])].join(' ').toLowerCase().includes(q)));
+      !q || [g.title, g.titleZh, g.platform, ...(g.genres || []), ...(g.genres || []).map(genreName), ...(g.tags || [])].join(' ').toLowerCase().includes(q));
     if (state.mode === 'board') return list;           // the shelf keeps list order
     const rest = list.filter(g => !g.last).reverse(); // newest first
     return [...rest, ...list.filter(g => g.last)];   // games marked last: true end the page, in list order
@@ -135,25 +120,21 @@
 
   function setMode(mode) {
     if (mode === state.mode) return;
-    Object.assign(state, { mode, chip: 'All' });
+    state.mode = mode;
     games = lists[mode];
     document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
     document.body.classList.toggle('is-board', mode === 'board');
     $('#fd-q').placeholder = hint[mode];
     history.replaceState(null, '', mode === 'board' ? '#board' : location.pathname);
-    renderChips();
     refresh();
   }
 
   document.addEventListener('click', e => {
     const mode = e.target.closest('[data-mode]');
     if (mode) return setMode(mode.dataset.mode);
-    const chip = e.target.closest('[data-chip]');
-    if (chip) { state.chip = chip.dataset.chip; renderChips(); return refresh(); }
     if (e.target.closest('[data-reset]')) {
-      Object.assign(state, { chip: 'All', q: '' });
+      state.q = '';
       $('#fd-q').value = '';
-      renderChips();
       refresh();
     }
   });
@@ -169,5 +150,5 @@
   addEventListener('hashchange', () => setMode(location.hash === '#board' ? 'board' : 'video'));
 
   if (state.mode === 'board') { state.mode = 'video'; setMode('board'); }
-  else { renderChips(); refresh(); }
+  else refresh();
 })();

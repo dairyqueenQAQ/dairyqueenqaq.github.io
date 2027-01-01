@@ -1,4 +1,4 @@
-/* /games/ — top search bar, filter chips and full-width masonry cards (cover + title). */
+/* /games/ — top search bar, game type switch and full-width masonry cards (cover + title). */
 .page-feed {
   /* Dark theme over the home page's smoke image. */
   --accent: #ff6b4f;
@@ -42,18 +42,12 @@
 /* Content spans the window, with a gutter on each side. */
 .fd-main { min-width: 0; padding: 0 var(--gutter) 80px; }
 
-/* Switch + chips bar */
+/* Game type switch bar */
 .fd-bar { position: sticky; top: var(--top); z-index: 20; display: flex; align-items: center; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter) 14px; background: var(--bar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .fd-switch { flex: none; display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); }
 .fd-switch button { height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.66); font-weight: 600; font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
 .fd-switch button:hover { color: #fff; }
 .fd-switch button[aria-pressed="true"] { background: #f4f4f2; color: #111; }
-.fd-chips { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.fd-chips:not(:empty) { padding-left: 14px; border-left: 1px solid var(--line); }
-.fd-chips::-webkit-scrollbar { display: none; }
-.fd-chip { flex: none; height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.66); font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
-.fd-chip:hover { background: var(--soft); color: #fff; }
-.fd-chip.is-active { background: rgba(255,255,255,.16); color: #fff; font-weight: 700; }
 .fd-empty { padding: 60px 12px; color: var(--muted); text-align: center; }
 .fd-empty button { border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; }
 
@@ -81,7 +75,6 @@
   .fd-main { padding-bottom: 40px; }
   .fd-bar { top: calc(var(--top) - 1px); padding-block: 8px 10px; gap: 10px; }
   .fd-switch button { height: 30px; padding: 0 12px; font-size: 13px; }
-  .fd-chips:not(:empty) { padding-left: 10px; }
   .fd-grid { gap: 8px; }
   .fd-col { gap: 14px; }
   .fd-card { border-radius: 10px; }

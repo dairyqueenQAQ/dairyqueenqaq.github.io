@@ -6,7 +6,7 @@
                 Nintendo eShop for Soul Knight, Nintendo's store page for Super Mario Party Jamboree), cropped to 2:3 with the official logo added where the site has one.
                 2048 has no key art: its cover is the official 2048 logo tile over the official site's share image. source / sourceUrl record where each cover came from.
    - title / titleZh: shown under the cover (titleZh may be empty).
-   - genres:    the filter chips, Steam's official genres for the game (store page, English). Games that aren't on Steam
+   - genres:    searchable only, Steam's official genres for the game (store page, English). Games that aren't on Steam
                 (League of Legends, Arknights, Minecraft, VALORANT, Teamfight Tactics and the mobile games) are matched by hand.
                 Steam's Free To Play and Early Access are left out: they are a price model and a release state, not genres.
    - platform, tags: searchable only. Platform is a guess — change it to what you played on. */
