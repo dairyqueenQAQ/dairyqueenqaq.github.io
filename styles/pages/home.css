@@ -1498,6 +1498,9 @@
 /* Greeting: two lines ("Why hello there!" / "Welcome…") at every width, so the type shrinks to fit its block. */
 .fe-block-yui_3_17_2_1_1763364370381_10233 { container-type: inline-size; }
 .fe-block-yui_3_17_2_1_1763364370381_10233 .sqs-html-content h3 { font-size: min(calc(17px + 1.1 * var(--type-scale)), 7cqi); }
+/* Chinese location line: one line at every width. */
+html:lang(zh) .fe-block-yui_3_17_2_1_1763364370381_14038 { container-type: inline-size; }
+html:lang(zh) .page-home .fe-block-yui_3_17_2_1_1763364370381_14038 .sqs-html-content h3 { font-size: min(calc(17px + 1.1 * var(--type-scale)), 6.3cqi); }
 @media (min-width: 768px) {
   .home-col {
     --row: calc(var(--container-width) * var(--row-height-scaling-factor));
