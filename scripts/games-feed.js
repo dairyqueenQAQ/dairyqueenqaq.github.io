@@ -1,6 +1,7 @@
 /* /games/: a Video Games / Board Games switch and search.
    Video games are masonry cover cards from /games/data.js; board games are a shelf wall from /games/boardgames.js.
-   The board view is also reachable as /games/#board. */
+   The board view is also reachable as /games/#board.
+   Games with a comment in /games/reviews.js show it over the cover on hover, and in full in a dialog on click. */
 (() => {
   const lists = { video: window.GAMES || [], board: window.BOARDGAMES || [] };
   const $ = sel => document.querySelector(sel);
@@ -28,13 +29,24 @@
     return [...rest, ...list.filter(g => g.last)];   // games marked last: true end the page, in list order
   }
 
+  /* My comment on a game, as paragraphs in the page's language (empty when there is none). */
+  const review = g => window.REVIEWS?.[g.slug]?.[zh ? 'zh' : 'en'] || [];
+  const paragraphs = list => list.map(p => `<p>${esc(p)}</p>`).join('');
+
+  /* For a game with a comment: a badge and the hover preview over the cover, and a button over the whole card. */
+  const reviewPeek = g => !review(g).length ? '' : `
+        <span class="fd-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></span>
+        <div class="fd-peek" aria-hidden="true"><div class="fd-peek-text">${paragraphs(review(g))}</div><span>${zh ? '点击查看全文' : 'Click to read it all'}</span></div>`;
+  const reviewButton = g => !review(g).length ? '' : `
+      <button type="button" class="fd-open" data-review="${esc(g.slug)}" aria-haspopup="dialog" aria-label="${esc(zh ? `查看我对《${mainTitle(g)}》的评论` : `Read my comment on ${mainTitle(g)}`)}"></button>`;
+
   /* A card is the cover with the game's title underneath. */
-  const card = g => `<article class="fd-card">
-      <div class="fd-cover"><img src="${esc(g.cover)}" alt="${esc(mainTitle(g))}${zh ? ' 封面' : ' cover'}" loading="lazy" decoding="async"></div>
+  const card = g => `<article class="fd-card${review(g).length ? ' has-review' : ''}">
+      <div class="fd-cover"><img src="${esc(g.cover)}" alt="${esc(mainTitle(g))}${zh ? ' 封面' : ' cover'}" loading="lazy" decoding="async">${reviewPeek(g)}</div>
       <div class="fd-card-body">
         <h3 title="${esc(mainTitle(g))}">${esc(mainTitle(g))}</h3>
         <p class="fd-card-sub">${esc(subTitle(g))}</p>
-      </div>
+      </div>${reviewButton(g)}
     </article>`;
 
   /* Column count: cards about 80% the size of the first layout (cards of at least 240px, at most 6 columns).
@@ -109,6 +121,22 @@
     wall.dataset.cols = cols;
   }
 
+  /* The full comment, in a modal dialog: Esc, the close button or a click outside closes it. */
+  const dialog = document.createElement('dialog');
+  dialog.className = 'fd-dialog';
+  dialog.setAttribute('aria-labelledby', 'fd-dialog-title');
+  document.body.append(dialog);
+  dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('[data-close]')) dialog.close(); });
+  function openReview(slug) {
+    const g = lists.video.find(x => x.slug === slug);
+    dialog.innerHTML = `<div class="fd-dialog-box">
+      <button type="button" class="fd-close" data-close aria-label="${zh ? '关闭' : 'Close'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img src="${esc(g.cover)}" alt="" width="600" height="900">
+      <div class="fd-dialog-text"><h2 id="fd-dialog-title">${esc(mainTitle(g))}</h2><p class="fd-dialog-sub">${esc(subTitle(g))}</p>${paragraphs(review(g))}</div>
+    </div>`;
+    dialog.showModal();
+  }
+
   function refresh() {
     visible = filtered();
     const board = state.mode === 'board';
@@ -132,6 +160,8 @@
   document.addEventListener('click', e => {
     const mode = e.target.closest('[data-mode]');
     if (mode) return setMode(mode.dataset.mode);
+    const open = e.target.closest('[data-review]');
+    if (open) return openReview(open.dataset.review);
     if (e.target.closest('[data-reset]')) {
       state.q = '';
       $('#fd-q').value = '';
