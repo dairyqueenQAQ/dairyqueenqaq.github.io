@@ -1495,6 +1495,9 @@
    cards sit in. Sizes still follow the grid's row and column units. On phones the wrappers vanish
    and every block keeps its own grid position. */
 .home-col { display: contents; }
+/* Greeting: two lines ("Why hello there!" / "Welcome…") at every width, so the type shrinks to fit its block. */
+.fe-block-yui_3_17_2_1_1763364370381_10233 { container-type: inline-size; }
+.fe-block-yui_3_17_2_1_1763364370381_10233 .sqs-html-content h3 { font-size: min(calc(17px + 1.1 * var(--type-scale)), 7cqi); }
 @media (min-width: 768px) {
   .home-col {
     --row: calc(var(--container-width) * var(--row-height-scaling-factor));
@@ -1513,6 +1516,7 @@
   /* Location: two lines ("…California" / "heading back…"), so the type shrinks a little to fit the column. */
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038 { width: 100%; container-type: inline-size; }
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_14038 h3 { font-size: min(calc(17px + 1.1 * var(--type-scale)), 6.6cqi); }
+  .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_10233 { width: 100%; }
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_2426 { height: calc(var(--row) * 9 + 88px); margin-top: var(--row); }
   .home-col-left > .fe-block-yui_3_17_2_1_1763364370381_47630 { margin-top: calc(var(--row) * .5); }
   .home-col-left > .fe-block-6a536b5a9e91f400991f { height: var(--row); margin-top: auto; }

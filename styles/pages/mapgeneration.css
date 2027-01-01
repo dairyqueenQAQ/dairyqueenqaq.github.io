@@ -26,3 +26,7 @@
 @media (max-width: 1023px) {
   .project .flow { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Chinese has no spaces, so the short parameter names would break after every character on a phone. */
+html:lang(zh) .map-project :is(th, td):first-child { white-space: nowrap; }
+html:lang(zh) .map-project td:nth-child(2) { min-width: 7em; }

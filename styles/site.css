@@ -148,7 +148,7 @@ main > .portfolio-section:first-of-type { padding-top: var(--header-height); }
    rows grow with their text. Kept here because the generator rewrites styles/pages/. */
 @media (min-width: 768px) {
   .page-fox .fe-block-yui_3_17_2_1_1768110624033_64583 { grid-area: 12 / 2 / 14 / 7; }
-  html:lang(zh) .page-fox .fe-block-yui_3_17_2_1_1768110624033_65049 :is(h1, h2) { word-break: keep-all; }
+  html:lang(zh) .page-fox .fe-block-yui_3_17_2_1_1768110624033_65049 :is(h1, h2) { word-break: keep-all; overflow-wrap: normal; }
   .page-fox .fe-block-yui_3_17_2_1_1768110624033_63645 { grid-area: 8 / 2 / 9 / 8; }
   .page-fox .fe-block-c17385ae7dd162b59049 { grid-area: 9 / 2 / 10 / 8; }
   .page-fox .fe-block-yui_3_17_2_1_1768110624033_65513 { grid-area: 20 / 2 / 21 / 8; }
@@ -247,3 +247,19 @@ html:lang(zh) :is(h1, h2, h3, h4, .site-title, .desktop-nav a, .sqs-html-content
 html:lang(zh) .site-title { word-break: keep-all; }
 html:lang(zh) .project { line-height: 1.75; }
 html:lang(zh) :is(blockquote, cite, em) { font-style: normal; }
+/* Chinese characters fill the whole line box, so Chinese text needs more leading than Latin text. */
+html:lang(zh) .sqs-html-content :is(h1, h2, h3) { line-height: 1.35; }
+html:lang(zh) .sqs-html-content :is(h1, h2) { text-wrap: balance; }
+html:lang(zh) .sqs-html-content h3 { text-wrap: pretty; }
+html:lang(zh) .sqs-html-content h4 { line-height: 1.6; text-wrap: pretty; }
+html:lang(zh) .sqs-html-content :is(p, li) { line-height: 1.7; text-wrap: pretty; }
+html:lang(zh) .sqs-html-content .sqsrte-large { line-height: 1.6; }
+html:lang(zh) .sqs-html-content > p + p { margin-top: 1.2em; }
+html:lang(zh) .project :is(p, li, dd, td, figcaption) { text-wrap: pretty; }
+html:lang(zh) .project .project-pitch { line-height: 1.5; }
+html:lang(zh) .sands-project td:first-child { word-break: keep-all; }
+html:lang(zh) .sqs-html-content :is(h2, h3) > a[href="/zh/"] { white-space: nowrap; }
+@media (min-width: 768px) {
+  /* Labels centred over or under a picture. */
+  html:lang(zh) :is(.fe-block-5b64d17969e299761f69, .fe-block-7a10b5f942a7cd35c88a, .fe-block-yui_3_17_2_1_1765368457485_2483) :is(h2, h3, h4, p) { text-align: center; white-space: nowrap !important; }
+}
