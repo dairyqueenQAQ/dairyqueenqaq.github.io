@@ -17,11 +17,11 @@ window.REVIEWS = {
   drunkengoddessreflux: {
     zh: [
       '游戏的音乐、美术动画以及画作的一些隐喻都十分出色，很吸引人。但长时间游玩会发现玩法逐渐单一，很多卡牌其实和滚木没啥区别，主要是听几张核心卡牌来翻倍再翻倍。',
-      '然后减上限，减完我发现后面打不过了，是不是只能重开？有点太难受了。玩法重复，还要我重开，导致我没有打其他结局的动力了。',
+      '然后减醉酒值上限，减完我发现后面打不过了，是不是只能重开？有点太难受了。玩法重复，还要我重开，导致我没有打其他结局的动力了。',
     ],
     en: [
       'The music, the animation and some of the metaphors in the paintings are all excellent and really drew me in. But over a longer playthrough the gameplay starts to feel one-note. A lot of the cards are basically dead weight, and it mostly comes down to waiting for a few core cards so you can double, then double again.',
-      'Then you lower the limit, and once I had, I found I couldn’t beat what came next. So is starting over the only option? That just feels bad. With gameplay this repetitive, being made to restart left me with no motivation to go for the other endings.',
+      'Then you lower the drunkenness cap, and once I had, I found I couldn’t beat what came next. So is starting over the only option? That just feels bad. With gameplay this repetitive, being made to restart left me with no motivation to go for the other endings.',
     ],
   },
 };
