@@ -334,8 +334,8 @@ def render_page(page: str) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DingQian Zhang's game design portfolio and projects.">
   <title>{html_std.escape(TITLES[page])}</title>
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="/media/icon/taiji-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 20x20 24x24 32x32 40x40 48x48">
+  <link rel="icon" href="/media/icon/taiji-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/media/icon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
